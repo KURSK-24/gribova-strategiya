@@ -194,7 +194,7 @@ function finish(){
   const Z=[['Корни','Выпадение',root,rootTxt,'d1'],['Кожа головы','Корни растут отсюда',sc,scTxt,'d2'],['Длина','Сам волос',ln,lnTxt,'d3']];
   const word={ok:'в порядке',mid:'стоит позаботиться',bad:'показать специалисту'},col={ok:'#2e9e6a',mid:'#e9a516',bad:'#e0473a'};
   $('zones').innerHTML='';
-  Z.forEach(([n,s,lv,tx,dot])=>{const d=document.createElement('div');d.className='zone '+lv;const b=document.createElement('b');b.textContent=n;const t=document.createElement('span');t.className='st';t.textContent=word[lv];const x=document.createElement('span');x.textContent=tx;d.append(b,t,x);$('zones').appendChild(d);$(dot).setAttribute('fill',col[lv])});
+  Z.forEach(([n,s,lv,tx,dot])=>{const d=document.createElement('div');d.className='zone '+lv;const b=document.createElement('b');b.textContent=n;const t=document.createElement('span');t.className='st';t.textContent=(n==='Длина'&&lv==='bad')?'нужен восстанавливающий уход':word[lv];const x=document.createElement('span');x.textContent=tx;d.append(b,t,x);$('zones').appendChild(d);$(dot).setAttribute('fill',col[lv])});
   const lv=[root,sc,ln];
   const head=st.bulb==='shaft'?'Волосы не выпадают, а ломаются':(root==='bad'?'Выпадение сейчас активное':(lv.includes('bad')||lv.includes('mid')?'Волосам нужна забота':'Волосы в хорошем состоянии'));
   $('rh').textContent=head;
