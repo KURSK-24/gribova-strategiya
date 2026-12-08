@@ -66,6 +66,11 @@ html{scroll-padding-top:72px}
 .chips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{background:#fff;color:#121833;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:700}
 .chips li:nth-child(odd){background:var(--coral);color:#fff}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.strip figure{margin:0;flex:0 0 170px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.strip img{width:170px;height:340px;object-fit:cover;object-position:top;border-radius:16px;display:block;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.strip figcaption{font-size:12.5px;color:var(--muted);line-height:1.35}
+.strip figcaption b{display:block;color:var(--ink);font-size:13.5px}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .num{background:var(--card);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
 .num b{font-size:clamp(24px,3vw,30px);font-weight:800;color:var(--hi);font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
@@ -188,7 +193,7 @@ td:first-child{font-weight:600}
 </header>
 
 <nav class="scroll">
-  <a href="#now">Где вы сейчас</a><a href="#prod">Производство</a><a href="#path">Автоворонка</a><a href="#aud">Две аудитории</a><a href="#lm">Лид-магнит</a><a href="#zavod">Ритм завода</a><a href="#vars">Как работаем</a><a href="#q">Вопросы к вам</a>
+  <a href="#now">Где вы сейчас</a><a href="#prod">Производство</a><a href="#path">Автоворонка</a><a href="#case">Пример</a><a href="#aud">Две аудитории</a><a href="#lm">Лид-магнит</a><a href="#zavod">Ритм завода</a><a href="#vars">Как работаем</a><a href="#q">Вопросы к вам</a>
 </nav>
 
 <main class="wrap">
@@ -289,6 +294,36 @@ td:first-child{font-weight:600}
     </div>
   </div>
   <div class="ins"><span class="i">→</span><p>Промежуточный шаг работает сам: слово, ответ, бот, подарок. <b>Никто не переписывается вручную</b>. У каждого слова своя метка, и в отчёте видно, какой ролик дал контакты, какой продажи, а какой только просмотры</p></div>
+</section>
+
+<section id="case">
+  <span class="k">Пример вживую</span>
+  <h2>Так выглядит такая воронка у астролога Оксаны Смирновой</h2>
+  <p class="sub">Это наш проект. Человек видит карусель, пишет кодовое слово, получает ответ в директ, попадает в Telegram-бот, подписывается на канал и забирает интерактивный разбор. Разбор прогревает и ведёт к продукту. Никто ничего не отправляет руками</p>
+  <div class="strip" tabindex="0" aria-label="Путь человека по воронке, листайте">
+      <figure><img loading="lazy" src="img/oks-1.jpg" alt="1. Карусель"><figcaption><b>1. Карусель</b>тема с обещанием и кодовым словом</figcaption></figure>
+      <figure><img loading="lazy" src="img/oks-2.jpg" alt="2. Кодовое слово"><figcaption><b>2. Кодовое слово</b>человек пишет «Карма» в комментариях</figcaption></figure>
+      <figure><img loading="lazy" src="img/oks-3.jpg" alt="3. Директ"><figcaption><b>3. Директ</b>автоответ за полминуты со ссылкой</figcaption></figure>
+      <figure><img loading="lazy" src="img/oks-4.jpg" alt="4. Бот в Telegram"><figcaption><b>4. Бот в Telegram</b>приветствие эксперта</figcaption></figure>
+      <figure><img loading="lazy" src="img/oks-5.jpg" alt="5. Подписка"><figcaption><b>5. Подписка</b>на канал, база растёт</figcaption></figure>
+      <figure><img loading="lazy" src="img/oks-6.jpg" alt="6. Интерактив"><figcaption><b>6. Интерактив</b>калькулятор по дате рождения</figcaption></figure>
+      <figure><img loading="lazy" src="img/oks-7.jpg" alt="7. Личный разбор"><figcaption><b>7. Личный разбор</b>у каждого свой результат</figcaption></figure>
+      <figure><img loading="lazy" src="img/oks-8.jpg" alt="8. Прогрев"><figcaption><b>8. Прогрев</b>разбор сам ведёт дальше</figcaption></figure>
+      <figure><img loading="lazy" src="img/oks-9.jpg" alt="9. Продукт"><figcaption><b>9. Продукт</b>следующий шаг: прогноз на 2027</figcaption></figure>
+  </div>
+  <p class="cap">Листайте путь человека →</p>
+  <div class="two">
+    <div class="panel">
+      <h3>Интерактив, который прогревает к продукту</h3>
+      <p>Сейчас по той же схеме у Оксаны работает калькулятор «Код спокойствия 2027». Человек вводит дату рождения, получает свой разбор, видео Оксаны и программу, а кнопка ведёт в бот на оплату</p>
+      <a class="cta" href="https://kursk-24.github.io/trevoga-2027/">Открыть калькулятор Оксаны</a>
+    </div>
+    <div class="panel">
+      <h3>Для Арины та же схема</h3>
+      <p>Ленивый рилс или карусель → слово ПРОТОКОЛ → директ → бот → подписка на канал → тест «Какой вы мастер по уходу» → урок Арины → мини-продукт → курс. Для женщин вместо теста проверка волос за 5 минут</p>
+      <a class="cta" href="#lm">Посмотреть тесты Арины</a>
+    </div>
+  </div>
 </section>
 
 <section id="aud">
