@@ -129,6 +129,31 @@ td:first-child{font-weight:600}
 .ck .bx{width:20px;height:20px;border:2px solid var(--coral);border-radius:6px;margin-top:2px}
 .ck small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .src{font-size:13px;color:var(--muted)}
+.face{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.face img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--coral);flex:none}
+.face span{font-size:14px;line-height:1.4;opacity:.95}
+.face b{display:block;font-size:17px}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gal figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.gal img{width:100%;aspect-ratio:196/345;object-fit:cover;border-radius:14px;display:block}
+.gal figcaption{font-size:12.5px;color:var(--muted);line-height:1.3}
+.gal .bad img{filter:grayscale(.7);opacity:.75}
+.stage{width:100%;border-radius:18px;display:block}
+.price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.price{grid-template-columns:1fr}}
+.pc{background:var(--card);border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--coral)}
+.pc.adm{border-top-color:var(--blue)}
+.pc .st2{font-size:12.5px;font-weight:700;color:var(--coral)}
+.pc h3{font-family:var(--display);font-size:24px}
+.pc .sum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pc .sum b{font-size:clamp(28px,4vw,36px);font-weight:800;color:var(--hi);white-space:nowrap}
+.pc .sum s{color:var(--muted);white-space:nowrap}
+.pc .sum small{color:var(--muted)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+.vs .panel.us{background:var(--blue);color:#fff}
+.vs .panel.us .cap{color:#dfe5ff}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -137,6 +162,7 @@ td:first-child{font-weight:600}
 <header class="hero">
   <div class="hero-in">
     <div>
+      <div class="face"><img src="img/arina.jpg" alt="Арина Грибова"><span><b>Арина Грибова</b>трихолог, преподаватель для парикмахеров, @arisha.gennadevna</span></div>
       <h1>Охваты есть. Не хватает автоворонки</h1>
       <p class="lead">Стратегия продвижения и контент-маркетинга для Арины Грибовой: как охваты превращаем в базу и продажи курса без новых съёмок и без ручной работы</p>
       <div class="meta"><span>Для Виктории и Арины</span><span>От Елены и Романа</span><span>Данные Instagram на 08.12.2026</span></div>
@@ -156,7 +182,7 @@ td:first-child{font-weight:600}
 </header>
 
 <nav class="scroll">
-  <a href="#now">Где вы сейчас</a><a href="#prod">Производство</a><a href="#path">Автоворонка</a><a href="#aud">Две аудитории</a><a href="#lm">Лид-магнит</a><a href="#zavod">Ритм завода</a><a href="#vars">Варианты работы</a><a href="#q">Вопросы к вам</a>
+  <a href="#now">Где вы сейчас</a><a href="#prod">Производство</a><a href="#path">Автоворонка</a><a href="#aud">Две аудитории</a><a href="#lm">Лид-магнит</a><a href="#zavod">Ритм завода</a><a href="#vars">Как работаем</a><a href="#q">Вопросы к вам</a>
 </nav>
 
 <main class="wrap">
@@ -169,6 +195,7 @@ td:first-child{font-weight:600}
     <li>Под роликами нет кодовых слов, нет бота, нет подарка, нет мини-продукта. Человек из ролика может только зайти в шапку и сразу попасть на курс за 29 900 ₽. Кто не готов купить сразу, уходит без следа</li>
     <li>Весь контент держится на Арине: она снимает сама, и когда занята, лента стоит. Последняя её публикация вышла 2 ноября, за три недели до старта потока</li>
     <li>Предлагаем завод, которому Арина не нужна каждый день: ленивые рилс и карусели ежедневно, пробный режим, кодовые слова в каждом ролике, автоворонка в Telegram с интерактивным тестом и мини-продуктом, прогрев к потоку</li>
+    <li>Ставим завод за 2 месяца и обучаем вашего специалиста. Дальше он выпускает объём, а мы администрируем автоматизацию, воронки и сквозную аналитику</li>
   </ul>
 </section>
 
@@ -181,17 +208,16 @@ td:first-child{font-weight:600}
     <div class="num no"><b>0</b><span>кодовых слов в подписях роликов, которые мы прочитали</span></div>
     <div class="num no"><b>0</b><span>бесплатных шагов между роликом и курсом за 29 900 ₽</span></div>
   </div>
+  <div class="gal">
+    <figure><img src="img/cov-muzey.jpg" alt="Обложка ролика про салон-музей Бубикопф"><figcaption>Салон-музей Бубикопф · 22,7 тыс</figcaption></figure>
+    <figure><img src="img/cov-brovolog.jpg" alt="Обложка ролика Броволог"><figcaption>Живая реакция Арины · 16 тыс</figcaption></figure>
+    <figure><img src="img/cov-praktika.jpg" alt="Практика на модели"><figcaption>Работа руками на семинаре · 8 968</figcaption></figure>
+    <figure><img src="img/cov-marafon.jpg" alt="Бесплатный марафон"><figcaption>Бесплатный марафон · 7 941</figcaption></figure>
+    <figure><img src="img/cov-elf.jpg" alt="Хватит верить в слёзы эльфа"><figcaption>Конкретный миф · 6 713</figcaption></figure>
+    <figure class="bad"><img src="img/cov-molchat.jpg" alt="Хватит молчать о проблемах ваших клиентов"><figcaption>Общий призыв · 1 909</figcaption></figure>
+  </div>
+  <p class="cap">Обложки из раздела Reels. Залетают характер Арины, её салон, работа руками и разоблачение конкретного мифа. Тот же формат с общим призывом собрал в 3,5 раза меньше. Ещё один ролик набрал 18,9 тыс, его обложка на скрине обрезана</p>
   <div class="two">
-    <div class="panel">
-      <h3>Что залетает, просмотры</h3>
-      <div class="bar"><span>Салон-музей Бубикопф, Сергиев Посад</span><span class="tr"><span class="fl c" style="width:100%"></span></span><span class="v">22,7 тыс</span></div>
-      <div class="bar"><span>«БРОВОЛОГ!!! Так меня уже давно не цепляло»</span><span class="tr"><span class="fl c" style="width:70%"></span></span><span class="v">16 тыс</span></div>
-      <div class="bar"><span>Арина в кадре, говорит</span><span class="tr"><span class="fl c" style="width:45%"></span></span><span class="v">10,3 тыс</span></div>
-      <div class="bar"><span>Практика на модели на семинаре</span><span class="tr"><span class="fl c" style="width:40%"></span></span><span class="v">8 968</span></div>
-      <div class="bar"><span>«Бесплатный марафон»</span><span class="tr"><span class="fl c" style="width:35%"></span></span><span class="v">7 941</span></div>
-      <div class="bar"><span>«Хватит верить в слёзы эльфа»</span><span class="tr"><span class="fl c" style="width:30%"></span></span><span class="v">6 713</span></div>
-      <p class="cap">Залетают характер Арины, её салон, работа руками и разоблачение конкретного мифа. Ещё один ролик набрал 18,9 тыс, его обложка на скрине обрезана</p>
-    </div>
     <div class="panel">
       <h3>Что не залетает, просмотры</h3>
       <div class="bar"><span>Выпускница с сертификатом</span><span class="tr"><span class="fl" style="width:8%"></span></span><span class="v">1 729</span></div>
@@ -200,6 +226,10 @@ td:first-child{font-weight:600}
       <div class="bar"><span>Карточка курса с программой</span><span class="tr"><span class="fl" style="width:15%"></span></span><span class="v">3 400</span></div>
       <div class="bar"><span>Последние ролики, 20.10-01.11</span><span class="tr"><span class="fl" style="width:13%"></span></span><span class="v">479-3 056</span></div>
       <p class="cap">Анонсы, афиши и сертификаты собирают 1,7-3,4 тыс. Но даже ролик на 22,7 тыс. никуда не ведёт: в нём нет кодового слова, и зрители уходят, не оставив контакта</p>
+    </div>
+    <div class="panel">
+      <img class="stage" src="img/arina-scena.jpg" alt="Арина Грибова выступает на Beauty-форуме в Липецке">
+      <p class="cap">Арина на Beauty-форуме в Липецке. Семинары, форумы и салон дают завод смыслами на месяцы вперёд, снимать заново почти ничего не нужно</p>
     </div>
   </div>
   <div class="ins"><span class="i">!</span><p>Главная потеря не в охватах. <b>Тысячи людей смотрят ролики Арины и не попадают ни в базу, ни в воронку</b>. Каждый ролик без кодового слова - упущенные контакты</p></div>
@@ -327,55 +357,59 @@ td:first-child{font-weight:600}
 </section>
 
 <section id="vars">
-  <span class="k">7 · Три варианта работы</span>
-  <h2>Кто управляет заводом</h2>
-  <p class="sub">Во всех вариантах один и тот же завод. Разница в том, кто принимает решения и отвечает за цифры</p>
-  <div class="vars">
-    <div class="var">
-      <span class="tg">Вариант 1</span>
-      <h3>Управляем заводом</h3>
-      <p class="for">Отдаёте продвижение целиком: от смыслов до продаж из воронки</p>
-      <div class="stg">
-        <div class="sg"><b>Недели 1-2</b><span>Банк заголовков ниши, упаковка шапки и VK, Telegram-канал и бот, тест, первые кодовые слова, первые ленивые рилс</span></div>
-        <div class="sg"><b>Месяц 1-2</b><span>Полный ритм: 2 рилс и карусель в день, пробный режим, мини-продукт, отчёт каждую неделю</span></div>
-        <div class="sg"><b>С 3-го месяца</b><span>Вторая воронка для женщин, прогрев и продажи потока из базы</span></div>
-      </div>
-      <p class="you">От вас: «да» на смыслы, материалы Арины, эфир перед потоком</p>
+  <span class="k">7 · Как работаем и сколько стоит</span>
+  <h2>Ставим завод, учим вашего человека, дальше администрируем</h2>
+  <div class="vs">
+    <div class="panel">
+      <h3>SMM-специалист, как планировали</h3>
+      <ul class="l">
+        <li>2 рилс и 2 карусели в неделю: 8-10 рилс и 8-10 каруселей в месяц</li>
+        <li>Без кодовых слов и бота: охват уходит в шапку и теряется</li>
+        <li>Отчёт о публикациях: сколько вышло, сколько просмотров</li>
+        <li>Всё по-прежнему упирается в Арину</li>
+      </ul>
     </div>
-    <div class="var">
-      <span class="tg">Вариант 2</span>
-      <h3>Управляем, потом передаём</h3>
-      <p class="for">Хотите свою команду, но без месяцев проб и ошибок</p>
-      <div class="stg">
-        <div class="sg"><b>Месяц 1</b><span>Строим и запускаем завод, как в варианте 1</span></div>
-        <div class="sg"><b>Месяц 2</b><span>Ведём вместе с вашим человеком: он делает, мы проверяем</span></div>
-        <div class="sg"><b>Месяц 3</b><span>Передаём регламент, шаблоны, инструкции для нейросети, сценарии бота и таблицу учёта. Дальше разбор раз в месяц по желанию</span></div>
-      </div>
-      <p class="you">От вас: человек в команде на передачу</p>
-    </div>
-    <div class="var">
-      <span class="tg">Вариант 3</span>
-      <h3>Ведение</h3>
-      <p class="for">Завод и воронки строим мы, решения по темам и продажам остаются за вами</p>
-      <div class="stg">
-        <div class="sg"><b>Недели 1-2</b><span>Запуск завода и автоворонки, как в варианте 1</span></div>
-        <div class="sg"><b>Каждый день</b><span>Ленивые рилс, карусели, публикация в Instagram и VK, кодовые слова работают</span></div>
-        <div class="sg"><b>Каждый месяц</b><span>Отчёт по цифрам воронки</span></div>
-      </div>
-      <p class="you">От вас: темы, решения по продажам и прогреву</p>
+    <div class="panel us">
+      <h3>Контент-завод</h3>
+      <ul class="l">
+        <li>Каждый день 2 ленивых рилс и 1 карусель: около 60 рилс и 30 каруселей в месяц, плюс пробные</li>
+        <li>Кодовое слово под каждым, бот, тест, мини-продукт, прогрев</li>
+        <li>Отчёт о людях: охват → слово → бот → тест → покупка</li>
+        <li>Арина нужна на смыслы и эфир, не на ежедневные съёмки</li>
+      </ul>
+      <p class="cap">Такой объём руками, с воронками и аналитикой, по нашей оценке стоит от 85 000 ₽ в месяц. На заводе его выпускает один специалист</p>
     </div>
   </div>
-  <table class="stack">
-    <thead><tr><th>Кто что делает</th><th>Вариант 1</th><th>Вариант 2</th><th>Вариант 3</th></tr></thead>
-    <tbody>
-      <tr><td>Ленивые рилс и карусели каждый день</td><td class="ok">мы</td><td>мы → ваш человек</td><td class="ok">мы</td></tr>
-      <tr><td>Пробный режим и банк заголовков</td><td class="ok">мы</td><td>мы → ваш человек</td><td class="ok">мы</td></tr>
-      <tr><td>Бот, тест, кодовые слова</td><td class="ok">мы</td><td>строим мы, ведёт ваш человек</td><td class="ok">мы</td></tr>
-      <tr><td>Мини-продукт и вторая воронка</td><td class="ok">мы</td><td>вместе</td><td class="no">по вашему решению</td></tr>
-      <tr><td>Прогрев к потоку</td><td class="ok">мы</td><td>вместе → вы</td><td class="no">вы</td></tr>
-      <tr><td>Разбор цифр и решения</td><td class="ok">мы</td><td>вместе → вы</td><td class="no">вы, мы даём отчёт</td></tr>
-    </tbody>
-  </table>
+  <div class="price">
+    <div class="pc">
+      <span class="st2">Шаг 1 · 2 месяца</span>
+      <h3>Установка контент-завода</h3>
+      <div class="sum"><s>500 000 ₽</s><b>290 000 ₽</b><small>за 2 месяца</small></div>
+      <ul class="l">
+        <li>Рынок, банк заголовков ниши, упаковка шапки и VK</li>
+        <li>Ленивые рилс и карусели с первой недели, пробный режим</li>
+        <li>Telegram-канал, бот с проверкой подписки, тест, кодовые слова</li>
+        <li>Мини-продукт и воронка на него, прогрев к потоку</li>
+        <li>Сквозная аналитика: от просмотра до оплаты</li>
+        <li>Регламент, шаблоны, инструкции для нейросети</li>
+        <li>Обучаем вашего специалиста и передаём ему производство</li>
+      </ul>
+    </div>
+    <div class="pc adm">
+      <span class="st2">Шаг 2 · с 3-го месяца</span>
+      <h3>Администрирование</h3>
+      <div class="sum"><b>от 50 000 ₽</b><small>в месяц</small></div>
+      <ul class="l">
+        <li>Ваш специалист каждый день выпускает рилс и карусели на заводе</li>
+        <li>Мы держим автоматизацию, ботов, кодовые слова и воронки</li>
+        <li>Сквозная аналитика и отчёт по людям каждую неделю</li>
+        <li>Банк заголовков раз в 2 недели, правки воронки, новые лид-магниты</li>
+        <li>Прогрев и продажи к каждому потоку вместе с Ариной</li>
+      </ul>
+      <p class="cap">Специалиста на производство вы нанимаете сами, ему достаточно уметь работать по нашему регламенту</p>
+    </div>
+  </div>
+  <div class="ins"><span class="i">?</span><p>Нет своего человека? <b>Ведём завод целиком сами: 95 000 ₽ в месяц</b> (вместо 150 000). Производство, воронки, аналитика и прогрев на нашей стороне</p></div>
 </section>
 
 <section id="q">
