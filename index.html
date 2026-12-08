@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Стратегия Арины Грибовой</title>
-<meta name="claude:search" content="Стратегия продвижения и контент-маркетинга для эксперта-трихолога, который обучает парикмахеров. Разбор Instagram и курса, недельный цикл контент-завода с кодовыми словами, путь подписчика до курса и три варианта работы с этапами. Похоже на коммерческое предложение агентства в виде одной длинной страницы">
+<meta name="claude:search" content="Стратегия продвижения для эксперта-трихолога, который обучает парикмахеров: ленивые рилс и карусели каждый день, пробный режим, кодовые слова, автоворонка в Telegram с интерактивным тестом, мини-продукты, прогрев к курсу и три варианта работы с контент-заводом. Похоже на коммерческое предложение агентства одной длинной страницей">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
 <style>
 /* VOICE: деловая стратегия агентства, спокойная, с цифрами и схемами, текст только подписи
    IDEA: рабочий протокол процедуры в салоне - шаги по порядку, как у Арины в курсе «Протокол идеального ухода»
-   PICTURE: «завод одного вопроса» - недельный цикл от триггерного вопроса до курса на первом экране
+   PICTURE: автоворонка на первом экране - от ленивого рилс до курса
    COLOUR and TYPE: глубокий синий (синий из анонса курса), белый, коралловый акцент; Playfair для заголовков, Montserrat для текста
    LAYOUT: полосы на всю ширину, контент до 1080px, на телефоне всё в одну колонку */
 :root{color-scheme:light dark;
   --bg:light-dark(#f3f5fb,#0e1430);--card:light-dark(#ffffff,#18204a);--ink:light-dark(#121833,#eef1ff);
   --muted:light-dark(#545c7a,#a9b1d6);--blue:#1f3a93;--blue-2:light-dark(#e6ebfa,#223063);--line:light-dark(#d9dff2,#2c3a73);
-  --coral:#ff6a4d;--coral-2:light-dark(#ffe7e1,#4a2a2a);
+  --coral:#ff6a4d;--coral-2:light-dark(#ffe7e1,#4a2a2a);--hi:light-dark(#1f3a93,#9fb4ff);
   --display:"Playfair Display",Georgia,serif;--body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -26,6 +26,7 @@ h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
 h2{font-weight:800;font-size:clamp(22px,3.4vw,32px)}
 h3{font-size:16.5px;font-weight:700}
 p{margin:0}
+a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,4vw) 64px;display:flex;flex-direction:column;gap:56px}
 section{display:flex;flex-direction:column;gap:18px}
 .k{align-self:flex-start;background:var(--coral);color:#fff;font-weight:700;font-size:13px;padding:5px 14px;border-radius:999px}
@@ -35,46 +36,49 @@ section{display:flex;flex-direction:column;gap:18px}
 .ins .i{width:30px;height:30px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font-weight:800}
 .ins b{color:#ffd2c8}
 .scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(16px,4vw);background:var(--card);border-bottom:1px solid var(--line)}
-.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--blue-2)}
+.scroll a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--blue-2)}
 @media(min-width:900px){.scroll{position:sticky;top:0;z-index:5}}
 html{scroll-padding-top:72px}
 
-/* Первый экран */
 .hero{background:var(--blue);color:#fff;padding:40px max(16px,4vw) 44px}
-.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr}}
 .hero h1{font-family:var(--display);font-size:clamp(32px,5vw,50px)}
 .hero .lead{font-size:17px;opacity:.94;max-width:48ch;margin-top:14px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .meta span{background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-size:13px}
-.loop{background:#fff;color:#121833;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.loop{background:#fff;color:#121833;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:7px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
 .loop .t{font-weight:800;font-size:14px;color:var(--blue)}
-.st{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border-radius:14px;padding:9px 12px;background:#eef2fc;font-size:14px}
-.st .n{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
-.st small{font-size:12px;color:#545c7a;text-align:right}
-.st.a{background:#fff1ed}.st.a .n{background:var(--coral)}
-.st.end{background:var(--blue);color:#fff}.st.end small{color:#dfe5ff}.st.end .n{background:#fff;color:var(--blue)}
 .fan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.fan div{background:#fff1ed;border-radius:10px;padding:7px 6px;text-align:center;font-size:12.5px;font-weight:700}
+.fan div{background:#fff1ed;border-radius:10px;padding:8px 6px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.3}
+.st{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;border-radius:14px;padding:8px 12px;background:#eef2fc;font-size:14px}
+.st .n{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12.5px}
+.st small{font-size:12px;color:#545c7a;text-align:right}
+.st.end{background:var(--blue);color:#fff}.st.end small{color:#dfe5ff}.st.end .n{background:#fff;color:var(--blue)}
 
-/* Плашки и графики */
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .num{background:var(--card);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
-.num b{font-size:clamp(24px,3vw,30px);font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .num b{color:#9fb4ff}}
-:root[data-theme=dark] .num b{color:#9fb4ff}
+.num b{font-size:clamp(24px,3vw,30px);font-weight:800;color:var(--hi);font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.num.no b{color:var(--coral)}
 .num span{font-size:13.5px;color:var(--muted)}
 .panel{background:var(--card);border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
-.bar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:14px}
-@media(max-width:480px){.bar{grid-template-columns:1fr 62px}.bar .tr{grid-column:1/-1;grid-row:2}}
-.tr{height:20px;background:var(--blue-2);border-radius:999px;overflow:hidden}
-.fl{height:100%;background:var(--blue);border-radius:999px}.fl.c{background:var(--coral)}
-.bar .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 74px;gap:10px;align-items:center;font-size:14px}
+@media(max-width:480px){.bar{grid-template-columns:1fr 74px}.bar .tr{grid-column:1/-1;grid-row:2}}
+.tr{height:18px;background:var(--blue-2);border-radius:999px;overflow:hidden}
+.fl{display:block;height:100%;background:var(--blue);border-radius:999px}.fl.c{background:var(--coral)}
+.bar .v{font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
 
-/* Путь подписчика */
+/* Макет ленивого рилс */
+.mock{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:center}
+@media(max-width:700px){.mock{grid-template-columns:1fr}}
+.phone{width:240px;justify-self:center;aspect-ratio:9/16;border-radius:30px;border:8px solid #121833;overflow:hidden;position:relative;background:linear-gradient(160deg,#c9b9a6 0%,#8d7a6a 45%,#3b3330 100%);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.phone .hl{position:absolute;left:12px;right:12px;top:22%;background:rgba(255,255,255,.94);color:#121833;border-radius:12px;padding:12px;font-weight:800;font-size:19px;line-height:1.15;text-align:center}
+.phone .cw{position:absolute;left:12px;right:12px;bottom:16px;background:rgba(18,24,51,.85);color:#fff;border-radius:12px;padding:9px 10px;font-size:12px;line-height:1.35}
+.phone .cw b{color:#ffb4a4}
+
 .flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:760px){.flows{grid-template-columns:1fr}}
 .flow{background:var(--card);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:7px}
@@ -85,7 +89,15 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-
 .fs.end{background:var(--blue);color:#fff;font-weight:700}.fs.end small{color:#dfe5ff}
 .dn{text-align:center;color:var(--coral);font-weight:800;line-height:1}
 
-/* Ритм */
+.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.aud{grid-template-columns:1fr}}
+.au{background:var(--card);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--blue)}
+.au.w{border-top-color:var(--coral)}
+.au .tp{font-size:12.5px;font-weight:700;color:var(--muted)}
+.row{display:grid;grid-template-columns:118px 1fr;gap:10px;font-size:14px;padding-top:8px;border-top:1px solid var(--line)}
+.row b{font-size:13px;color:var(--muted)}
+.cta{display:inline-flex;align-self:flex-start;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:12px 18px;min-height:44px;align-items:center}
+
 .rhythm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:860px){.rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.rhythm{grid-template-columns:1fr}}
@@ -93,11 +105,9 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-
 .rh .hd{background:var(--blue);color:#fff;font-weight:800;padding:10px 16px}
 .rh ul{margin:0;padding:12px 16px 14px 32px;font-size:14px;display:flex;flex-direction:column;gap:6px}
 
-/* Варианты */
 .vars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:900px){.vars{grid-template-columns:1fr}}
-.var{background:var(--card);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;border:2px solid transparent}
-.var.hit{border-color:var(--coral)}
+.var{background:var(--card);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
 .var .tg{font-size:12.5px;font-weight:700;color:var(--coral)}
 .var h3{font-family:var(--display);font-size:22px}
 .var .for{font-size:14px;color:var(--muted)}
@@ -109,19 +119,16 @@ table{width:100%;border-collapse:collapse;background:var(--card);border-radius:1
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{background:var(--blue);color:#fff;font-weight:700}
 td:first-child{font-weight:600}
-.ok{color:var(--blue);font-weight:800}
-:root[data-theme=dark] .ok{color:#9fb4ff}
+.ok{color:var(--hi);font-weight:800}
 .no{color:var(--muted)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-8.5em;color:var(--muted);font-weight:600}.stack td:empty{display:none}}
 
-/* Нужно от вас */
 .check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(max-width:640px){.check{grid-template-columns:1fr}}
 .ck{background:var(--card);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:14.5px}
 .ck .bx{width:20px;height:20px;border:2px solid var(--coral);border-radius:6px;margin-top:2px}
 .ck small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .src{font-size:13px;color:var(--muted)}
-.src a{color:inherit}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -130,257 +137,263 @@ td:first-child{font-weight:600}
 <header class="hero">
   <div class="hero-in">
     <div>
-      <h1>Контент-завод одного вопроса</h1>
-      <p class="lead">Стратегия продвижения и контент-маркетинга для Арины Грибовой: где проект сейчас, как каждый триггерный вопрос парикмахеров превращаем в подписчиков и учеников курса и как этим заводом управлять</p>
+      <h1>Охваты есть. Не хватает автоворонки</h1>
+      <p class="lead">Стратегия продвижения и контент-маркетинга для Арины Грибовой: как охваты превращаем в базу и продажи курса без новых съёмок и без ручной работы</p>
       <div class="meta"><span>Для Виктории и Арины</span><span>От Елены и Романа</span><span>Данные Instagram на 08.12.2026</span></div>
     </div>
-    <div class="loop" aria-label="Недельный цикл завода">
-      <div class="t">Одна неделя завода</div>
-      <div class="st"><span class="n">1</span>Триггерный вопрос недели<small>из вашего банка</small></div>
-      <div class="st"><span class="n">2</span>Мини-урок Арины на 10 минут<small>единственная съёмка</small></div>
-      <div class="st a"><span class="n">3</span>Из урока собираем<small>завод</small></div>
-      <div class="fan"><div>2 рилс</div><div>2 карусели</div><div>пост и баннер по базе</div></div>
-      <div class="st a"><span class="n">4</span>Кодовое слово под каждым<small>Instagram и VK</small></div>
-      <div class="st a"><span class="n">5</span>Урок приходит автоматически<small>ChatPlace</small></div>
-      <div class="st end"><span class="n">6</span>«Протокол идеального ухода»<small>курс от 29 900 ₽</small></div>
+    <div class="loop" aria-label="Автоворонка от ролика до курса">
+      <div class="t">Каждый день завод выпускает</div>
+      <div class="fan"><div>2 ленивых рилс в ленту</div><div>1 карусель</div><div>пробные рилс на новых людей</div></div>
+      <div class="st"><span class="n">1</span>Кодовое слово в комментарии<small>под каждым</small></div>
+      <div class="st"><span class="n">2</span>Автоответ в директ<small>без людей</small></div>
+      <div class="st"><span class="n">3</span>Telegram-бот, подписка на канал<small>своя база</small></div>
+      <div class="st"><span class="n">4</span>Интерактивный тест и урок Арины<small>подарок</small></div>
+      <div class="st"><span class="n">5</span>Мини-продукт<small>первая покупка</small></div>
+      <div class="st"><span class="n">6</span>Прогрев в канале и боте<small>к потоку</small></div>
+      <div class="st end"><span class="n">7</span>«Протокол идеального ухода»<small>от 29 900 ₽</small></div>
     </div>
   </div>
 </header>
 
 <nav class="scroll">
-  <a href="#now">Где вы сейчас</a><a href="#reach">Охваты</a><a href="#path">Путь до курса</a><a href="#zavod">Как устроен завод</a><a href="#vars">Три варианта работы</a><a href="#need">Нужно от вас</a>
+  <a href="#now">Где вы сейчас</a><a href="#prod">Производство</a><a href="#path">Автоворонка</a><a href="#aud">Две аудитории</a><a href="#lm">Лид-магнит</a><a href="#zavod">Ритм завода</a><a href="#vars">Варианты работы</a><a href="#q">Вопросы к вам</a>
 </nav>
 
 <main class="wrap">
 
 <section style="margin-top:44px">
   <span class="k">Коротко</span>
-  <h2>У Арины большая аудитория и сильный продукт, а между ними нет регулярного шага</h2>
+  <h2>Аудитория у Арины есть, а пути от ролика до покупки нет</h2>
   <ul class="l">
-    <li>55 тыс. подписчиков и курс с тремя тарифами от 29 900 до 69 900 ₽. Но с 2 ноября в ленте нет новых роликов Арины, а поток курса стартовал 23 ноября</li>
-    <li>В разделе Reels типичный ролик набирает около 3 700 просмотров, лучшие 16-22,7 тыс. Залетают характер Арины, провокация и живая практика, а анонсы, сертификаты и карточки курса собирают меньше всего. Последние ролики октября и ноября ниже типичного: 479-3 056</li>
-    <li>Ваш план уже готовый завод: вопрос недели → урок → рилс и карусели → кодовое слово. Не хватает людей, которые крутят его каждую неделю без пропусков и смотрят цифры</li>
-    <li>Предлагаем три варианта: ведём завод сами, строим и передаём вашей команде или ведём производство по вашему плану. Ниже, что входит в каждый и как идут этапы</li>
+    <li>55 тыс. подписчиков, типичный ролик набирает около 3 700 просмотров, лучшие 16-22,7 тыс. Охваты не главная проблема</li>
+    <li>Под роликами нет кодовых слов, нет бота, нет подарка, нет мини-продукта. Человек из ролика может только зайти в шапку и сразу попасть на курс за 29 900 ₽. Кто не готов купить сразу, уходит без следа</li>
+    <li>Весь контент держится на Арине: она снимает сама, и когда занята, лента стоит. Последняя её публикация вышла 2 ноября, за три недели до старта потока</li>
+    <li>Предлагаем завод, которому Арина не нужна каждый день: ленивые рилс и карусели ежедневно, пробный режим, кодовые слова в каждом ролике, автоворонка в Telegram с интерактивным тестом и мини-продуктом, прогрев к потоку</li>
   </ul>
 </section>
 
 <section id="now">
   <span class="k">1 · Где вы сейчас</span>
-  <h2>Instagram глазами нового подписчика</h2>
+  <h2>Охваты работают, воронки нет</h2>
   <div class="nums">
     <div class="num"><b>55 027</b><span>подписчиков в Instagram</span></div>
-    <div class="num"><b>2 635</b><span>публикаций за всё время</span></div>
-    <div class="num"><b>~3 700</b><span>просмотров у типичного ролика в разделе Reels (24 ролика)</span></div>
-    <div class="num"><b>02.11</b><span>последняя своя публикация в ленте</span></div>
+    <div class="num"><b>~3 700</b><span>просмотров у типичного ролика (24 ролика в разделе Reels)</span></div>
+    <div class="num no"><b>0</b><span>кодовых слов в подписях роликов, которые мы прочитали</span></div>
+    <div class="num no"><b>0</b><span>бесплатных шагов между роликом и курсом за 29 900 ₽</span></div>
   </div>
   <div class="two">
     <div class="panel">
       <h3>Что залетает, просмотры</h3>
-      <div class="bar"><span>Салон-музей Бубикопф, Сергиев Посад</span><span class="tr"><span class="fl c" style="width:100%;display:block"></span></span><span class="v">22,7 тыс</span></div>
-      <div class="bar"><span>«БРОВОЛОГ!!! Так меня уже давно не цепляло»</span><span class="tr"><span class="fl c" style="width:70%;display:block"></span></span><span class="v">16 тыс</span></div>
-      <div class="bar"><span>Арина в кадре, говорит</span><span class="tr"><span class="fl c" style="width:45%;display:block"></span></span><span class="v">10,3 тыс</span></div>
-      <div class="bar"><span>Практика на модели на семинаре</span><span class="tr"><span class="fl c" style="width:40%;display:block"></span></span><span class="v">8 968</span></div>
-      <div class="bar"><span>«Бесплатный марафон»</span><span class="tr"><span class="fl c" style="width:35%;display:block"></span></span><span class="v">7 941</span></div>
-      <div class="bar"><span>«Хватит верить в слёзы эльфа»</span><span class="tr"><span class="fl c" style="width:30%;display:block"></span></span><span class="v">6 713</span></div>
-      <p class="cap">Ещё один ролик набрал 18,9 тыс, его обложка на скрине обрезана</p>
+      <div class="bar"><span>Салон-музей Бубикопф, Сергиев Посад</span><span class="tr"><span class="fl c" style="width:100%"></span></span><span class="v">22,7 тыс</span></div>
+      <div class="bar"><span>«БРОВОЛОГ!!! Так меня уже давно не цепляло»</span><span class="tr"><span class="fl c" style="width:70%"></span></span><span class="v">16 тыс</span></div>
+      <div class="bar"><span>Арина в кадре, говорит</span><span class="tr"><span class="fl c" style="width:45%"></span></span><span class="v">10,3 тыс</span></div>
+      <div class="bar"><span>Практика на модели на семинаре</span><span class="tr"><span class="fl c" style="width:40%"></span></span><span class="v">8 968</span></div>
+      <div class="bar"><span>«Бесплатный марафон»</span><span class="tr"><span class="fl c" style="width:35%"></span></span><span class="v">7 941</span></div>
+      <div class="bar"><span>«Хватит верить в слёзы эльфа»</span><span class="tr"><span class="fl c" style="width:30%"></span></span><span class="v">6 713</span></div>
+      <p class="cap">Залетают характер Арины, её салон, работа руками и разоблачение конкретного мифа. Ещё один ролик набрал 18,9 тыс, его обложка на скрине обрезана</p>
     </div>
     <div class="panel">
       <h3>Что не залетает, просмотры</h3>
-      <div class="bar"><span>Выпускница с сертификатом</span><span class="tr"><span class="fl" style="width:8%;display:block"></span></span><span class="v">1 729</span></div>
-      <div class="bar"><span>Скрин трихоскопии на телефоне</span><span class="tr"><span class="fl" style="width:8%;display:block"></span></span><span class="v">1 768</span></div>
-      <div class="bar"><span>«Хватит молчать о проблемах ваших клиентов»</span><span class="tr"><span class="fl" style="width:8%;display:block"></span></span><span class="v">1 909</span></div>
-      <div class="bar"><span>Афиша семинара, Хабаровск 16-19 октября</span><span class="tr"><span class="fl" style="width:15%;display:block"></span></span><span class="v">3 397</span></div>
-      <div class="bar"><span>Карточка курса с программой и регалиями</span><span class="tr"><span class="fl" style="width:15%;display:block"></span></span><span class="v">3 400</span></div>
-      <div class="bar"><span>Последние ролики, 20.10-01.11</span><span class="tr"><span class="fl" style="width:13%;display:block"></span></span><span class="v">479-3 056</span></div>
-      <p class="cap">Два ролика одной серии: «Хватит верить в слёзы эльфа» набрал в 3,5 раза больше, чем «Хватит молчать о проблемах ваших клиентов». Конкретный миф цепляет, общий призыв нет</p>
+      <div class="bar"><span>Выпускница с сертификатом</span><span class="tr"><span class="fl" style="width:8%"></span></span><span class="v">1 729</span></div>
+      <div class="bar"><span>«Хватит молчать о проблемах ваших клиентов»</span><span class="tr"><span class="fl" style="width:8%"></span></span><span class="v">1 909</span></div>
+      <div class="bar"><span>Афиша семинара, Хабаровск</span><span class="tr"><span class="fl" style="width:15%"></span></span><span class="v">3 397</span></div>
+      <div class="bar"><span>Карточка курса с программой</span><span class="tr"><span class="fl" style="width:15%"></span></span><span class="v">3 400</span></div>
+      <div class="bar"><span>Последние ролики, 20.10-01.11</span><span class="tr"><span class="fl" style="width:13%"></span></span><span class="v">479-3 056</span></div>
+      <p class="cap">Анонсы, афиши и сертификаты собирают 1,7-3,4 тыс. Но даже ролик на 22,7 тыс. никуда не ведёт: в нём нет кодового слова, и зрители уходят, не оставив контакта</p>
     </div>
   </div>
-  <div class="ins"><span class="i">!</span><p>Аудитория приходит на <b>характер Арины, её салон и живую работу руками</b>. Анонсы, афиши и сертификаты набирают 1,7-3,4 тыс., лучшие ролики 7-23 тыс.. Поэтому продаём не афишей, а через вопрос недели, поданный в её манере</p></div>
-  <div class="two">
-    <div class="panel">
-      <h3>Что видит человек, который зашёл в профиль</h3>
-      <ul class="l">
-        <li>Шапка: «Учу работать с волосами и делаю это хорошо. Рабочая трихология. Косметическая Химия», салон-музей БубиКопф</li>
-        <li>Ссылка ведёт сразу на страницу курса с оплатой. Бесплатного шага, где парикмахер может попробовать подход Арины, нет</li>
-        <li>10 хайлайтов, из них про обучение один («Обучения»), остальные про салон, поездки и события</li>
-        <li>VK-сообщество только заведено</li>
-      </ul>
-      <div class="ins"><span class="i">!</span><p>Человек с холодного ролика видит <b>сразу курс за 29 900 ₽</b>. Это большой шаг для первого знакомства. Мини-урок по кодовому слову даёт ему шаг поменьше</p></div>
-    </div>
-  <div class="panel">
-    <h3>Кому и о чём курс, судя по странице</h3>
-    <ul class="l">
-      <li>Парикмахеры и мастера по уходу, которые хотят оценивать состояние кожи головы и волос и подбирать пилинги и уход «не по бренду, а по состоянию клиента и активным компонентам»</li>
-      <li>Модули: пилинги и тритментология. Практика на 4 моделях, сложные клиентские случаи, собственный протокол ухода</li>
-      <li>МИНИ 29 900 ₽, ПРОФИ 45 900 ₽, ПЕРСОНАЛЬНЫЙ 69 900 ₽, рассрочка на 12 месяцев от 2 500 ₽</li>
-    </ul>
-    <p class="cap">Из этих же формулировок собираем темы и обещания роликов: подбор ухода по состоянию, сложный клиент, пилинг кожи головы</p>
-  </div>
-  </div>
+  <div class="ins"><span class="i">!</span><p>Главная потеря не в охватах. <b>Тысячи людей смотрят ролики Арины и не попадают ни в базу, ни в воронку</b>. Каждый ролик без кодового слова - упущенные контакты</p></div>
 </section>
 
-<section id="reach">
-  <span class="k">2 · Охваты</span>
-  <h2>Как поднять просмотры без лишних съёмок</h2>
-  <div class="two">
-    <div class="panel">
-      <h3>Рычаги</h3>
-      <ul class="l">
-        <li><b>Регулярность.</b> 2 рилс и 2 карусели в неделю без пропусков, как вы и планируете. Если рилс летят лучше каруселей, переносим объём в рилс</li>
-        <li><b>Пробные рилс.</b> Instagram показывает их только тем, кто ещё не подписан. Проверяем хуки, не засоряя ленту, лучший вариант потом выпускаем на всех</li>
-        <li><b>Хуки из ниши.</b> Заголовки не сочиняем с нуля: собираем банк того, что реально залетело у экспертов по волосам и обучению мастеров, и переписываем под Арину</li>
-        <li><b>Четыре линии, которые у Арины уже залетают.</b> Разоблачение конкретного средства или мифа в серии «Хватит верить в...», живая реакция Арины, салон-музей Бубикопф, работа руками на модели. Вопрос недели подаём через одну из них</li>
-        <li><b>Без афиш в рилс.</b> Анонсы, сертификаты и программу курса уводим в карусели, пост по базе и автоответ после кодового слова</li>
-        <li><b>VK.</b> Те же ролики уходят в VK Клипы, карусели выходят постами в сообществе</li>
-      </ul>
+<section id="prod">
+  <span class="k">2 · Производство</span>
+  <h2>Ленивые рилс и карусели каждый день, без съёмок</h2>
+  <div class="mock">
+    <div class="phone" aria-label="Макет ленивого рилс">
+      <div class="hl">Хватит верить в слёзы эльфа</div>
+      <div class="cw">Напишите в комментариях <b>ПРОТОКОЛ</b> - пришлю тест «Какой вы мастер по уходу» и урок Арины</div>
     </div>
     <div class="panel">
-      <h3>Визуал без лишней нагрузки на Арину</h3>
+      <h3>Как это устроено</h3>
       <ul class="l">
-        <li>Арина снимает одно: урок на 10 минут. Рилс она собирает сама по теме и хуку, как вы и писали</li>
-        <li>Второй рилс недели делаем из урока: нарезка с хуком на экране и субтитрами</li>
-        <li>Карусели собираем в шаблоне по выбранному вами стилю: схемы, «до и после» с согласия клиентов, разбор состава ухода</li>
-        <li>Фото процедур и салона берём из вашего архива, общий фон - из стоков в том же стиле</li>
+        <li><b>Ленивый рилс</b> - крупный заголовок на спокойном фоне и описание с одним призывом. Арине не нужно сниматься. Заголовок на макете взят из её же ролика, который набрал 6 713</li>
+        <li><b>2 ленивых рилс в день</b> в основной ленте и <b>1 карусель в день</b>. У каждого своё кодовое слово и свой подарок</li>
+        <li><b>Пробный режим постоянно.</b> Instagram показывает пробные рилс только тем, кто ещё не подписан. Каждый день проверяем новые заголовки, лучшие выпускаем в ленту</li>
+        <li><b>Заголовки не сочиняем с нуля.</b> Собираем банк того, что реально залетело у экспертов по волосам и обучению мастеров, и переписываем под Арину</li>
+        <li><b>Смыслы берём у Арины:</b> 2 635 публикаций, записи семинаров и эфиров, программа курса. Её живые ролики остаются, но завод от них не зависит</li>
+        <li>Те же ролики уходят в VK Клипы, карусели выходят постами в VK-сообществе</li>
       </ul>
-      <p class="cap">Это наш ответ на главный риск трихологии: визуала нужно много. Большая его часть делается из урока и архива, а не из новых съёмок</p>
     </div>
   </div>
+  <p class="cap">Макет для понимания формата. Финальные заголовки проходят банк ниши и нашу проверку качества</p>
 </section>
 
 <section id="path">
-  <span class="k">3 · Путь до курса</span>
-  <h2>Путь парикмахера: сейчас и с заводом</h2>
+  <span class="k">3 · Автоворонка</span>
+  <h2>Путь от ролика до курса: сейчас и с заводом</h2>
   <div class="flows">
     <div class="flow">
       <h3>Сейчас (видно снаружи)</h3>
-      <div class="fs">Ролик или пост<small>нерегулярно</small></div><div class="dn">↓</div>
+      <div class="fs">Ролик без кодового слова<small>нерегулярно</small></div><div class="dn">↓</div>
       <div class="fs">Профиль, ссылка в шапке</div><div class="dn">↓</div>
-      <div class="fs gap">Бесплатного шага нет</div><div class="dn">↓</div>
+      <div class="fs gap">Ни подарка, ни базы, ни бота</div><div class="dn">↓</div>
       <div class="fs end">Страница курса<small>от 29 900 ₽</small></div>
+      <p class="cap">Кто не купил сразу, исчезает: контакта нет, догнать его нечем</p>
     </div>
     <div class="flow">
       <h3>С заводом</h3>
-      <div class="fs new">Рилс или карусель на вопрос недели<small>Instagram и VK</small></div><div class="dn">↓</div>
-      <div class="fs new">Кодовое слово в комментариях<small>одно на тему</small></div><div class="dn">↓</div>
+      <div class="fs new">Ленивый рилс, карусель, пробный рилс<small>каждый день</small></div><div class="dn">↓</div>
+      <div class="fs new">Кодовое слово в комментарии<small>своё у темы</small></div><div class="dn">↓</div>
       <div class="fs new">Автоответ в директ со ссылкой<small>ChatPlace</small></div><div class="dn">↓</div>
-      <div class="fs new">Мини-урок Арины на 10 минут<small>подарок</small></div><div class="dn">↓</div>
-      <div class="fs new">База в Telegram: пост по уроку с баннером<small>каждую неделю</small></div><div class="dn">↓</div>
-      <div class="fs new">Недорогой продукт для мастера<small>по решению Арины</small></div><div class="dn">↓</div>
-      <div class="fs end">Курс «Протокол идеального ухода»<small>в поток</small></div>
+      <div class="fs new">Бот проверяет подписку на Telegram-канал<small>база растёт</small></div><div class="dn">↓</div>
+      <div class="fs new">Тест и урок Арины<small>подарок</small></div><div class="dn">↓</div>
+      <div class="fs new">Мини-продукт<small>первая покупка</small></div><div class="dn">↓</div>
+      <div class="fs new">Прогрев: канал, бот, эфир<small>к потоку</small></div><div class="dn">↓</div>
+      <div class="fs end">Курс «Протокол идеального ухода»<small>от 29 900 ₽</small></div>
     </div>
   </div>
-  <div class="panel">
-    <h3>Что подсмотреть у соседней ниши: Регина, «Канал о здоровье волос»</h3>
-    <p class="cap">Трихолог-эстетист, говорит с женщинами, у которых выпадают волосы, а не с парикмахерами. Продукт другой, но два хода переносятся на Арину</p>
-    <div class="two">
-      <ul class="l">
-        <li><b>Своя база в Telegram: 70 968 подписчиков.</b> Канал не зависит от охватов Instagram и банов. Для Арины это место, где живёт «пост по базе» и куда приходят все, кто написал кодовое слово</li>
-        <li><b>Недорогой продукт без участия автора: «Схемы» за 4 500 ₽.</b> Готовые схемы ухода по проблемам, без консультаций и поддержки. Продаётся сам, время автора не тратит</li>
-      </ul>
-      <ul class="l">
-        <li><b>Что можно сделать у Арины.</b> Шаг между бесплатным уроком и курсом за 29 900 ₽: справочник активов или протокол одного пилинга для мастера. Что именно выделить, решает Арина: это часть её курса</li>
-        <li><b>Что не переносим.</b> Промокоды брендов на её странице: у Арины курс построен на подборе «не по бренду», партнёрские скидки этому противоречат</li>
-      </ul>
+  <div class="ins"><span class="i">→</span><p>Промежуточный шаг работает сам: слово, ответ, бот, подарок. <b>Никто не переписывается вручную</b>. У каждого слова своя метка, и в отчёте видно, какой ролик дал контакты, какой продажи, а какой только просмотры</p></div>
+</section>
+
+<section id="aud">
+  <span class="k">4 · Две аудитории</span>
+  <h2>Мастера сейчас, женщины как вторая воронка</h2>
+  <div class="aud">
+    <div class="au">
+      <span class="tp">Главная, уже есть</span>
+      <h3>Парикмахеры и мастера по уходу</h3>
+      <div class="row"><b>Чего хотят</b><span>подбирать уход и пилинги по состоянию, а не по бренду, брать сложных клиентов, поднять чек</span></div>
+      <div class="row"><b>Подарок</b><span>тест «Какой вы мастер по уходу» и урок Арины</span></div>
+      <div class="row"><b>Мини-продукт</b><span>справочник активов или рецепт авторского пилинга: оба уже есть внутри курса</span></div>
+      <div class="row"><b>Главный продукт</b><span>курс «Протокол идеального ухода», 29 900 / 45 900 / 69 900 ₽</span></div>
+    </div>
+    <div class="au w">
+      <span class="tp">Новая, предлагаем проверить</span>
+      <h3>Женщины, которые ухаживают за волосами сами</h3>
+      <div class="row"><b>Чего хотят</b><span>понять, что происходит с волосами и кожей головы, и подобрать домашний уход без лишних трат</span></div>
+      <div class="row"><b>Подарок</b><span>свой тест про домашний уход</span></div>
+      <div class="row"><b>Продукт</b><span>недорогой мини-курс или схемы домашнего ухода без участия Арины</span></div>
+      <div class="row"><b>Пример в нише</b><span>Регина, «Канал о здоровье волос»: 70 968 подписчиков в Telegram, «Схемы» ухода за 4 500 ₽ без консультаций</span></div>
     </div>
   </div>
-  <div class="ins"><span class="i">→</span><p>Каждое кодовое слово отмечено своей темой. В отчёте видно, <b>какой вопрос дал слова, какой дал переходы на курс, а какой только просмотры</b>. Следующие темы выбираем по этим цифрам</p></div>
+  <p class="cap">Обе воронки работают на одном заводе, отличаются кодовые слова, подарки и каналы. Где проходит граница экспертизы Арины для продукта женщинам, решаем вместе с ней</p>
+</section>
+
+<section id="lm">
+  <span class="k">5 · Лид-магнит</span>
+  <h2>Интерактивный подарок вместо «ссылки в шапке»</h2>
+  <div class="two">
+    <div class="panel">
+      <h3>Прототип: тест «Какой вы мастер по уходу?»</h3>
+      <ul class="l">
+        <li>6 ситуаций из дня в салоне, 2 минуты</li>
+        <li>4 типа: мастер по линейке, мастер проверенных рецептов, мастер по состоянию, мастер на старте ухода</li>
+        <li>В результате: чего не хватает, логика Арины «что → зачем → почему → для кого» и кнопка за уроком в Telegram</li>
+        <li>Каждый тип ведёт к своему уроку и к своему тарифу курса</li>
+      </ul>
+      <a class="cta" href="https://kursk-24.github.io/gribova-strategiya/test/">Пройти тест</a>
+      <p class="cap">Собран по странице курса и подписям Арины. Формулировки она правит своими словами</p>
+    </div>
+    <div class="panel">
+      <h3>Что ещё можно сделать</h3>
+      <ul class="l">
+        <li>Калькулятор для мастера: сколько даёт услуга ухода в месяц при вашем потоке клиентов. Цифры берём из практики Арины</li>
+        <li>Тест для женщин про домашний уход, на вход второй воронки</li>
+        <li>Короткий видеоурок Арины из записей семинаров, если готового урока нет</li>
+      </ul>
+      <p class="cap">Подарок выдаётся в боте автоматически после подписки на канал. Арина ничего не отправляет руками</p>
+    </div>
+  </div>
 </section>
 
 <section id="zavod">
-  <span class="k">4 · Как устроен завод</span>
+  <span class="k">6 · Ритм завода</span>
   <h2>Что происходит каждый день, неделю и месяц</h2>
   <div class="rhythm">
-    <div class="rh"><div class="hd">Каждую неделю</div><ul><li>вопрос недели и хуки</li><li>урок Арины → текст нейросетью</li><li>2 рилс, 2 карусели</li><li>пост по базе и баннер</li><li>публикация в Instagram и VK</li></ul></div>
-    <div class="rh"><div class="hd">Постоянно</div><ul><li>кодовые слова и автоответы</li><li>выдача урока</li><li>проверка, что ссылки живые</li></ul></div>
-    <div class="rh"><div class="hd">Каждые 2 недели</div><ul><li>что залетает в нише</li><li>новые хуки в банк</li><li>какие темы повторить</li></ul></div>
-    <div class="rh"><div class="hd">Каждый месяц</div><ul><li>отчёт: просмотры → слова → урок → переходы на курс</li><li>что усилить, что убрать</li><li>план тем на следующий месяц</li></ul></div>
+    <div class="rh"><div class="hd">Каждый день</div><ul><li>2 ленивых рилс в ленту</li><li>1 карусель</li><li>пробные рилс</li><li>кодовые слова и автоответы</li></ul></div>
+    <div class="rh"><div class="hd">Каждую неделю</div><ul><li>посты в Telegram-канале</li><li>отчёт: просмотры → слова → бот → тест → покупки</li></ul></div>
+    <div class="rh"><div class="hd">Каждые 2 недели</div><ul><li>что залетает в нише</li><li>новые заголовки в банк</li><li>какие темы повторить</li></ul></div>
+    <div class="rh"><div class="hd">Каждый месяц</div><ul><li>разбор всей воронки</li><li>новый подарок или мини-продукт на тест</li><li>прогрев к следующему потоку</li></ul></div>
   </div>
   <div class="panel">
-    <h3>Из чего завод собран</h3>
-    <div class="two">
-      <ul class="l">
-        <li>Банк триггерных вопросов (ваш) и банк хуков ниши (наш)</li>
-        <li>Шаблоны каруселей и обложек рилс в вашем стиле</li>
-        <li>Инструкции для нейросети: урок → сценарий рилс, карусель, пост</li>
-      </ul>
-      <ul class="l">
-        <li>Сценарии кодовых слов в ChatPlace</li>
-        <li>Таблица учёта: каждая тема, слово, просмотры, выдачи, переходы</li>
-        <li>Регламент недели: кто, что и к какому дню</li>
-      </ul>
-    </div>
-    <p class="cap">Месяц завода: 4 урока, 8-10 рилс, 8-10 каруселей, 4 поста по базе с баннерами. Остаётся за Ариной: урок на 10 минут и свои рилс по теме и хуку</p>
+    <h3>Прогрев к потоку</h3>
+    <ul class="l">
+      <li>В канале и боте: разборы клиентских случаев, «до и после», истории выпускниц, мифы о средствах в стиле «Хватит верить в...»</li>
+      <li>Перед потоком эфир или мастер-класс Арины. Формат «бесплатного марафона» у неё уже был и собрал 7 941 просмотр</li>
+      <li>Открытие продаж для базы, которая набралась через кодовые слова и тест</li>
+    </ul>
+    <p class="cap">Остаётся за Ариной: «да» на смыслы и эфир перед потоком. Остальное делает завод</p>
   </div>
 </section>
 
 <section id="vars">
-  <span class="k">5 · Три варианта работы</span>
+  <span class="k">7 · Три варианта работы</span>
   <h2>Кто управляет заводом</h2>
-  <p class="sub">Во всех вариантах один и тот же завод. Разница в том, кто решает, о чём говорим, и кто отвечает за цифры</p>
+  <p class="sub">Во всех вариантах один и тот же завод. Разница в том, кто принимает решения и отвечает за цифры</p>
   <div class="vars">
     <div class="var">
       <span class="tg">Вариант 1</span>
       <h3>Управляем заводом</h3>
-      <p class="for">Для тех, кто хочет отдать продвижение целиком: от выбора тем до разбора цифр</p>
+      <p class="for">Отдаёте продвижение целиком: от смыслов до продаж из воронки</p>
       <div class="stg">
-        <div class="sg"><b>Недели 1-2</b><span>Разбор профиля и ниши, упаковка шапки, хайлайтов и VK, банк хуков, кодовые слова, первый цикл</span></div>
-        <div class="sg"><b>Месяц 1-2</b><span>Полный ритм завода, пробные рилс, отчёт каждые 2 недели</span></div>
-        <div class="sg"><b>С 3-го месяца</b><span>Усиливаем то, что дало переходы на курс, новые подарки, прогрев к следующему потоку</span></div>
+        <div class="sg"><b>Недели 1-2</b><span>Банк заголовков ниши, упаковка шапки и VK, Telegram-канал и бот, тест, первые кодовые слова, первые ленивые рилс</span></div>
+        <div class="sg"><b>Месяц 1-2</b><span>Полный ритм: 2 рилс и карусель в день, пробный режим, мини-продукт, отчёт каждую неделю</span></div>
+        <div class="sg"><b>С 3-го месяца</b><span>Вторая воронка для женщин, прогрев и продажи потока из базы</span></div>
       </div>
-      <p class="you">От вас: «да» на темы, урок Арины раз в неделю</p>
+      <p class="you">От вас: «да» на смыслы, материалы Арины, эфир перед потоком</p>
     </div>
     <div class="var">
       <span class="tg">Вариант 2</span>
       <h3>Управляем, потом передаём</h3>
-      <p class="for">Для тех, кто хочет свою команду, но не хочет строить завод методом проб</p>
+      <p class="for">Хотите свою команду, но без месяцев проб и ошибок</p>
       <div class="stg">
         <div class="sg"><b>Месяц 1</b><span>Строим и запускаем завод, как в варианте 1</span></div>
         <div class="sg"><b>Месяц 2</b><span>Ведём вместе с вашим человеком: он делает, мы проверяем</span></div>
-        <div class="sg"><b>Месяц 3</b><span>Передаём регламент, шаблоны, инструкции для нейросети и таблицу учёта. Дальше разбор раз в месяц по желанию</span></div>
+        <div class="sg"><b>Месяц 3</b><span>Передаём регламент, шаблоны, инструкции для нейросети, сценарии бота и таблицу учёта. Дальше разбор раз в месяц по желанию</span></div>
       </div>
-      <p class="you">От вас: человек в команде на передачу, урок Арины раз в неделю</p>
+      <p class="you">От вас: человек в команде на передачу</p>
     </div>
-    <div class="var hit">
-      <span class="tg">Вариант 3 · ближе всего к вашему запросу</span>
-      <h3>Ведём производство</h3>
-      <p class="for">Для тех, у кого план и вопросы уже есть: Виктория решает, о чём говорим, мы делаем и выкладываем</p>
+    <div class="var">
+      <span class="tg">Вариант 3</span>
+      <h3>Ведение</h3>
+      <p class="for">Завод и воронки строим мы, решения по темам и продажам остаются за вами</p>
       <div class="stg">
-        <div class="sg"><b>Неделя 1</b><span>Минимальная упаковка профиля и VK, шаблоны, кодовые слова в ChatPlace</span></div>
-        <div class="sg"><b>Каждую неделю</b><span>Урок → 2 рилс, 2 карусели, пост и баннер, публикация в Instagram и VK</span></div>
-        <div class="sg"><b>Каждый месяц</b><span>Короткий отчёт по цифрам ChatPlace и что залетело в нише</span></div>
+        <div class="sg"><b>Недели 1-2</b><span>Запуск завода и автоворонки, как в варианте 1</span></div>
+        <div class="sg"><b>Каждый день</b><span>Ленивые рилс, карусели, публикация в Instagram и VK, кодовые слова работают</span></div>
+        <div class="sg"><b>Каждый месяц</b><span>Отчёт по цифрам воронки</span></div>
       </div>
-      <p class="you">От вас: вопрос недели, урок Арины, решения по темам</p>
+      <p class="you">От вас: темы, решения по продажам и прогреву</p>
     </div>
   </div>
   <table class="stack">
     <thead><tr><th>Кто что делает</th><th>Вариант 1</th><th>Вариант 2</th><th>Вариант 3</th></tr></thead>
     <tbody>
-      <tr><td>Темы и вопрос недели</td><td class="ok">мы</td><td>мы → ваш человек</td><td class="no">вы</td></tr>
-      <tr><td>Хуки из ниши</td><td class="ok">мы</td><td>мы → ваш человек</td><td class="ok">мы</td></tr>
-      <tr><td>Рилс, карусели, пост, баннер</td><td class="ok">мы</td><td>мы → ваш человек</td><td class="ok">мы</td></tr>
-      <tr><td>Кодовые слова и выдача урока</td><td class="ok">мы</td><td>настраиваем мы, ведёт ваш человек</td><td class="ok">мы</td></tr>
+      <tr><td>Ленивые рилс и карусели каждый день</td><td class="ok">мы</td><td>мы → ваш человек</td><td class="ok">мы</td></tr>
+      <tr><td>Пробный режим и банк заголовков</td><td class="ok">мы</td><td>мы → ваш человек</td><td class="ok">мы</td></tr>
+      <tr><td>Бот, тест, кодовые слова</td><td class="ok">мы</td><td>строим мы, ведёт ваш человек</td><td class="ok">мы</td></tr>
+      <tr><td>Мини-продукт и вторая воронка</td><td class="ok">мы</td><td>вместе</td><td class="no">по вашему решению</td></tr>
+      <tr><td>Прогрев к потоку</td><td class="ok">мы</td><td>вместе → вы</td><td class="no">вы</td></tr>
       <tr><td>Разбор цифр и решения</td><td class="ok">мы</td><td>вместе → вы</td><td class="no">вы, мы даём отчёт</td></tr>
-      <tr><td>Пробные рилс и новые подарки</td><td class="ok">мы</td><td>учим</td><td class="no">нет</td></tr>
     </tbody>
   </table>
 </section>
 
-<section id="need">
-  <span class="k">6 · Нужно от вас</span>
-  <h2>Что понадобится на старте</h2>
+<section id="q">
+  <span class="k">8 · Вопросы к вам</span>
+  <h2>Что нужно понять на встрече</h2>
   <div class="check">
-    <div class="ck"><span class="bx"></span><div>Банк триггерных вопросов<small>с него начинается каждая неделя</small></div></div>
-    <div class="ck"><span class="bx"></span><div>Пример выбранного стиля<small>для шаблонов каруселей и обложек</small></div></div>
-    <div class="ck"><span class="bx"></span><div>Доступ к ChatPlace и VK-сообществу<small>для кодовых слов и публикаций</small></div></div>
-    <div class="ck"><span class="bx"></span><div>Что такое «база»<small>Telegram, почта или чат учеников, сколько в ней людей. Если Telegram-канала нет, заводим</small></div></div>
-    <div class="ck"><span class="bx"></span><div>Итоги потока 23 ноября и дата следующего<small>под него строим прогрев</small></div></div>
-    <div class="ck"><span class="bx"></span><div>Статистика пробных рилс за 30 дней<small>скрин изнутри Instagram</small></div></div>
-    <div class="ck"><span class="bx"></span><div>Архив фото и видео процедур<small>и согласие клиентов на «до и после»</small></div></div>
-    <div class="ck"><span class="bx"></span><div>Какой вариант работы ближе<small>1, 2 или 3</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Как сейчас работаете с базой<small>есть ли Telegram-канал, рассылка, чат выпускниц, сколько в них людей</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Как продаёте курс<small>ждёте заявки со страницы или есть прогрев, переписка, эфиры</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Итоги потока 23 ноября<small>сколько продаж и откуда пришли покупатели</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Дата следующего потока<small>под неё строим прогрев</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Что уже настроено в ChatPlace<small>какие кодовые слова были и что они дали</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Пробовали ли пробный режим<small>скрин статистики изнутри Instagram за 30 дней</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Какие материалы есть<small>записи семинаров и эфиров, рабочая тетрадь, справочник активов</small></div></div>
+    <div class="ck"><span class="bx"></span><div>Готова ли Арина ко второй аудитории<small>продукт для женщин и его границы</small></div></div>
   </div>
 </section>
 
-<p class="src">Источники: лента Instagram @arisha.gennadevna (публичные данные на 08.12.2026: 10 последних публикаций, из них 4 собственных ролика) и скрины раздела Reels с просмотрами 24 роликов, Taplink и превью Telegram-канала Регины (taplink.cc/curlegina) на 08.12.2026, страница курса lp.arinagribova.ru/course1, переписка с Викторией 11.11 и 16.11. VK-сообщество снаружи не открылось</p>
+<p class="src">Источники: лента Instagram @arisha.gennadevna (публичные данные на 08.12.2026) и скрины раздела Reels с просмотрами 24 роликов, страница курса lp.arinagribova.ru/course1, Taplink и превью Telegram-канала Регины (taplink.cc/curlegina), переписка с Викторией 11.11 и 16.11</p>
 
 </main>
 </body>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Какой вы мастер по уходу</title>
+<meta name="description" content="Тест для парикмахеров на 2 минуты: как вы подбираете уход и пилинги клиенту и чего не хватает, чтобы результат был предсказуемым">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+/* VOICE: тёплый, профессиональный разговор мастера с мастером
+   IDEA: карта протокола ухода - шаги и отметки, как в рабочей тетради курса
+   PICTURE: крупный вопрос и варианты-карточки, прогресс шагами протокола
+   COLOUR and TYPE: глубокий синий, белый, коралловый акцент; Playfair + Montserrat
+   LAYOUT: одна колонка, удобно большим пальцем на телефоне */
+:root{color-scheme:light;--bg:#f3f5fb;--card:#fff;--ink:#121833;--muted:#545c7a;--blue:#1f3a93;--blue-2:#e6ebfa;--coral:#ff6a4d;--coral-2:#ffe7e1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Montserrat",system-ui,sans-serif}
+.app{max-width:560px;margin:0 auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px;min-height:100vh}
+h1,h2{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(30px,8vw,40px)}
+h2{font-size:clamp(22px,6vw,28px)}
+p{margin:0}
+.top{background:var(--blue);color:#fff;border-radius:24px;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+.top .who{font-size:13.5px;opacity:.85}
+.top p{opacity:.95}
+.pill{align-self:flex-start;background:var(--coral);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
+.btn{appearance:none;border:0;border-radius:16px;background:var(--coral);color:#fff;font:700 17px "Montserrat",sans-serif;padding:16px 18px;min-height:52px;cursor:pointer;width:100%}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.steps{display:flex;gap:6px}
+.steps i{flex:1;height:6px;border-radius:999px;background:var(--blue-2)}
+.steps i.on{background:var(--coral)}
+.cnt{font-size:13.5px;color:var(--muted)}
+.q{background:var(--card);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{appearance:none;text-align:left;border:2px solid var(--blue-2);background:var(--card);border-radius:16px;padding:14px 16px;font:500 16px/1.4 "Montserrat",sans-serif;color:var(--ink);cursor:pointer;min-height:52px}
+.opt:hover{border-color:var(--blue)}
+.res{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.lbl{font-size:13px;font-weight:700;color:var(--coral)}
+.quote{background:var(--blue);color:#fff;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.quote small{opacity:.8}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700}
+.chain span{background:var(--coral-2);border-radius:999px;padding:6px 12px;font-size:14px}
+.chain b{color:var(--coral)}
+.note{font-size:13px;color:var(--muted);text-align:center}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main class="app">
+
+<section id="start" class="res">
+  <div class="top">
+    <span class="pill">Тест для мастеров · 2 минуты</span>
+    <h1>Какой вы мастер по уходу?</h1>
+    <p>6 ситуаций из обычного дня в салоне. В конце узнаете, как вы сейчас подбираете уход и пилинги клиенту и какого шага не хватает, чтобы результат был предсказуемым</p>
+    <p class="who">По материалам курса Арины Грибовой «Протокол идеального ухода»</p>
+  </div>
+  <button class="btn" id="go">Начать</button>
+</section>
+
+<section id="quiz" class="res hide">
+  <div class="steps" id="steps"></div>
+  <p class="cnt" id="cnt"></p>
+  <div class="q">
+    <h2 id="qt"></h2>
+    <div class="opts" id="opts"></div>
+  </div>
+</section>
+
+<section id="result" class="res hide">
+  <div class="top">
+    <span class="pill">Ваш тип</span>
+    <h1 id="rh"></h1>
+    <p id="rd"></p>
+  </div>
+  <div class="card">
+    <span class="lbl">Чего не хватает</span>
+    <p id="rg"></p>
+  </div>
+  <div class="quote">
+    <small>Логика, которой Арина учит на курсе</small>
+    <div class="chain"><span>что</span><b>→</b><span>зачем</span><b>→</b><span>почему</span><b>→</b><span>для кого</span></div>
+    <p id="rs"></p>
+  </div>
+  <div class="card">
+    <span class="lbl">Ваш следующий шаг</span>
+    <p>Бесплатный урок Арины на 10 минут по вашему типу ждёт в Telegram</p>
+    <button class="btn" id="tg">Забрать урок в Telegram</button>
+    <button class="btn ghost" id="again">Пройти ещё раз</button>
+  </div>
+</section>
+
+<p class="note">Прототип для обсуждения. Формулировки Арина правит своими словами</p>
+</main>
+
+<script>
+{
+const T={
+ brand:{h:'Мастер по линейке',d:'Вы хорошо знаете бренд, с которым работаете, и подбираете уход внутри его линейки. Клиентке это удобно: всё из одной банки и понятно, что купить домой',
+  g:'Когда случай не укладывается в линейку, опоры нет. Средство подобрано по бренду, а не по состоянию кожи головы и волос, поэтому результат то есть, то нет',
+  s:'Арина учит подбирать пилинги и уход не по бренду, а по состоянию клиента и активным компонентам. Тогда любую линейку вы читаете как набор инструментов'},
+ habit:{h:'Мастер проверенных рецептов',d:'У вас есть пара средств, которые не подводят, и вы ставите их почти всем. Это быстро и в большинстве случаев работает',
+  g:'Сложный клиент ломает схему: то, что помогло десяти, одиннадцатой не подходит. Объяснить, почему, сложно, и клиентка уходит с сомнением',
+  s:'Готовый рецепт отвечает на вопрос «что». Чтобы работать со сложными случаями, нужны ещё «зачем», «почему» и «для кого». Этой логике посвящён курс'},
+ state:{h:'Мастер по состоянию',d:'Вы сначала смотрите кожу головы и волосы, потом выбираете, и можете объяснить клиентке каждый шаг. Это уже основа собственного протокола',
+  g:'Следующий уровень: собрать свои протоколы ухода и пилингов под разные состояния и уверенно брать самые сложные случаи. Это и рост чека',
+  s:'На курсе вы разрабатываете собственный протокол ухода и разбираете сложные клиентские случаи с куратором'},
+ start:{h:'Мастер на старте ухода',d:'Стрижки и окрашивания у вас получаются, а уходы и пилинги пока в стороне. Хочется ввести их в работу, но непонятно, с чего начать и как не навредить',
+  g:'Не хватает базы: как оценить состояние кожи головы и волос и как устроены активные компоненты. Без неё страшно предлагать услугу',
+  s:'Арина собрала логику работы с пилингами и салонными уходами так, чтобы её можно было сразу применять в работе с клиентами'}
+};
+const Q=[
+ {t:'Клиентка в кресле: «волосы стали какие-то не такие». Что вы делаете первым?',o:[['Предлагаю уход из линейки, с которой работаю','brand'],['Ставлю свой проверенный уход, он почти всем подходит','habit'],['Смотрю кожу головы и волосы, расспрашиваю, потом выбираю','state'],['Теряюсь: это скорее вопрос к трихологу','start']]},
+ {t:'Как вы выбираете пилинг для кожи головы?',o:[['По рекомендации технолога бренда','brand'],['Один-два проверенных на все случаи','habit'],['По составу и активным компонентам под состояние','state'],['Пилинги пока не делаю','start']]},
+ {t:'Клиентка спрашивает: «А зачем мне это?»',o:[['Пересказываю, что написано у бренда','brand'],['Говорю, что это хорошо для волос','habit'],['Объясняю, что делает уход именно для её состояния','state'],['Сложно объяснить, обычно не спрашивают','start']]},
+ {t:'Уход, который всегда работал, у новой клиентки не дал результата. Ваши действия?',o:[['Пробую другое средство той же линейки','brand'],['Повторяю: наверное, нужно больше процедур','habit'],['Разбираюсь, что в её случае иначе, и меняю протокол','state'],['Не знаю, что делать дальше','start']]},
+ {t:'Сколько уходовых услуг в вашем прайсе кроме стрижки и окрашивания?',o:[['1-2, от бренда','brand'],['Одна, моя фирменная','habit'],['Несколько своих под разные состояния','state'],['Пока ни одной','start']]},
+ {t:'Что хочется получить в первую очередь?',o:[['Свободу от одной линейки','brand'],['Уверенность со сложными клиентами','habit'],['Свои протоколы и рост чека','state'],['Понять, с чего начать уходы','start']]}
+];
+let i=0,score={brand:0,habit:0,state:0,start:0};
+const $=id=>document.getElementById(id);
+const show=id=>{for(const s of ['start','quiz','result'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)};
+function render(){
+  $('steps').innerHTML=Q.map((_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
+  $('cnt').textContent='Вопрос '+(i+1)+' из '+Q.length;
+  $('qt').textContent=Q[i].t;
+  $('opts').innerHTML='';
+  Q[i].o.forEach(([txt,k])=>{const b=document.createElement('button');b.className='opt';b.textContent=txt;b.onclick=()=>{score[k]++;i++;i<Q.length?render():finish()};$('opts').appendChild(b)});
+}
+function finish(){
+  const order=['state','habit','brand','start'];
+  const top=order.reduce((a,k)=>score[k]>score[a]?k:a,order[0]);
+  const r=T[top];
+  $('rh').textContent=r.h;$('rd').textContent=r.d;$('rg').textContent=r.g;$('rs').textContent=r.s;
+  show('result');
+}
+$('go').onclick=()=>{i=0;score={brand:0,habit:0,state:0,start:0};render();show('quiz')};
+$('again').onclick=()=>show('start');
+$('tg').onclick=()=>{$('tg').textContent='В рабочей версии кнопка ведёт в бот Арины';};
+}
+</script>
+</body>
+</html>
