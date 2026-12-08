@@ -41,7 +41,7 @@ section{display:flex;flex-direction:column;gap:18px}
 html{scroll-padding-top:72px}
 
 .hero{background:var(--blue);color:#fff;padding:40px max(16px,4vw) 44px}
-.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr}}
 .hero h1{font-family:var(--display);font-size:clamp(32px,5vw,50px)}
 .hero .lead{font-size:17px;opacity:.94;max-width:48ch;margin-top:14px}
@@ -56,6 +56,16 @@ html{scroll-padding-top:72px}
 .st small{font-size:12px;color:#545c7a;text-align:right}
 .st.end{background:var(--blue);color:#fff}.st.end small{color:#dfe5ff}.st.end .n{background:#fff;color:var(--blue)}
 
+.hero-t{display:flex;flex-direction:column;gap:0}
+.kick{align-self:flex-start;background:rgba(255,255,255,.14);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;margin-bottom:16px}
+.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.04}
+.ph{margin:0;position:relative;justify-self:center;width:min(100%,440px)}
+.ph img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:28px;display:block;border:5px solid var(--coral);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.ph .who{position:absolute;left:14px;bottom:14px;background:#fff;color:#121833;border-radius:14px;padding:8px 12px;font-size:12.5px;line-height:1.3;max-width:70%}
+.ph .who b{display:block;font-size:15px}
+.chips{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:#fff;color:#121833;border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:700}
+.chips li:nth-child(odd){background:var(--coral);color:#fff}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .num{background:var(--card);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
 .num b{font-size:clamp(24px,3vw,30px);font-weight:800;color:var(--hi);font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
@@ -161,23 +171,19 @@ td:first-child{font-weight:600}
 
 <header class="hero">
   <div class="hero-in">
-    <div>
-      <div class="face"><img src="img/arina.jpg" alt="Арина Грибова"><span><b>Арина Грибова</b>трихолог, преподаватель для парикмахеров, @arisha.gennadevna</span></div>
-      <h1>Охваты есть. Не хватает автоворонки</h1>
-      <p class="lead">Стратегия продвижения и контент-маркетинга для Арины Грибовой: как охваты превращаем в базу и продажи курса без новых съёмок и без ручной работы</p>
-      <div class="meta"><span>Для Виктории и Арины</span><span>От Елены и Романа</span><span>Данные Instagram на 08.12.2026</span></div>
+    <div class="hero-t">
+      <span class="kick">Стратегия продвижения · Арина Грибова</span>
+      <h1>Контент-завод на нейронках</h1>
+      <p class="lead">Встраиваем завод в ваш проект и бизнес и автоматизируем до 80% рутинных действий: контент, воронки, ответы людям и аналитику. Арина остаётся экспертом, а не оператором соцсетей</p>
+      <div class="meta"><span>Для Виктории и Арины</span><span>От Елены и Романа</span><span>08.12.2026</span></div>
     </div>
-    <div class="loop" aria-label="Автоворонка от ролика до курса">
-      <div class="t">Каждый день завод выпускает 8 единиц контента</div>
-      <div class="fan"><div>2 ленивых рилс в ленту</div><div>3 пробных рилс</div><div>1 карусель</div><div>1 пост в VK</div><div>1 пост в Telegram</div><div>≈ 240 в месяц</div></div>
-      <div class="st"><span class="n">1</span>Кодовое слово в комментарии<small>под каждым</small></div>
-      <div class="st"><span class="n">2</span>Автоответ в директ<small>без людей</small></div>
-      <div class="st"><span class="n">3</span>Telegram-бот, подписка на канал<small>своя база</small></div>
-      <div class="st"><span class="n">4</span>Интерактивный тест и урок Арины<small>подарок</small></div>
-      <div class="st"><span class="n">5</span>Мини-продукт<small>первая покупка</small></div>
-      <div class="st"><span class="n">6</span>Прогрев в канале и боте<small>к потоку</small></div>
-      <div class="st end"><span class="n">7</span>«Протокол идеального ухода»<small>от 29 900 ₽</small></div>
-    </div>
+    <figure class="ph">
+      <img src="img/arina.jpg" alt="Арина Грибова">
+      <figcaption class="who"><b>Арина Грибова</b>трихолог, преподаватель для парикмахеров</figcaption>
+      <ul class="chips" aria-label="Что берёт на себя завод">
+        <li>Ленивые рилс</li><li>Карусели</li><li>Кодовые слова</li><li>Telegram-бот</li><li>Лид-магниты</li><li>Сквозная аналитика</li>
+      </ul>
+    </figure>
   </div>
 </header>
 
