@@ -139,9 +139,10 @@
   .proof-img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
 
   details.acc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 14px; }
-  details.acc summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; }
-  details.acc summary::after { content: "Развернуть +"; font-size: 13px; color: var(--accent); font-weight: 600; }
-  details.acc[open] summary::after { content: "Свернуть -"; }
+  details.acc summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  details.acc summary::after { content: "Развернуть таблицу +"; font-size: 13px; color: #fff; background: var(--accent); padding: 6px 12px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
+  details.acc[open] summary::after { content: "Свернуть -"; background: var(--ink); }
+  details.acc.bright { border: 2px solid var(--accent); background: #f0fdfa; }
   details.acc .acc-body { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
 
   .tbl-scroll { overflow-x: auto; }
@@ -164,11 +165,14 @@
   .price-card.selected { border-color: var(--accent); background: #f0fdfa; box-shadow: 0 12px 30px rgba(15, 118, 110, 0.12); }
   .price-big { font-size: 30px; font-weight: 800; margin: 8px 0 4px; color: var(--ink); }
 
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 11px; font-weight: 600; font-size: 13px; text-decoration: none; cursor: pointer; border: 0; white-space: nowrap; }
-  .btn-primary { background: var(--accent); color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 11px; font-weight: 700; font-size: 13px; text-decoration: none; cursor: pointer; border: 0; white-space: nowrap; transition: transform 0.12s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(15,118,110,0.28); }
   .btn-primary:hover { background: #0d645d; }
-  .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
-  .btn-outline:hover { background: var(--surface-2); }
+  .btn-indigo { background: var(--indigo); color: #fff; box-shadow: 0 4px 14px rgba(55,48,163,0.25); }
+  .btn-amber { background: var(--amber); color: #fff; box-shadow: 0 4px 14px rgba(180,83,9,0.25); }
+  .btn-outline { background: var(--surface); color: var(--ink); border: 2px solid var(--accent); }
+  .btn-outline:hover { background: #f0fdfa; }
 </style>
 </head>
 <body>
@@ -305,7 +309,7 @@
         <h2>8 действующих игроков в нише волос: охваты, воронки и расчётная выручка</h2>
         <p>На какие реальные проекты, чеки и механики воронок мы опираемся, прежде чем ставить свои цифры в модель</p>
       </div>
-      <a class="btn btn-outline" href="files/16-konkurenty-arina.xlsx" download>Скачать таблицу конкурентов (.xlsx)</a>
+      <a class="btn btn-primary" href="files/16-konkurenty-arina.xlsx?v=2" download>Скачать Excel · Конкуренты (№16) ↓</a>
     </div>
 
     <div class="grid-2" style="margin-bottom:18px;">
@@ -382,20 +386,20 @@
         </div>
       </div>
 
-      <details class="acc">
-        <summary>Таблица всех 8 конкурентов (воронки, каналы и сильные стороны)</summary>
+      <details class="acc bright">
+        <summary>Полная таблица №16 «Анализ 8 конкурентов» (сильные и слабые стороны, пересечение, угроза)</summary>
         <div class="acc-body tbl-scroll">
           <table>
-            <thead><tr><th>Эксперт / Проект</th><th>Площадки</th><th>Воронка</th><th>Продукт и чек</th></tr></thead>
+            <thead><tr><th>Эксперт / Проект</th><th>Площадки</th><th class="num">Ср. чек</th><th>Воронка</th><th>Сильная сторона</th><th>Слабая сторона</th></tr></thead>
             <tbody>
-              <tr><td><b>Регина (@curlegina)</b></td><td>ТГ 70 968 + IG</td><td>IG -> закрытый ТГ -> Taplink</td><td>Схемы 4 500 ₽ + 15 промокодов</td></tr>
-              <tr><td><b>Н. Ишуткина (@dushechkacosm)</b></td><td>ТГ ~21 000 + сайт</td><td>Разборы составов -> доверие -> каталог</td><td>Свой бренд косметики</td></tr>
-              <tr><td><b>Ю. Маркова (@DoctorMarkova)</b></td><td>ТГ 14 000+ + сайт</td><td>Разборы анализов -> сайт</td><td>Гайды, приём, промокоды</td></tr>
-              <tr><td><b>Александр (@volosasha)</b></td><td>YouTube 8 500+ + ТГ</td><td>YouTube -> диагностический бот -> Boosty</td><td>Гайды по подписке</td></tr>
-              <tr><td><b>Анастасия (@mvbeauty_hair)</b></td><td>IG + ТГ + Taplink</td><td>Рилсы -> бесплатный гайд -> лист ожидания</td><td>Подбор ухода 1 190 ₽</td></tr>
-              <tr><td><b>К. Шпилёва (@drShpileva)</b></td><td>ТГ + VK + блог</td><td>Разборы кожи головы -> рекомендации</td><td>Промокоды и приём</td></tr>
-              <tr><td><b>Н. Терешина (@tereshinadoc)</b></td><td>YouTube + ТГ + клиника</td><td>Разборы мифов -> эфир -> клиника</td><td>Вебинары, трихоскопия</td></tr>
-              <tr><td><b>С. Каюмов (@trichologkaiumov)</b></td><td>ТГ + эфиры</td><td>Научный авторитет -> программы</td><td>Обучение и сложные случаи</td></tr>
+              <tr><td><b>Регина (@curlegina)</b></td><td>ТГ 70 968 + IG</td><td class="num">4 500 ₽</td><td>IG -> закрытый ТГ -> Taplink</td><td>Схемы без ОС + 15 промокодов</td><td>Нет интерактива, закрытый ТГ без бота</td></tr>
+              <tr><td><b>Н. Ишуткина (@dushechkacosm)</b></td><td>ТГ ~21 000 + сайт</td><td class="num">4 000 ₽</td><td>Разборы составов -> каталог</td><td>Свой бренд косметики, химия</td><td>Узкий фокус на банки, нет курсов</td></tr>
+              <tr><td><b>Ю. Маркова (@DoctorMarkova)</b></td><td>ТГ 14 000+ + сайт</td><td class="num">4 500 ₽</td><td>Разборы анализов -> сайт</td><td>Доказательный врач, анализы</td><td>Мало короткого видео и автоворонок</td></tr>
+              <tr><td><b>Александр (@volosasha)</b></td><td>YouTube 8,5К + ТГ</td><td class="num">2 500 ₽</td><td>YouTube -> бот -> Boosty</td><td>Диагностический бот на входе</td><td>Уклон в мужскую АГА</td></tr>
+              <tr><td><b>Анастасия (@mvbeauty_hair)</b></td><td>IG + ТГ + Taplink</td><td class="num">1 190 ₽</td><td>Рилсы -> гайд -> лист ожидания</td><td>Низкий порог входа на тест</td><td>Ручной подбор без масштаба</td></tr>
+              <tr><td><b>К. Шпилёва (@drShpileva)</b></td><td>ТГ + VK + блог</td><td class="num">4 000 ₽</td><td>Разборы кожи головы -> приём</td><td>Дерматология + кожа головы</td><td>Нет продуктовой лестницы</td></tr>
+              <tr><td><b>Н. Терешина (@tereshinadoc)</b></td><td>YouTube + ТГ</td><td class="num">5 000 ₽</td><td>Разборы мифов -> клиника</td><td>Трихоскопия, оффлайн-база</td><td>Привязка к клинике в Москве</td></tr>
+              <tr><td><b>С. Каюмов (@trichologkaiumov)</b></td><td>ТГ + эфиры</td><td class="num">6 000 ₽</td><td>Научный авторитет -> обучение</td><td>Высокий научный статус</td><td>Сложный врачебный язык</td></tr>
             </tbody>
           </table>
         </div>
@@ -411,7 +415,7 @@
         <h2>Обратная воронка: от желаемой выручки к точным охватам и объёму контента</h2>
         <p>Показываем пошаговую логику расчёта: почему взята именно такая конверсия на каждом этапе и как выглядят 4 сценария охватов за 3 месяца</p>
       </div>
-      <a class="btn btn-outline" href="files/05-dekompoziciya-arina.xlsx?v=2" download>Скачать Декомпозицию (.xlsx)</a>
+      <a class="btn btn-primary" href="files/05-dekompoziciya-arina.xlsx?v=2" download>Скачать Excel · Декомпозиция (№05) ↓</a>
     </div>
 
     <div class="grid-2" style="margin-bottom:18px;">
@@ -477,8 +481,8 @@
         <p>База, собранная в Месяце 1 (К1), продолжает прогреваться и покупать в Месяце 2 и 3 — поэтому считаем двухступенчатую выручку по когортам, а не разовый чек</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <a class="btn btn-outline" href="files/01-unit-ekonomika-arina.xlsx?v=2" download>01. Юнит-экономика (.xlsx)</a>
-        <a class="btn btn-outline" href="files/03-kogorty-ltv-arina.xlsx?v=2" download>03. Когорты и LTV (.xlsx)</a>
+        <a class="btn btn-primary" href="files/01-unit-ekonomika-arina.xlsx?v=2" download>Скачать Юнит-экономику (№01) ↓</a>
+        <a class="btn btn-indigo" href="files/03-kogorty-ltv-arina.xlsx?v=2" download>Скачать Когорты и LTV (№03) ↓</a>
       </div>
     </div>
 
@@ -515,14 +519,24 @@
         </div>
       </div>
 
-      <details class="acc">
-        <summary>Развернуть детальную таблицу когортной выручки по 4 сценариям</summary>
+      <details class="acc bright">
+        <summary>Развернуть полную таблицу Юнит-экономики (CPL, CAC, LTV, ROMI) и Когорт К1-К3 без скачивания</summary>
         <div class="acc-body tbl-scroll">
           <table>
             <thead>
               <tr><th>Показатель за 3 месяца</th><th class="num">Пессимистичный</th><th class="num">Реалистичный</th><th class="num">Оптимистичный</th><th class="num">Вау-эффект</th></tr>
             </thead>
             <tbody id="econ-tbody"></tbody>
+          </table>
+          <h4 style="margin:18px 0 8px;">Ключевые метрики Юнит-экономики и Когорт (в месяц, Реалистичный сценарий):</h4>
+          <table>
+            <thead><tr><th>Метрика (из файла №01 и №03)</th><th class="num">Значение</th><th>Пояснение</th></tr></thead>
+            <tbody>
+              <tr><td>Цена лида в бот (CPL)</td><td class="num"><b>48 ₽</b></td><td>100 000 ₽ контент/трафик ÷ 2 100 лидов/мес</td></tr>
+              <tr><td>Цена нового клиента (CAC)</td><td class="num"><b>1 053 ₽</b></td><td>100 000 ₽ ÷ 95 новых покупателей/мес</td></tr>
+              <tr><td>LTV клиента за 3 месяца (когорта)</td><td class="num pos"><b>9 032 ₽</b></td><td>С учётом повторных мини (30%) и апселла 12 567 ₽ (25%)</td></tr>
+              <tr><td>Отношение LTV / CAC</td><td class="num pos"><b>8,6×</b></td><td>Каждый вложенный рубль возвращается многократно</td></tr>
+            </tbody>
           </table>
         </div>
       </details>
@@ -613,8 +627,8 @@
         <p>Полная прозрачность: кто, что и на какой неделе делает, и как база масштабируется на весь 2027 год</p>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <a class="btn btn-outline" href="files/23-dorozhnaya-karta-arina.xlsx" download>23. Дорожная карта (.xlsx)</a>
-        <a class="btn btn-outline" href="files/00-biznes-plan-2027-arina.xlsx" download>00. План на 2027 год (.xlsx)</a>
+        <a class="btn btn-primary" href="files/23-dorozhnaya-karta-arina.xlsx?v=2" download>Скачать Гант (№23) ↓</a>
+        <a class="btn btn-amber" href="files/00-biznes-plan-2027-arina.xlsx?v=2" download>Скачать Бизнес-план 2027 (№00) ↓</a>
       </div>
     </div>
 
@@ -661,6 +675,23 @@
         <div class="bar-col"><span class="bar-val">3.25М</span><div class="bar-fill" style="height:100%;"></div><span class="bar-lbl">Дек</span></div>
       </div>
       <p style="margin:12px 0 0; font-size:13px; color:var(--muted);">Годовой потенциал модели на 2027 год (при сохранении темпа после 3 месяцев запуска): ~<b>43 900 лидов</b> в базе и ~<b>24,8 млн ₽</b> выручки с пиками в осенний сезон</p>
+      <details class="acc bright">
+        <summary>Развернуть таблицу №00 «План на весь 2027 год» (все 12 месяцев: лиды, клиенты, выручка)</summary>
+        <div class="acc-body tbl-scroll">
+          <table>
+            <thead><tr><th>Месяц 2027</th><th class="num">Лиды (план)</th><th class="num">Новые клиенты</th><th class="num">Выручка (план)</th></tr></thead>
+            <tbody>
+              <tr><td>Январь (Запуск)</td><td class="num">1 200</td><td class="num">45</td><td class="num">220 000 ₽</td></tr>
+              <tr><td>Февраль (Рост + 2-я ступень)</td><td class="num">2 200</td><td class="num">95</td><td class="num">880 000 ₽</td></tr>
+              <tr><td>Март (Дожим К1-К3)</td><td class="num">2 900</td><td class="num">145</td><td class="num">1 550 000 ₽</td></tr>
+              <tr><td>Апрель - Июнь (Q2)</td><td class="num">10 300</td><td class="num">515</td><td class="num">5 750 000 ₽</td></tr>
+              <tr><td>Июль - Сентябрь (Q3)</td><td class="num">12 300</td><td class="num">620</td><td class="num">7 150 000 ₽</td></tr>
+              <tr><td>Октябрь - Декабрь (Q4, пик)</td><td class="num">15 000</td><td class="num">780</td><td class="num">9 300 000 ₽</td></tr>
+              <tr><td><b>ИТОГО ЗА 2027 ГОД</b></td><td class="num pos"><b>43 900</b></td><td class="num pos"><b>2 200</b></td><td class="num pos"><b>24 850 000 ₽</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </div>
 
     <div class="card teal" style="background:#f0fdfa;">
