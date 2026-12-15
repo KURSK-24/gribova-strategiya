@@ -491,7 +491,19 @@
           <button class="seg-btn active" onclick="setEconMode('4900_mix', this)">Мини до 4 900 ₽ (микс 3 275 ₽) + Основной 12 567 ₽</button>
           <button class="seg-btn" onclick="setEconMode('5900_mix', this)">Мини до 5 900 ₽ (микс 3 725 ₽) + Основной 12 567 ₽</button>
         </div>
-        <a class="btn btn-primary" href="finmodel-gribova-b2c.xlsx" download>Скачать Excel-финмодель (.xlsx)</a>
+        <a class="btn btn-primary" href="files/01-unit-ekonomika-arina.xlsx" download>Скачать Юнит-экономику (.xlsx)</a>
+      </div>
+
+      <div style="background:var(--surface-2); padding:16px 18px; border-radius:14px; margin-bottom:16px;">
+        <b style="display:block; font-size:15px; margin-bottom:10px;">Полный комплект бизнес-таблиц для защиты проекта (заполнены под Арину на 2027 год):</b>
+        <div class="grid-3" style="gap:10px;">
+          <a class="btn btn-outline" href="files/00-biznes-plan-2027-arina.xlsx" download style="justify-content:space-between;"><span>00. Бизнес-план 2027 и бюджет</span><span>↓</span></a>
+          <a class="btn btn-outline" href="files/01-unit-ekonomika-arina.xlsx" download style="justify-content:space-between;"><span>01. Юнит-экономика и сценарии</span><span>↓</span></a>
+          <a class="btn btn-outline" href="files/03-kogorty-ltv-arina.xlsx" download style="justify-content:space-between;"><span>03. Когорты и LTV</span><span>↓</span></a>
+          <a class="btn btn-outline" href="files/05-dekompoziciya-arina.xlsx" download style="justify-content:space-between;"><span>05. Декомпозиция от цели</span><span>↓</span></a>
+          <a class="btn btn-outline" href="files/16-konkurenty-arina.xlsx" download style="justify-content:space-between;"><span>16. Анализ 8 конкурентов</span><span>↓</span></a>
+          <a class="btn btn-outline" href="files/23-dorozhnaya-karta-arina.xlsx" download style="justify-content:space-between;"><span>23. Дорожная карта на квартал</span><span>↓</span></a>
+        </div>
       </div>
 
       <div class="grid-4" id="econ-cards"></div>
@@ -630,14 +642,14 @@
 
     <!-- Сверка окупаемости -->
     <div class="card">
-      <h3>Итоговый баланс: Выручка минус команда (350 000 ₽) минус сервисы (GetCourse + BotHelp + 3,5%)</h3>
+      <h3>Итоговый баланс: Выручка минус команда (350 000 ₽) минус сервисы и инфра (GetCourse + BotHelp + 6 280 ₽/мес + 3,5%)</h3>
       <div class="tbl-scroll">
         <table>
           <thead>
             <tr>
               <th>Сценарий (при мини до 4 900 / до 5 900 ₽)</th>
               <th class="num">Выручка проекта</th>
-              <th class="num">Сервисы + Экв.</th>
+              <th class="num">Сервисы + Инфра + Экв.</th>
               <th class="num">Команда (3 мес)</th>
               <th class="num">Чистый итог для клиента</th>
             </tr>
@@ -646,39 +658,39 @@
             <tr>
               <td><b>Пессимистичный</b> (350 тыс. охватов, база +1 960)</td>
               <td class="num">489 882 - 520 932 ₽</td>
-              <td class="num">54 643 - 55 730 ₽</td>
+              <td class="num">73 483 - 74 570 ₽</td>
               <td class="num">350 000 ₽</td>
-              <td class="num pos">+85 239 - +115 202 ₽</td>
+              <td class="num pos">+66 399 - +96 362 ₽</td>
             </tr>
             <tr>
               <td><b>Реалистичный</b> (750 тыс. охватов, база +6 300)</td>
               <td class="num">2 496 403 - 2 651 203 ₽</td>
-              <td class="num">185 474 - 190 892 ₽</td>
+              <td class="num">204 314 - 209 732 ₽</td>
               <td class="num">350 000 ₽</td>
-              <td class="num pos">+1 960 929 - +2 110 311 ₽</td>
+              <td class="num pos">+1 942 089 - +2 091 471 ₽</td>
             </tr>
             <tr>
               <td><b>Оптимистичный</b> (1,5 млн охватов, база +20 250)</td>
               <td class="num">11 138 039 - 11 818 889 ₽</td>
-              <td class="num">542 231 - 566 061 ₽</td>
+              <td class="num">561 071 - 584 901 ₽</td>
               <td class="num">350 000 ₽</td>
-              <td class="num pos">+10 245 808 - +10 902 828 ₽</td>
+              <td class="num pos">+10 226 968 - +10 883 988 ₽</td>
             </tr>
             <tr>
               <td><b>Вау-эффект</b> (3,0 млн охватов, база +45 000)</td>
               <td class="num">30 170 250 - 31 984 650 ₽</td>
-              <td class="num">1 208 359 - 1 271 863 ₽</td>
+              <td class="num">1 227 199 - 1 290 703 ₽</td>
               <td class="num">350 000 ₽</td>
-              <td class="num pos">+28 611 891 - +30 362 787 ₽</td>
+              <td class="num pos">+28 593 051 - +30 343 947 ₽</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <details class="acc">
-        <summary>Сравнение с наймом команды по рынку и тарифы внешних сервисов (GetCourse / BotHelp)</summary>
+        <summary>Инфраструктура (нейросети, сервер, Postmypost), найм команды и тарифы GetCourse / BotHelp</summary>
         <div class="acc-body tbl-scroll">
-          <p style="margin:0 0 10px; font-size:14px;">Найм 4 отдельных специалистов (стратег, сценарист, монтажёр, техспец) на рынке стоит <b>470 000 - 665 000 ₽ за 3 месяца</b>. В нашем чеке уже включены все нейросети, локальный рендер и парсинг доноров. Отдельно на стороне клиента только официальные сервисы:</p>
+          <p style="margin:0 0 10px; font-size:14px;">Найм 4 отдельных специалистов (стратег, сценарист, монтажёр, техспец) на рынке стоит <b>470 000 - 665 000 ₽ за 3 месяца</b>. В расчёт выше уже включены все технические расходы проекта: <b>нейросети 4 000 ₽/мес + сервер 1 080 ₽/мес + Postmypost 1 200 ₽/мес = 6 280 ₽/мес (18 840 ₽ за 3 мес)</b>, а также официальные тарифы GetCourse и BotHelp:</p>
           <table>
             <thead><tr><th>Сервис</th><th>До 1 000 чел.</th><th>До 2 000 чел.</th><th>До 5 000 чел.</th><th>До 10 000 чел.</th></tr></thead>
             <tbody>
