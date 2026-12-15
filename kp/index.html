@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>КП и финмодель · B2C-автоворонка (Арина Грибова)</title>
+<title>Анализ рынка, охваты и когортная модель · Арина Грибова (B2C)</title>
 <style>
   :root {
     --bg: #faf9f7;
@@ -14,8 +14,8 @@
     --line: #e4e4e7;
     --accent: #0f766e;
     --accent-soft: #ccfbf1;
-    --accent-2: #b45309;
-    --accent-2-soft: #fef3c7;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
     --rose: #be123c;
     --rose-soft: #ffe4e6;
     --indigo: #3730a3;
@@ -34,417 +34,134 @@
     font-size: 16px;
   }
   .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: rgba(250, 249, 247, 0.92);
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250, 249, 247, 0.94);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
   .topbar-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 12px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    overflow-x: auto;
+    max-width: 1140px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; overflow-x: auto;
   }
-  .brand {
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    color: var(--ink);
-  }
-  .nav {
-    display: flex;
-    gap: 16px;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-  .nav a {
-    color: var(--muted);
-    text-decoration: none;
-    font-weight: 500;
-  }
+  .brand { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .nav { display: flex; gap: 16px; font-size: 13px; white-space: nowrap; }
+  .nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
   .nav a:hover { color: var(--accent); }
-  .wrap {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 32px 20px 80px;
-  }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 32px 20px 80px; }
+
   .hero {
     background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
-    color: #ffffff;
-    border-radius: 24px;
-    padding: 40px 36px;
-    margin-bottom: 36px;
+    color: #fff; border-radius: 24px; padding: 38px 34px; margin-bottom: 36px;
+    display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 24px; align-items: center;
     box-shadow: 0 20px 50px rgba(24,24,27,0.14);
   }
+  @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
   .kicker {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.12);
-    color: #5eead4;
-    margin-bottom: 14px;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #5eead4; margin-bottom: 12px;
   }
-  .hero h1 {
-    margin: 0 0 12px;
-    font-size: clamp(26px, 4vw, 38px);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-  .hero p {
-    margin: 0 0 24px;
-    color: #d4d4d8;
-    max-width: 760px;
-    font-size: 17px;
-  }
-  .hero-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 14px;
-  }
-  .h-stat {
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 14px;
-    padding: 14px 16px;
-  }
-  .h-stat b {
-    display: block;
-    font-size: 22px;
-    color: #ffffff;
-    margin-bottom: 2px;
-  }
-  .h-stat span {
-    font-size: 13px;
-    color: #a1a1aa;
-  }
+  .hero h1 { margin: 0 0 12px; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.15; letter-spacing: -0.02em; }
+  .hero p { margin: 0 0 20px; color: #d4d4d8; font-size: 16px; }
+  .hero-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero-photos img { width: 100%; height: 170px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); }
 
-  section {
-    margin-bottom: 44px;
-  }
-  .sec-head {
-    margin-bottom: 18px;
-  }
-  .sec-tag {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    margin-bottom: 6px;
-  }
-  .sec-head h2 {
-    margin: 0 0 6px;
-    font-size: clamp(22px, 3vw, 28px);
-    letter-spacing: -0.015em;
-  }
-  .sec-head p {
-    margin: 0;
-    color: var(--muted);
-    max-width: 760px;
-  }
+  .hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .h-stat { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 12px 14px; }
+  .h-stat b { display: block; font-size: 20px; color: #fff; }
+  .h-stat span { font-size: 12px; color: #a1a1aa; }
 
-  .grid-2 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-    gap: 18px;
-  }
-  .grid-3 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 16px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 22px;
-    box-shadow: var(--shadow);
-  }
+  section { margin-bottom: 46px; }
+  .sec-head { margin-bottom: 18px; }
+  .sec-tag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+  .sec-head h2 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.015em; }
+  .sec-head p { margin: 0; color: var(--muted); max-width: 780px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
   .card.teal { border-top: 4px solid var(--accent); }
-  .card.amber { border-top: 4px solid var(--accent-2); }
+  .card.amber { border-top: 4px solid var(--amber); }
   .card.rose { border-top: 4px solid var(--rose); }
   .card.indigo { border-top: 4px solid var(--indigo); }
-  .card h3 {
-    margin: 0 0 10px;
-    font-size: 18px;
-  }
-  .badge {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
+  .card h3 { margin: 0 0 10px; font-size: 18px; }
+
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
   .badge.teal { background: var(--accent-soft); color: #0f766e; }
-  .badge.amber { background: var(--accent-2-soft); color: #92400e; }
+  .badge.amber { background: var(--amber-soft); color: #92400e; }
   .badge.rose { background: var(--rose-soft); color: #9f1239; }
   .badge.indigo { background: var(--indigo-soft); color: #3730a3; }
 
-  ul.clean {
-    margin: 0;
-    padding-left: 18px;
-  }
+  ul.clean { margin: 0; padding-left: 18px; }
   ul.clean li { margin-bottom: 7px; }
 
-  /* Tabs / Toggles */
-  .seg-bar {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    background: var(--surface-2);
-    padding: 5px;
-    border-radius: 12px;
-    margin-bottom: 16px;
-  }
-  .seg-btn {
-    border: 0;
-    background: transparent;
-    padding: 8px 14px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .seg-btn.active {
-    background: var(--surface);
-    color: var(--ink);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  }
+  .seg-bar { display: inline-flex; flex-wrap: wrap; gap: 6px; background: var(--surface-2); padding: 5px; border-radius: 12px; margin-bottom: 16px; }
+  .seg-btn { border: 0; background: transparent; padding: 8px 14px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.15s ease; }
+  .seg-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
 
-  /* Donut chart layout */
-  .donut-wrap {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 24px;
-    align-items: center;
-  }
-  @media (max-width: 720px) {
-    .donut-wrap { grid-template-columns: 1fr; }
-  }
-  .donut-svg {
-    width: 220px;
-    height: 220px;
-    margin: 0 auto;
-    display: block;
-  }
-  .legend-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    margin-bottom: 8px;
-    font-size: 14px;
-  }
-  .dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    display: inline-block;
-    margin-right: 8px;
-  }
+  .donut-wrap { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 720px) { .donut-wrap { grid-template-columns: 1fr; } }
+  .donut-svg { width: 220px; height: 220px; margin: 0 auto; display: block; }
+  .legend-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); margin-bottom: 8px; font-size: 14px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 8px; }
 
-  /* Accordion / Details */
-  details.acc {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 14px 18px;
-    margin-top: 14px;
-  }
-  details.acc summary {
-    cursor: pointer;
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--ink);
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  details.acc summary::after {
-    content: "Развернуть +";
-    font-size: 13px;
-    color: var(--accent);
-    font-weight: 600;
-  }
-  details.acc[open] summary::after {
-    content: "Свернуть -";
-  }
-  details.acc .acc-body {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line);
-  }
+  /* Horizontal scroll strip for proofs/screenshots */
+  .strip { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; }
+  .strip figure { margin: 0; min-width: 210px; max-width: 220px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; scroll-snap-align: start; box-shadow: var(--shadow); }
+  .strip img { width: 100%; height: 260px; object-fit: cover; border-radius: 10px; display: block; }
+  .strip figcaption { margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .strip figcaption b { display: block; color: var(--ink); font-size: 13px; }
 
-  /* Tables */
+  /* Proof gallery */
+  .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .proof-img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; cursor: zoom-in; }
+
+  details.acc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 14px; }
+  details.acc summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  details.acc summary::after { content: "Развернуть +"; font-size: 13px; color: var(--accent); font-weight: 600; }
+  details.acc[open] summary::after { content: "Свернуть -"; }
+  details.acc .acc-body { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+
   .tbl-scroll { overflow-x: auto; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-  }
-  th, td {
-    padding: 10px 12px;
-    text-align: left;
-    border-bottom: 1px solid var(--line);
-  }
-  th {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-    background: var(--surface-2);
-  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--surface-2); }
   .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .pos { color: #0f766e; font-weight: 700; }
   .neg { color: #be123c; font-weight: 700; }
 
-  /* Pipeline */
-  .pipe {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-  .pipe-step {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 14px;
-    position: relative;
-  }
-  .pipe-step b { display: block; font-size: 14px; margin-bottom: 4px; color: var(--accent); }
-  .pipe-step span { font-size: 13px; color: var(--muted); }
-
-  /* Sliders */
-  .calc-box {
-    background: #18181b;
-    color: #fff;
-    border-radius: 18px;
-    padding: 24px;
-    margin-top: 18px;
-  }
-  .calc-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 16px;
-    margin-bottom: 18px;
-  }
-  .slider-row label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    color: #d4d4d8;
-    margin-bottom: 6px;
-  }
-  .slider-row input[type=range] {
-    width: 100%;
-    accent-color: #2dd4bf;
-  }
-  .calc-res {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 12px;
-    padding-top: 16px;
-    border-top: 1px solid rgba(255,255,255,0.14);
-  }
+  .calc-box { background: #18181b; color: #fff; border-radius: 18px; padding: 24px; margin-top: 18px; }
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .slider-row label { display: flex; justify-content: space-between; font-size: 13px; color: #d4d4d8; margin-bottom: 6px; }
+  .slider-row input[type=range] { width: 100%; accent-color: #2dd4bf; }
+  .calc-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14); }
   .calc-res div b { display: block; font-size: 20px; color: #5eead4; }
   .calc-res div span { font-size: 12px; color: #a1a1aa; }
 
-  /* Price cards */
-  .price-card {
-    background: var(--surface);
-    border: 2px solid var(--line);
-    border-radius: 18px;
-    padding: 24px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .price-card.selected {
-    border-color: var(--accent);
-    background: #f0fdfa;
-    box-shadow: 0 12px 30px rgba(15, 118, 110, 0.12);
-  }
-  .price-big {
-    font-size: 30px;
-    font-weight: 800;
-    margin: 8px 0 4px;
-    color: var(--ink);
-  }
+  .price-card { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 24px; cursor: pointer; transition: all 0.15s ease; }
+  .price-card.selected { border-color: var(--accent); background: #f0fdfa; box-shadow: 0 12px 30px rgba(15, 118, 110, 0.12); }
+  .price-big { font-size: 30px; font-weight: 800; margin: 8px 0 4px; color: var(--ink); }
 
-  /* Buttons */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 18px;
-    border-radius: 11px;
-    font-weight: 600;
-    font-size: 14px;
-    text-decoration: none;
-    cursor: pointer;
-    border: 0;
-  }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 11px; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; border: 0; }
   .btn-primary { background: var(--accent); color: #fff; }
   .btn-primary:hover { background: #0d645d; }
   .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
   .btn-outline:hover { background: var(--surface-2); }
-
-  /* Gantt */
-  .gantt-row {
-    display: grid;
-    grid-template-columns: 210px 1fr;
-    gap: 12px;
-    align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px dashed var(--line);
-    font-size: 13px;
-  }
-  @media (max-width: 680px) { .gantt-row { grid-template-columns: 1fr; } }
-  .gantt-track {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 3px;
-    height: 22px;
-  }
-  .g-bar {
-    border-radius: 5px;
-    background: var(--accent);
-    opacity: 0.9;
-  }
-  .g-bar.amber { background: var(--accent-2); }
-  .g-bar.indigo { background: var(--indigo); }
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="brand">Среда продаж · КП B2C-воронка</div>
+    <div class="brand">Арина Грибова · Бизнес-модель B2C (2027)</div>
     <nav class="nav">
-      <a href="#market">Рынок и доля</a>
-      <a href="#system">Воронка и лид-магниты</a>
-      <a href="#risks">Твёрдо / Гипотеза</a>
-      <a href="#economics">Юнит-экономика</a>
-      <a href="#roadmap">План 3 мес + Передача</a>
-      <a href="#offer">Стоимость</a>
+      <a href="#market">1. Рынок и Wordstat</a>
+      <a href="#reach">2. Охваты и Пруфы</a>
+      <a href="#analytics">3. Аналитика и Тесты</a>
+      <a href="#cohorts">4. Когорты и Выручка</a>
+      <a href="#months">5. План по месяцам</a>
+      <a href="#offer">6. Условия работы</a>
     </nav>
   </div>
 </div>
@@ -452,28 +169,33 @@
 <div class="wrap">
 
   <div class="hero">
-    <span class="kicker">Проект Арины Грибовой · Широкая женская аудитория</span>
-    <h1>Автоворонка и контент-завод для системного набора базы и продаж мини-продукта</h1>
-    <p>Пересобрали модель под запрос на массовую женскую аудиторию (уход и выпадение волос): без зависимости от ежедневных съёмок эксперта, с прозрачной экономикой в двух вариантах чека (до 4 900 ₽ и до 5 900 ₽) и полной передачей паспорта проекта через 3 месяца</p>
-    <div class="hero-stats">
-      <div class="h-stat"><b>4 ед./день</b><span>120 единиц контента в месяц без лишней рутины</span></div>
-      <div class="h-stat"><b>+6 300 лидов</b><span>реалистичный прирост базы в боте за 3 месяца</span></div>
-      <div class="h-stat"><b>4 900 / 5 900 ₽</b><span>два варианта расчёта воронки мини-продукта</span></div>
-      <div class="h-stat"><b>100% передача</b><span>паспорт проекта и боты остаются у вас</span></div>
+    <div>
+      <span class="kicker">Стратегия выхода на широкую женскую аудиторию</span>
+      <h1>Потенциал рынка, когортная выручка и пошаговый план запуска на 3 месяца</h1>
+      <p>Модель рассчитана под массовую женскую аудиторию (уход, восстановление и профилактика выпадения волос): сначала собираем базу в боте через короткие ролики и тесты, затем монетизируем когорты через мини-продукты и основной продукт «Было -> Стало» с нейрокуратором</p>
+      <div class="hero-stats">
+        <div class="h-stat"><b>215 000+</b><span>запросов «трихолог» в Яндексе в месяц</span></div>
+        <div class="h-stat"><b>4 сценария</b><span>от Пессимистичного до Вау-эффекта</span></div>
+        <div class="h-stat"><b>2 ступени</b><span>мини-чек (4 900 / 5 900) + основной 12 567 ₽</span></div>
+      </div>
+    </div>
+    <div class="hero-photos">
+      <img src="assets/arina.jpg" alt="Арина Грибова">
+      <img src="assets/arina-scena.jpg" alt="Арина Грибова на выступлении">
     </div>
   </div>
 
-  <!-- 1. РЫНОК И КРУГОВАЯ ДИАГРАММА -->
+  <!-- 1. РЫНОК, WORDSTAT И ДОЛЯ -->
   <section id="market">
     <div class="sec-head">
-      <span class="sec-tag">1 · Рынок и потенциал сегмента</span>
-      <h2>Сколько аудитории в B2C-нише и какую долю забираем за 3, 6 и 12 месяцев</h2>
-      <p>Не гадаем «от населения страны», а опираемся на 5 живых действующих проектов по уходу за волосами и трихологии для женщин в РФ</p>
+      <span class="sec-tag">1 · Анализ рынка и спроса</span>
+      <h2>Сколько аудитории в женской B2C-трихологии и какую долю мы забираем</h2>
+      <p>Опираемся на реальный поисковый спрос в Яндексе (Wordstat) и показатели 5 действующих проектов в РФ, работающих без оффлайн-клиники на широкую женскую аудиторию</p>
     </div>
 
     <div class="card">
       <div class="seg-bar" id="horizon-tabs">
-        <button class="seg-btn active" onclick="setHorizon('3m', this)">3 месяца (Запуск и тест)</button>
+        <button class="seg-btn active" onclick="setHorizon('3m', this)">3 месяца (Запуск и когорты К1-К3)</button>
         <button class="seg-btn" onclick="setHorizon('6m', this)">6 месяцев (Масштабирование)</button>
         <button class="seg-btn" onclick="setHorizon('12m', this)">12 месяцев (Весь 2027 год)</button>
       </div>
@@ -482,10 +204,10 @@
         <svg class="donut-svg" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="38" fill="none" stroke="#e4e4e7" stroke-width="14"></circle>
           <circle id="donut-arc" cx="50" cy="50" r="38" fill="none" stroke="#0f766e" stroke-width="14"
-                  stroke-dasharray="238.76" stroke-dashoffset="224" transform="rotate(-90 50 50)"
+                  stroke-dasharray="238.76" stroke-dashoffset="225.6" transform="rotate(-90 50 50)"
                   style="transition: stroke-dashoffset 0.4s ease;"></circle>
           <text id="donut-pct" x="50" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#18181b">5.5%</text>
-          <text id="donut-sub" x="50" y="60" text-anchor="middle" font-size="6.5" fill="#52525b">доля от базы 5 аналогов</text>
+          <text x="50" y="60" text-anchor="middle" font-size="6.3" fill="#52525b">от базы 5 аналогов</text>
         </svg>
 
         <div>
@@ -501,13 +223,14 @@
             <div><span class="dot" style="background:#b45309;"></span>Ориентир охватов на горизонте</div>
             <b id="h-reach">750 000 просмотров</b>
           </div>
-          <p id="h-note" style="margin:10px 0 0; font-size:14px; color:var(--muted);">На этапе первых 3 месяцев главная цель - нащупать 1-2 рабочих формата роликов и собрать ядро тёплой базы в боте по 50-60 ₽ за подписчика</p>
+          <p id="h-note" style="margin:10px 0 0; font-size:14px; color:var(--muted);">В первые 3 месяца тестируем форматы, собираем первые 3 когорты в базе и запускаем двухступенчатую монетизацию</p>
         </div>
       </div>
 
+      <!-- Wordstat -->
       <div style="margin-top:20px; padding:16px 18px; background:var(--surface-2); border-radius:14px;">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-          <b style="font-size:15px;">Спрос в Яндексе (Wordstat): сколько людей ищут решение прямо сейчас</b>
+          <b style="font-size:15px;">Спрос в Яндексе (Wordstat): подтверждённый объём интереса</b>
           <span style="font-size:12px; color:var(--muted);">Сезонные пики: март-апрель и октябрь-ноябрь</span>
         </div>
         <div class="grid-3" style="gap:10px;">
@@ -527,48 +250,18 @@
       </div>
 
       <details class="acc">
-        <summary>Таблица 5 действующих конкурентов в женской B2C-трихологии (на что опираемся)</summary>
+        <summary>Таблица 5 действующих конкурентов в женской B2C-трихологии</summary>
         <div class="acc-body tbl-scroll">
           <table>
             <thead>
-              <tr>
-                <th>Проект / Эксперт</th>
-                <th>Площадки и база</th>
-                <th>Продукт и цена</th>
-                <th>Что берём в модель Арины</th>
-              </tr>
+              <tr><th>Проект / Эксперт</th><th>Площадки и база</th><th>Продукт и цена</th><th>Что забираем в модель</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td><b>Регина (@curlegina)</b><br><small>трихолог-эстетист</small></td>
-                <td>Закрытый ТГ-канал <b>70 968</b> + IG</td>
-                <td>«Схемы» ухода при выпадении за <b>4 500 ₽</b> + 15 промокодов</td>
-                <td>Сбор своей базы в ТГ и недорогой продукт без участия эксперта</td>
-              </tr>
-              <tr>
-                <td><b>Юлия Маркова (@DoctorMarkova)</b><br><small>врач-трихолог</small></td>
-                <td>ТГ <b>14 000+</b>, doctormarkova.ru</td>
-                <td>Схемы ухода, гайды, разбор анализов + промокоды на аптеку</td>
-                <td>Формат «базовые анализы и ошибки ухода» как магнит в бот</td>
-              </tr>
-              <tr>
-                <td><b>Наталья Ишуткина (@dushechkacosm)</b><br><small>химик-технолог</small></td>
-                <td>ТГ <b>~21 000</b></td>
-                <td>Разборы составов косметики, свой бренд ухода</td>
-                <td>У Арины сильная химия - делаем разборы «банок» и составов</td>
-              </tr>
-              <tr>
-                <td><b>Анастасия (@mvbeauty_hair)</b><br><small>hair-эксперт</small></td>
-                <td>IG + ТГ + Taplink</td>
-                <td>Бесплатный гайд + схема на 15 помывок за <b>1 190 ₽</b></td>
-                <td>Механика входа: бесплатный гайд -> недорогой первый шаг</td>
-              </tr>
-              <tr>
-                <td><b>Александр (@volosasha)</b><br><small>проект «Верни волосы»</small></td>
-                <td>ТГ + YouTube <b>8 500+</b> + бот</td>
-                <td>Бот диагностики + гайды по подписке на Boosty</td>
-                <td>Интерактивный бот-диагностика вместо скучного PDF</td>
-              </tr>
+              <tr><td><b>Регина (@curlegina)</b><br><small>трихолог-эстетист</small></td><td>Закрытый ТГ <b>70 968</b> + IG</td><td>«Схемы» ухода при выпадении за <b>4 500 ₽</b> + 15 промокодов</td><td>Сбор базы в ТГ и схемы ухода без участия автора</td></tr>
+              <tr><td><b>Юлия Маркова (@DoctorMarkova)</b><br><small>врач-трихолог</small></td><td>ТГ <b>14 000+</b>, doctormarkova.ru</td><td>Схемы ухода, гайды, разбор анализов + промокоды</td><td>Лид-магниты «ошибки ухода и анализы»</td></tr>
+              <tr><td><b>Наталья Ишуткина (@dushechkacosm)</b><br><small>химик-технолог</small></td><td>ТГ <b>~21 000</b></td><td>Разборы составов косметики, свой бренд ухода</td><td>Экспертные разборы «банок» и составов</td></tr>
+              <tr><td><b>Анастасия (@mvbeauty_hair)</b><br><small>hair-эксперт</small></td><td>IG + ТГ + Taplink</td><td>Бесплатный гайд + схема на 15 помывок за <b>1 190 ₽</b></td><td>Быстрый платный вход на первый шаг</td></tr>
+              <tr><td><b>Александр (@volosasha)</b><br><small>проект «Верни волосы»</small></td><td>ТГ + YouTube <b>8 500+</b> + бот</td><td>Бот диагностики + гайды на Boosty</td><td>Интерактивный бот диагностики на входе</td></tr>
             </tbody>
           </table>
         </div>
@@ -576,249 +269,286 @@
     </div>
   </section>
 
-  <!-- 2. ВОРОНКА И ЛИД-МАГНИТЫ -->
-  <section id="system">
+  <!-- 2. ОХВАТЫ (4 СЦЕНАРИЯ) И ЖИВЫЕ ПРУФЫ -->
+  <section id="reach">
     <div class="sec-head">
-      <span class="sec-tag">2 · Архитектура системы и лид-магниты</span>
-      <h2>Как устроен конвейер: 4 единицы в день и линейка лид-магнитов</h2>
-      <p>Убрали лишний перегруз в 8 единиц/день. Оставляем только то, что реально даёт охваты, переходы в бота и окупаемость</p>
+      <span class="sec-tag">2 · Прогноз охватов и визуальные пруфы</span>
+      <h2>4 сценария по охватам на 3 месяца + как это работает вживую</h2>
+      <p>Сначала определяем реалистичный коридор охватов и прироста базы при 4 единицах контента в день (~120 единиц в месяц), а ниже показываем живые скрины уже работающих воронок</p>
     </div>
 
-    <div class="pipe">
-      <div class="pipe-step"><b>1. Трафик (4 ед./день)</b><span>2 ролика в ленту + 1 пробный рилс + 1 карусель/пост (120 ед./мес)</span></div>
-      <div class="pipe-step"><b>2. Кодовое слово</b><span>Своя метка под каждый ролик и тему недели (ChatPlace / BotHelp)</span></div>
-      <div class="pipe-step"><b>3. Бот + Подписка</b><span>Автовыдача подарка в Telegram после подписки, база копится</span></div>
-      <div class="pipe-step"><b>4. Лид-магнит</b><span>Интерактивный тест или платный мини-разбор (990 ₽) раз в неделю</span></div>
-      <div class="pipe-step"><b>5. Мини-продукт</b><span>Схемы/мини-курс без участия Арины (2 490 / 4 900 / 5 900 ₽)</span></div>
-      <div class="pipe-step"><b>6. Работа с базой</b><span>Регулярный сторителлинг, догревы, отзывы и повторные продажи</span></div>
-    </div>
-
-    <div class="card indigo">
-      <span class="badge indigo">Интерактивные варианты лид-магнитов (можно тестировать по 1 в неделю)</span>
-      <div class="seg-bar" id="lm-tabs">
-        <button class="seg-btn active" onclick="showLM('lm1', this)">1. Тест волос за 5 минут (готов)</button>
-        <button class="seg-btn" onclick="showLM('lm2', this)">2. Схемы по типу выпадения</button>
-        <button class="seg-btn" onclick="showLM('lm3', this)">3. Разбор банок и составов</button>
-        <button class="seg-btn" onclick="showLM('lm4', this)">4. Платный магнит недели (990 ₽)</button>
+    <div class="grid-4" style="margin-bottom:22px;">
+      <div class="card rose">
+        <span class="badge rose">Сценарий 1 · Пессимистичный</span>
+        <h3>350 000 охватов</h3>
+        <div style="font-size:22px; font-weight:800; margin:4px 0;">+1 960 лидов</div>
+        <p style="margin:0; font-size:13px; color:var(--muted);">Без залётных роликов: средние просмотры 1,5-2 тыс., CR в слово 0,8%, в бот 70%</p>
       </div>
-      <div id="lm-content" style="font-size:15px;">
-        <b>Прототип уже собран:</b> 3 домашних теста трихолога (белая точка на волосе, натяжение пряди со счётчиком, тест на растяжение) -> персональная карта корней, кожи головы и длины -> автоматический мост в мини-продукт.
-        <div style="margin-top:12px;">
+      <div class="card teal">
+        <span class="badge teal">Сценарий 2 · Реалистичный</span>
+        <h3>750 000 охватов</h3>
+        <div style="font-size:22px; font-weight:800; margin:4px 0;">+6 300 лидов</div>
+        <p style="margin:0; font-size:13px; color:var(--muted);">2-3 ролика в месяц по 20-30 тыс., остальные 3-4 тыс. CR в слово 1,2%, в бот 70%</p>
+      </div>
+      <div class="card indigo">
+        <span class="badge indigo">Сценарий 3 · Оптимистичный</span>
+        <h3>1 500 000 охватов</h3>
+        <div style="font-size:22px; font-weight:800; margin:4px 0;">+20 250 лидов</div>
+        <p style="margin:0; font-size:13px; color:var(--muted);">Нащупан 1-2 системных формата с прострелами 50-100 тыс.+ CR в слово 1,8%</p>
+      </div>
+      <div class="card amber">
+        <span class="badge amber">Сценарий 4 · Вау-эффект</span>
+        <h3>3 000 000 охватов</h3>
+        <div style="font-size:22px; font-weight:800; margin:4px 0;">+45 000 лидов</div>
+        <p style="margin:0; font-size:13px; color:var(--muted);">Вирусная серия на широкую женскую боль (выпадение/уход), прострелы 300-500 тыс.+ CR 2,0%</p>
+      </div>
+    </div>
+
+    <!-- Живые скрины и фото -->
+    <div class="card">
+      <h3>Как эта механика уже работает вживую (наши проекты + прототип для Арины)</h3>
+      <p style="margin:0 0 14px; font-size:14px; color:var(--muted);">Листайте путь человека вживую: от ролика/карусели с кодовым словом до оплаты в боте</p>
+      <div class="strip">
+        <figure><img src="assets/oks-1.jpg" alt="1. Карусель"><figcaption><b>1. Карусель / Рилс</b>Тема с острой болью и кодовым словом</figcaption></figure>
+        <figure><img src="assets/oks-2.jpg" alt="2. Кодовое слово"><figcaption><b>2. Кодовое слово</b>Человек пишет слово в комментариях</figcaption></figure>
+        <figure><img src="assets/oks-3.jpg" alt="3. Автоответ"><figcaption><b>3. Директ за 30 сек</b>Автоссылка в Telegram-бот</figcaption></figure>
+        <figure><img src="assets/oks-4.jpg" alt="4. Бот"><figcaption><b>4. Бот в Telegram</b>Приветствие и проверка подписки</figcaption></figure>
+        <figure><img src="assets/oks-5.jpg" alt="5. Подписка"><figcaption><b>5. Рост канала</b>База копится автоматически</figcaption></figure>
+        <figure><img src="assets/oks-6.jpg" alt="6. Интерактив"><figcaption><b>6. Интерактив</b>Тест или диагностика вместо скучного PDF</figcaption></figure>
+        <figure><img src="assets/oks-7.jpg" alt="7. Результат"><figcaption><b>7. Личная карта</b>Человек видит свою проблему</figcaption></figure>
+        <figure><img src="assets/oks-8.jpg" alt="8. Догрев"><figcaption><b>8. Догрев в боте</b>Мост к мини-продукту и основному курсу</figcaption></figure>
+        <figure><img src="assets/oks-9.jpg" alt="9. Оплата"><figcaption><b>9. Оплата</b>Автовыдача доступа без ручной переписки</figcaption></figure>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div style="background:var(--surface-2); padding:16px; border-radius:14px;">
+          <b style="display:block; margin-bottom:8px;">Уже готовый лид-магнит для женщин: «Проверка волос за 5 минут»</b>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
+            <img src="assets/hero.jpg" alt="Тест старт" style="width:100%; height:95px; object-fit:cover; border-radius:8px;">
+            <img src="assets/q.jpg" alt="Тест вопрос" style="width:100%; height:95px; object-fit:cover; border-radius:8px;">
+            <img src="assets/res.jpg" alt="Тест результат" style="width:100%; height:95px; object-fit:cover; border-radius:8px;">
+          </div>
           <a class="btn btn-outline" href="https://kursk-24.github.io/gribova-strategiya/volosy/" target="_blank">Открыть живой прототип теста волос</a>
+        </div>
+
+        <div style="background:var(--surface-2); padding:16px; border-radius:14px;">
+          <b style="display:block; margin-bottom:8px;">Лучшие темы Арины (уже доказали спрос в её ленте)</b>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
+            <img src="assets/cov-muzey.jpg" alt="22.7K" style="width:100%; height:95px; object-fit:cover; border-radius:8px;">
+            <img src="assets/cov-brovolog.jpg" alt="16K" style="width:100%; height:95px; object-fit:cover; border-radius:8px;">
+            <img src="assets/cov-elf.jpg" alt="6.7K" style="width:100%; height:95px; object-fit:cover; border-radius:8px;">
+          </div>
+          <span style="font-size:13px; color:var(--muted);">Салон-музей (22,7 тыс.), разборы мифов и «слёзы эльфа» (6,7 тыс.) легко адаптируются под широкую женскую ЦА</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. ГДЕ ТВЁРДО, А ГДЕ ГИПОТЕЗА -->
-  <section id="risks">
+  <!-- 3. СКВОЗНАЯ АНАЛИТИКА И ТЕСТЫ -->
+  <section id="analytics">
     <div class="sec-head">
-      <span class="sec-tag">3 · Честные границы ответственности</span>
-      <h2>Где твёрдо (гарантии), а где стадия гипотез</h2>
-      <p>Разделяем производственные обязательства нашей команды и рыночные гипотезы, которые проверяем в первые 2-4 недели</p>
+      <span class="sec-tag">3 · Сквозная аналитика и управление рисками</span>
+      <h2>Где твёрдо, где стадия тестов и как выглядит еженедельная отчётность</h2>
+      <p>Вы видите не просто «количество просмотров», а воронку по каждому ролику и каждой когорте до рубля выручки</p>
     </div>
 
-    <div class="grid-2">
+    <div class="grid-2" style="margin-bottom:18px;">
       <div class="card teal">
-        <span class="badge teal">Твёрдо · За что отвечаем на 100%</span>
-        <h3>Операционная и техническая часть</h3>
+        <span class="badge teal">Твёрдо · Что гарантируем</span>
         <ul class="clean">
-          <li><b>Регулярный выход 120 ед./мес:</b> ролики, пробные тесты заголовков, карусели, посты</li>
-          <li><b>Работающая инфраструктура:</b> кодовые слова, автоответы, бот в Telegram, выдача лид-магнитов и приём оплат</li>
-          <li><b>Еженедельный цикл:</b> 1 новый фокус-магнит и серия догревов по базе</li>
-          <li><b>Сквозная аналитика:</b> еженедельный отчёт вплоть до каждого ролика (просмотр -> слово -> бот -> оплата)</li>
-          <li><b>Служба одного окна:</b> Арина включается только в смыслы и согласование, без рутины и обучения нейронкам</li>
+          <li>Выход <b>120 ед./мес (4 ед./день)</b> с привязкой к кодовым словам</li>
+          <li>Рабочий бот, автовыдача лид-магнитов и приём оплат</li>
+          <li>Еженедельные сквозные отчёты по роликам и когортам</li>
+          <li>Передача полного <b>Паспорта проекта</b> в конце 3-го месяца</li>
         </ul>
       </div>
-
       <div class="card amber">
-        <span class="badge amber">Гипотеза · Что проверяем и калибруем</span>
-        <h3>Рыночные метрики (охваты и конверсии)</h3>
+        <span class="badge amber">Тестируем · Как ловим охваты и конверсии</span>
         <ul class="clean">
-          <li><b>Текущая база охватов Арины:</b> сейчас медиана ~3 677 просмотров. Чтобы выйти на 250 000+ охватов в месяц, тестируем 30 пробных роликов в месяц на холодную аудиторию</li>
-          <li><b>Конверсия в слово (0,8% - 1,8%):</b> сильно зависит от хука и попадания в боль женщины («линька», «объём», «жирные корни»)</li>
-          <li><b>Конверсия в покупку (2,5% - 6,5%):</b> зависит от упаковки мини-продукта и регулярности догревов в боте</li>
-          <li><b>Как снижаем риск:</b> Неделя 2 полностью посвящена прощупыванию форматов; слабые хуки отсекаем до масштабирования, рабочие форматы ставим на поток</li>
+          <li><b>Неделя 2:</b> 30 пробных рилс в месяц на холодную аудиторию выявляют рабочие хуки</li>
+          <li><b>Отсекаем слабое:</b> форматы без переходов в слово снимаем с потока в первую же неделю</li>
+          <li><b>Докручиваем LTV:</b> если первый мини-продукт даёт 3%, подключаем догревы на основной продукт 9 900 - 14 900 ₽</li>
         </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Примеры реальной отчётности (скриншоты дашбордов SMM и маркетолога)</h3>
+      <div class="proof-grid" style="margin-top:12px;">
+        <div>
+          <img class="proof-img" src="assets/smm-otchet.png" alt="Отчёт SMM">
+          <div style="font-size:13px; color:var(--muted); margin-top:6px;">Еженедельный трекинг публикаций, охватов и переходов по кодовым словам</div>
+        </div>
+        <div>
+          <img class="proof-img" src="assets/mkt-otchet.png" alt="Отчёт маркетолога">
+          <div style="font-size:13px; color:var(--muted); margin-top:6px;">Сквозная аналитика маркетолога: лиды, конверсии по этапам воронки и выручка</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. ЮНИТ-ЭКОНОМИКА И КАЛЬКУЛЯТОР -->
-  <section id="economics">
+  <!-- 4. КОГОРТНАЯ ЮНИТ-ЭКОНОМИКА ПО ВЫРУЧКЕ -->
+  <section id="cohorts">
     <div class="sec-head">
-      <span class="sec-tag">4 · Финансовая модель (3 месяца)</span>
-      <h2>Два варианта чека: линейка до 4 900 ₽ и до 5 900 ₽</h2>
-      <p>Внешние расходы (BotHelp, GetCourse по официальным тарифам 2026 от размера базы и эквайринг 3,5%) уже вычтены из чистой прибыли</p>
+      <span class="sec-tag">4 · Когортная юнит-экономика по выручке проекта</span>
+      <h2>Сколько зарабатывает проект на двухступенчатой линейке за 3 месяца</h2>
+      <p>Не считаем только разовую первую покупку: база растёт когортами К1, К2, К3 и монетизируется через мини-продукт и основной продукт «Было -> Стало»</p>
+    </div>
+
+    <!-- Продуктовая лестница -->
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card indigo">
+        <span class="badge indigo">Ступень 1 · Вход и окупаемость трафика</span>
+        <h3>Мини-продукт (4 900 ₽ или 5 900 ₽)</h3>
+        <p style="font-size:14px; color:var(--muted); margin:0 0 10px;">Линейка тарифов: <b>990 ₽</b> (платный магнит недели) / <b>2 490 ₽</b> (базовая схема) / <b>4 900 или 5 900 ₽</b> (полный мини-курс без ОС)</p>
+        <div style="font-size:14px;">Средний микс-чек: <b>3 275 ₽</b> (при потолке 4 900) или <b>3 725 ₽</b> (при потолке 5 900)</div>
+      </div>
+      <div class="card teal">
+        <span class="badge teal">Ступень 2 · Основная касса когорт</span>
+        <h3>Продукт «Было -> Стало» (ср. чек 12 567 ₽)</h3>
+        <p style="font-size:14px; color:var(--muted); margin:0 0 8px;">Прогрев купивших мини-продукт и тёплой базы в боте на системный результат по волосам:</p>
+        <ul class="clean" style="font-size:14px;">
+          <li><b>9 900 ₽</b> - самостоятельное прохождение по шагам</li>
+          <li><b>12 900 ₽</b> - с <b>нейрокуратором 24/7</b> (ответы по составам и этапам)</li>
+          <li><b>14 900 ₽</b> - с обратной связью куратора / Арины</li>
+        </ul>
+      </div>
     </div>
 
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
         <div class="seg-bar" style="margin-bottom:0;" id="econ-cap-tabs">
-          <button class="seg-btn active" onclick="setEconMode('4900_mix', this)">До 4 900 ₽ (микс 3 275 ₽)</button>
-          <button class="seg-btn" onclick="setEconMode('4900_pure', this)">Фокус 4 900 ₽</button>
-          <button class="seg-btn" onclick="setEconMode('5900_mix', this)">До 5 900 ₽ (микс 3 725 ₽)</button>
-          <button class="seg-btn" onclick="setEconMode('5900_pure', this)">Фокус 5 900 ₽ (по Роме)</button>
+          <button class="seg-btn active" onclick="setEconMode('4900_mix', this)">Мини до 4 900 ₽ (микс 3 275 ₽) + Основной 12 567 ₽</button>
+          <button class="seg-btn" onclick="setEconMode('5900_mix', this)">Мини до 5 900 ₽ (микс 3 725 ₽) + Основной 12 567 ₽</button>
         </div>
         <a class="btn btn-primary" href="finmodel-gribova-b2c.xlsx" download>Скачать Excel-финмодель (.xlsx)</a>
       </div>
 
-      <div class="grid-3" id="econ-cards"></div>
+      <div class="grid-4" id="econ-cards"></div>
 
       <details class="acc">
-        <summary>Сводная таблица расчётов и где сходится / не сходится экономика</summary>
-        <div class="acc-body">
-          <div class="tbl-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Параметр</th>
-                  <th class="num">Пессимистичный</th>
-                  <th class="num">Реалистичный</th>
-                  <th class="num">Оптимистичный</th>
-                </tr>
-              </thead>
-              <tbody id="econ-tbody"></tbody>
-            </table>
-          </div>
-          <p style="margin:14px 0 0; font-size:14px; color:var(--muted);">
-            <b>Вывод:</b> на тарифах 990-2 490 ₽ экономика при охватах ниже 400 тыс. в минус из-за фикса команды и GetCourse. Тариф 990 ₽ нужен как входной платный магнит, а кассу делает чек <b>4 900 ₽ или 5 900 ₽</b>. При 5 900 ₽ точка нуля в пессимистичном сценарии наступает всего на <b>68 покупках за 3 месяца</b>, а в реалистичном маржа достигает <b>+1,49 млн ₽</b>
+        <summary>Развернуть когортную таблицу выручки и логику повторных продаж (К1, К2, К3)</summary>
+        <div class="acc-body tbl-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Показатель за 3 месяца</th>
+                <th class="num">Пессимистичный</th>
+                <th class="num">Реалистичный</th>
+                <th class="num">Оптимистичный</th>
+                <th class="num">Вау-эффект</th>
+              </tr>
+            </thead>
+            <tbody id="econ-tbody"></tbody>
+          </table>
+          <p style="margin:12px 0 0; font-size:13px; color:var(--muted);">
+            Как работают когорты: база делится на приток Месяца 1 (К1 живёт в воронке все 3 мес), Месяца 2 (К2 живёт 2 мес) и Месяца 3 (К3). К1 и К2 дают повторные покупки мини-продуктов (25-40%) и переходят на основной продукт за 12 567 ₽ (22-30% от купивших мини + 0,8-1,8% из базы)
           </p>
         </div>
       </details>
 
-      <!-- Интерактивный калькулятор -->
+      <!-- Симулятор выручки -->
       <div class="calc-box">
-        <h3 style="margin:0 0 14px; font-size:17px;">Интерактивный симулятор: покрутите цифры под свои ожидания</h3>
+        <h3 style="margin:0 0 14px; font-size:17px;">Симулятор выручки проекта: проверьте математику сами</h3>
         <div class="calc-grid">
           <div class="slider-row">
             <label><span>Охваты за 3 мес</span><b id="s-reach-v">750 000</b></label>
-            <input type="range" id="s-reach" min="200000" max="2000000" step="50000" value="750000" oninput="recalc()">
+            <input type="range" id="s-reach" min="250000" max="3000000" step="50000" value="750000" oninput="recalc()">
           </div>
           <div class="slider-row">
             <label><span>CR в слово (%)</span><b id="s-kw-v">1.2%</b></label>
-            <input type="range" id="s-kw" min="0.5" max="3.0" step="0.1" value="1.2" oninput="recalc()">
+            <input type="range" id="s-kw" min="0.6" max="2.5" step="0.1" value="1.2" oninput="recalc()">
           </div>
           <div class="slider-row">
-            <label><span>CR бот -> покупка (%)</span><b id="s-buy-v">4.5%</b></label>
-            <input type="range" id="s-buy" min="1.5" max="10.0" step="0.5" value="4.5" oninput="recalc()">
+            <label><span>CR в мини-продукт (%)</span><b id="s-buy-v">4.5%</b></label>
+            <input type="range" id="s-buy" min="2.0" max="8.0" step="0.5" value="4.5" oninput="recalc()">
           </div>
           <div class="slider-row">
-            <label><span>Средний чек (₽)</span><b id="s-check-v">4 900 ₽</b></label>
-            <input type="range" id="s-check" min="1500" max="7900" step="200" value="4900" oninput="recalc()">
+            <label><span>Ср. чек мини (₽)</span><b id="s-check-v">3 725 ₽</b></label>
+            <input type="range" id="s-check" min="2490" max="5900" step="100" value="3725" oninput="recalc()">
           </div>
         </div>
         <div class="calc-res">
-          <div><b id="r-leads">6 300</b><span>лидов в базе бота</span></div>
-          <div><b id="r-orders">340</b><span>заказов (с учётом +20% повт.)</span></div>
-          <div><b id="r-rev">1 666 000 ₽</b><span>выручка за 3 месяца</span></div>
-          <div><b id="r-prof">+1 160 000 ₽</b><span>чистая маржа после всех костов</span></div>
+          <div><b id="r-leads">6 300</b><span>база в боте</span></div>
+          <div><b id="r-rev-mini">1 281 400 ₽</b><span>выручка мини-продуктов</span></div>
+          <div><b id="r-rev-main">1 369 803 ₽</b><span>выручка осн. (12 567 ₽)</span></div>
+          <div><b id="r-rev-tot">2 651 203 ₽</b><span>итого выручка проекта</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. ДОРОЖНАЯ КАРТА И ПЕРЕДАЧА -->
-  <section id="roadmap">
+  <!-- 5. ПОМЕСЯЧНАЯ РАБОТА И ПЕРЕДАЧА -->
+  <section id="months">
     <div class="sec-head">
-      <span class="sec-tag">5 · План-график на 3 месяца и передача системы</span>
-      <h2>Как запускаем проект за 12 недель и что остаётся у вас навсегда</h2>
-      <p>Прозрачный график без привязки к датам (старт от недели подписания), с точками участия Вики и Арины</p>
+      <span class="sec-tag">5 · План работ на 3 месяца (что тестируем и докручиваем каждый месяц)</span>
+      <h2>Как двигается проект: от первых тестов к стабильной экономике и передаче</h2>
+      <p>Каждый месяц имеет чёткую задачу и измеримый результат, а в финале вся система остаётся у вас</p>
     </div>
 
-    <div class="card">
-      <div class="gantt-row" style="font-weight:700; color:var(--muted); border-bottom:2px solid var(--line);">
-        <div>Этап и участие клиента</div>
-        <div style="display:grid; grid-template-columns:repeat(12,1fr); text-align:center; font-size:11px;">
-          <span>Н1</span><span>Н2</span><span>Н3</span><span>Н4</span><span>Н5</span><span>Н6</span><span>Н7</span><span>Н8</span><span>Н9</span><span>Н10</span><span>Н11</span><span>Н12</span>
-        </div>
+    <div class="grid-3" style="margin-bottom:18px;">
+      <div class="card indigo">
+        <span class="badge indigo">Месяц 1 · Запуск и тесты</span>
+        <h3>Фундамент и когорта К1</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li>Установочный созвон (60 мин), сбор материалов Арины</li>
+          <li>Сборка бота, кодовых слов, теста волос и сквозной аналитики</li>
+          <li>Запуск первых 100-120 ед. контента и 30 пробных рилс</li>
+          <li>Отсев слабых хуков, первые продажи мини-продукта</li>
+        </ul>
       </div>
-      <div class="gantt-row">
-        <div><b>1. Установка и смыслы</b><br><small>Созвон 1, материалы Арины, тест, бот</small></div>
-        <div class="gantt-track"><div class="g-bar indigo" style="grid-column: 1 / 3;"></div></div>
+      <div class="card amber">
+        <span class="badge amber">Месяц 2 · Докрутка и LTV</span>
+        <h3>Масштаб форматов и 2-я ступень</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li>Масштабирование 2-3 форматов, давших лучший CPL</li>
+          <li>Еженедельные платные магниты (990 ₽) + сторителлинг</li>
+          <li>Упаковка и запуск основного продукта (9 900 / 12 900 / 14 900 ₽) с нейрокуратором</li>
+          <li>Когортный прогрев базы К1 и К2</li>
+        </ul>
       </div>
-      <div class="gantt-row">
-        <div><b>2. Прощупывание форматов</b><br><small>Первые публикации и пробные рилс</small></div>
-        <div class="gantt-track"><div class="g-bar amber" style="grid-column: 2 / 4;"></div></div>
+      <div class="card teal">
+        <span class="badge teal">Месяц 3 · Система и передача</span>
+        <h3>Закрепление и Паспорт проекта</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li>Стабильные 120 ед./мес и дожим когорт К1-К3</li>
+          <li>Калибровка воронки на основе данных за 2 месяца</li>
+          <li>Сборка <b>Паспорта проекта</b>, регламентов и инструкций</li>
+          <li>Передача системы вашему оператору или переход на ведение</li>
+        </ul>
       </div>
-      <div class="gantt-row">
-        <div><b>3. Плановая мощность</b><br><small>4 ед./день, 1 лид-магнит в неделю</small></div>
-        <div class="gantt-track"><div class="g-bar" style="grid-column: 3 / 13;"></div></div>
-      </div>
-      <div class="gantt-row">
-        <div><b>4. Догревы и работа с базой</b><br><small>Продажи мини-продукта на автомате</small></div>
-        <div class="gantt-track"><div class="g-bar" style="grid-column: 4 / 13;"></div></div>
-      </div>
-      <div class="gantt-row" style="border-bottom:0;">
-        <div><b>5. Фиксация и передача</b><br><small>Паспорт проекта, регламенты, обучение</small></div>
-        <div class="gantt-track"><div class="g-bar indigo" style="grid-column: 11 / 13;"></div></div>
-      </div>
+    </div>
 
-      <details class="acc">
-        <summary>Подробная расшифровка по неделям и созвонам (что нужно от Вики и Арины)</summary>
-        <div class="acc-body">
-          <ul class="clean">
-            <li><b>Неделя 1 (Установочная):</b> 1 созвон на 60 мин. От вас: старые материалы Арины, записи эфиров/семинаров, доступы к ChatPlace/BotHelp/GetCourse. От нас: распаковка женской ЦА, сборка бота, настройка теста волос и сквозной аналитики</li>
-            <li><b>Неделя 2 (Тест форматов):</b> запуск первых 25-30 единиц контента и пробных рилс на холодную аудиторию, калибровка хуков, согласование визуала (15 мин в неделю)</li>
-            <li><b>Недели 3-11 (Стабильный конвейер):</b> выход на 120 ед./мес, еженедельный запуск 1 темы и 1 лид-магнита (бесплатного или платного за 990 ₽), еженедельный отчёт по воронке до оплаты</li>
-            <li><b>Неделя 12 (Итоги и передача):</b> финальный разбор экономики 3 месяцев и передача полного комплекта документов</li>
-          </ul>
-        </div>
-      </details>
-
-      <div class="card teal" style="margin-top:18px; background:#f0fdfa;">
-        <span class="badge teal">Важный принцип работы</span>
-        <h3>Даже если через 3 месяца вы решите вести проект сами - вся система остаётся у вас</h3>
-        <p style="margin:0; font-size:15px;">Мы не забираем наработки с собой. На выходе вы получаете <b>Паспорт проекта</b>: все настроенные воронки в боте, банк проверенных заголовков и форматов, гайд по смыслам и тону Арины, таблицу сквозной аналитики и пошаговый регламент. Любой новый оператор или SMM-менеджер сможет зайти с первого дня и продолжить администрировать систему без потери темпа</p>
-      </div>
+    <div class="card teal" style="background:#f0fdfa;">
+      <span class="badge teal">Независимость от подрядчика</span>
+      <h3>Всё остаётся у вас: любой новый оператор сможет вести систему с первого дня</h3>
+      <p style="margin:0; font-size:15px;">Через 3 месяца вы получаете полный <b>Паспорт проекта</b>: все настроенные боты и воронки, банк рабочих заголовков, карту смыслов Арины, настроенный дашборд аналитики и пошаговый регламент. Если решите дальше вести проект внутри своей команды, ваш сотрудник зайдёт и сразу начнёт работать без потери темпа</p>
     </div>
   </section>
 
-  <!-- 6. ОФФЕР И ОБОСНОВАНИЕ ЦЕНЫ -->
+  <!-- 6. ОФФЕР В САМОМ КОНЦЕ И СВЕРКА ОКУПАЕМОСТИ -->
   <section id="offer">
     <div class="sec-head">
-      <span class="sec-tag">6 · Обоснование стоимости и варианты оплаты</span>
-      <h2>Прозрачная цена: за счёт чего она ниже найма команды на 30-45%</h2>
-      <p>Не ставим цену «с потолка». Показываем рыночную альтернативу и два удобных графика оплаты за 3 месяца</p>
+      <span class="sec-tag">6 · Стоимость нашей работы и проверка окупаемости</span>
+      <h2>Сколько стоит запуск под ключ и как он бьётся с выручкой</h2>
+      <p>Теперь, когда видна когортная выручка проекта (от ~490 тыс. ₽ в пессимистичном до 2,5+ млн ₽ в реалистичном сценарии), сравниваем наш чек с наймом команды и проверяем чистую маржу</p>
     </div>
 
-    <div class="card" style="margin-bottom:18px;">
-      <h3>Сравнение с рынком: почему система стоит 350-360 тыс. за 3 мес, а не 550+ тыс.</h3>
-      <div class="tbl-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Что нужно для такого объёма (120 ед./мес + бот + аналитика)</th>
-              <th class="num">Найм по рынку (в лоб)</th>
-              <th class="num">Наша система (ИИ-конвейер)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Стратег-маркетолог (воронка, линейка, аналитика расхождений)</td><td class="num">50 000 - 70 000 ₽/мес</td><td class="num">Включено</td></tr>
-            <tr><td>Сценарист + копирайтер (120 ед./мес, сторителлинг, догревы)</td><td class="num">35 000 - 45 000 ₽/мес</td><td class="num">Включено</td></tr>
-            <tr><td>Монтажёр + дизайнер (ролики, карусели, обложки)</td><td class="num">25 000 - 35 000 ₽/мес</td><td class="num">Включено</td></tr>
-            <tr><td>Техспец (бот, ChatPlace, GetCourse, тест волос, дашборд)</td><td class="num">30 000 - 45 000 ₽/мес + 50 000 ₽ запуск</td><td class="num">Включено</td></tr>
-            <tr><td><b>Итого за 3 месяца</b></td><td class="num"><b>470 000 - 665 000 ₽</b></td><td class="num pos"><b>350 000 - 360 000 ₽</b></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="grid-2">
+    <div class="grid-2" style="margin-bottom:18px;">
       <div class="price-card selected" id="pc-1" onclick="selectPlan(1)">
-        <span class="badge teal">Вариант 1 · Ступенчатый (рекомендуемый)</span>
-        <h3>Запуск под ключ + 2 месяца ведения</h3>
+        <span class="badge teal">Вариант 1 · Ступенчатый (под объём работ)</span>
+        <h3>Запуск + 2 месяца ведения и докрутки</h3>
         <div class="price-big">350 000 ₽ <small style="font-size:15px; font-weight:500; color:var(--muted);">за 3 месяца</small></div>
         <ul class="clean" style="margin-top:12px;">
-          <li><b>Месяц 1 (Установка + запуск контента):</b> 150 000 ₽</li>
-          <li><b>Месяц 2 (Контент-завод + лид-магниты + база):</b> 100 000 ₽</li>
-          <li><b>Месяц 3 (Масштабирование + передача паспорта):</b> 100 000 ₽</li>
+          <li><b>Месяц 1 (Установка + старт контента):</b> 150 000 ₽</li>
+          <li><b>Месяц 2 (Докрутка + запуск продукта 12.5К):</b> 100 000 ₽</li>
+          <li><b>Месяц 3 (Масштаб + передача Паспорта):</b> 100 000 ₽</li>
         </ul>
       </div>
 
       <div class="price-card" id="pc-2" onclick="selectPlan(2)">
         <span class="badge indigo">Вариант 2 · Ровный фикс</span>
-        <h3>Равномерная нагрузка на P&amp;L по месяцам</h3>
+        <h3>Равномерный платёж на 3 месяца</h3>
         <div class="price-big">360 000 ₽ <small style="font-size:15px; font-weight:500; color:var(--muted);">за 3 месяца</small></div>
         <ul class="clean" style="margin-top:12px;">
           <li><b>Месяц 1:</b> 120 000 ₽</li>
@@ -828,50 +558,66 @@
       </div>
     </div>
 
-    <details class="acc">
-      <summary>Отдельно: стоимость внешних сервисов клиента (GetCourse и BotHelp по тарифам 2026)</summary>
-      <div class="acc-body">
-        <p style="margin:0 0 10px; font-size:14px;">Все затраты на нейросети, рендер видео, парсинг доноров и сборку тестов уже <b>включены в наш чек</b>. На стороне клиента остаются только официальные сервисы хранения базы и приёма оплат:</p>
-        <div class="tbl-scroll">
+    <!-- Сверка окупаемости -->
+    <div class="card">
+      <h3>Итоговый баланс: Выручка минус команда (350 000 ₽) минус сервисы (GetCourse + BotHelp + 3,5%)</h3>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Сценарий (при мини до 4 900 / до 5 900 ₽)</th>
+              <th class="num">Выручка проекта</th>
+              <th class="num">Сервисы + Экв.</th>
+              <th class="num">Команда (3 мес)</th>
+              <th class="num">Чистый итог для клиента</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Пессимистичный</b> (350 тыс. охватов, база +1 960)</td>
+              <td class="num">489 882 - 520 932 ₽</td>
+              <td class="num">54 643 - 55 730 ₽</td>
+              <td class="num">350 000 ₽</td>
+              <td class="num pos">+85 239 - +115 202 ₽</td>
+            </tr>
+            <tr>
+              <td><b>Реалистичный</b> (750 тыс. охватов, база +6 300)</td>
+              <td class="num">2 496 403 - 2 651 203 ₽</td>
+              <td class="num">185 474 - 190 892 ₽</td>
+              <td class="num">350 000 ₽</td>
+              <td class="num pos">+1 960 929 - +2 110 311 ₽</td>
+            </tr>
+            <tr>
+              <td><b>Оптимистичный</b> (1,5 млн охватов, база +20 250)</td>
+              <td class="num">11 138 039 - 11 818 889 ₽</td>
+              <td class="num">542 231 - 566 061 ₽</td>
+              <td class="num">350 000 ₽</td>
+              <td class="num pos">+10 245 808 - +10 902 828 ₽</td>
+            </tr>
+            <tr>
+              <td><b>Вау-эффект</b> (3,0 млн охватов, база +45 000)</td>
+              <td class="num">30 170 250 - 31 984 650 ₽</td>
+              <td class="num">1 208 359 - 1 271 863 ₽</td>
+              <td class="num">350 000 ₽</td>
+              <td class="num pos">+28 611 891 - +30 362 787 ₽</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="acc">
+        <summary>Сравнение с наймом команды по рынку и тарифы внешних сервисов (GetCourse / BotHelp)</summary>
+        <div class="acc-body tbl-scroll">
+          <p style="margin:0 0 10px; font-size:14px;">Найм 4 отдельных специалистов (стратег, сценарист, монтажёр, техспец) на рынке стоит <b>470 000 - 665 000 ₽ за 3 месяца</b>. В нашем чеке уже включены все нейросети, локальный рендер и парсинг доноров. Отдельно на стороне клиента только официальные сервисы:</p>
           <table>
-            <thead>
-              <tr><th>Сервис</th><th>До 1 000 чел.</th><th>До 2 000 чел.</th><th>До 5 000 чел.</th><th>До 10 000 чел.</th></tr>
-            </thead>
+            <thead><tr><th>Сервис</th><th>До 1 000 чел.</th><th>До 2 000 чел.</th><th>До 5 000 чел.</th><th>До 10 000 чел.</th></tr></thead>
             <tbody>
-              <tr><td><b>GetCourse</b> (официальные тарифы)</td><td>5 900 ₽/мес</td><td>10 100 ₽/мес</td><td>21 100 ₽/мес</td><td>27 200 ₽/мес</td></tr>
-              <tr><td><b>BotHelp</b> (ориентир по базе)</td><td>1 599 ₽/мес</td><td>2 399 ₽/мес</td><td>~3 500 ₽/мес</td><td>~5 500 ₽/мес</td></tr>
+              <tr><td><b>GetCourse</b></td><td>5 900 ₽/мес</td><td>10 100 ₽/мес</td><td>21 100 ₽/мес</td><td>27 200 ₽/мес</td></tr>
+              <tr><td><b>BotHelp</b></td><td>1 599 ₽/мес</td><td>2 399 ₽/мес</td><td>~3 500 ₽/мес</td><td>~5 500 ₽/мес</td></tr>
             </tbody>
           </table>
         </div>
-      </div>
-    </details>
-  </section>
-
-  <!-- 7. СКВОЗНАЯ АНАЛИТИКА -->
-  <section id="analytics">
-    <div class="sec-head">
-      <span class="sec-tag">7 · Пример отчётности</span>
-      <h2>Сквозная аналитика: видим отдачу от каждого конкретного ролика</h2>
-      <p>Не просто «охваты за месяц», а чёткая связка: какой заголовок привёл лидов в бот и принёс деньги</p>
-    </div>
-
-    <div class="card tbl-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Единица контента / Кодовое слово</th>
-            <th class="num">Просмотры</th>
-            <th class="num">Слово / Бот</th>
-            <th class="num">Покупки</th>
-            <th class="num">Выручка (4 900 ₽)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Ролик «3 ошибки при мытье жирных корней» · <code>КОРНИ</code></td><td class="num">28 400</td><td class="num">312 / 225</td><td class="num">11</td><td class="num pos">53 900 ₽</td></tr>
-          <tr><td>Карусель «Почему сыворотки не работают» · <code>АКТИВ</code></td><td class="num">9 200</td><td class="num">140 / 102</td><td class="num">6</td><td class="num pos">29 400 ₽</td></tr>
-          <tr><td>Пробный рилс «Хватит верить в шампунь от выпадения» · <code>ТЕСТ</code></td><td class="num">41 000</td><td class="num">410 / 287</td><td class="num">14</td><td class="num pos">68 600 ₽</td></tr>
-        </tbody>
-      </table>
+      </details>
     </div>
   </section>
 
@@ -879,9 +625,9 @@
 
 <script>
   const horizonData = {
-    '3m': { pct: '5.5%', offset: 225.6, label: 'Забираем в свою базу за 3 месяца', val: '+6 300 чел.', reach: '750 000 просмотров', note: 'На этапе первых 3 месяцев главная цель - нащупать 1-2 рабочих формата роликов и собрать ядро тёплой базы в боте по 50-60 ₽ за подписчика' },
-    '6m': { pct: '13.0%', offset: 207.7, label: 'Накопленная база за 6 месяцев', val: '+15 000 чел.', reach: '1 800 000 просмотров', note: 'Во втором квартале подключаем масштабирование лучших связок и повторные продажи по накопленной базе' },
-    '12m': { pct: '30.4%', offset: 166.1, label: 'Потенциал базы за 12 месяцев (2027)', val: '+35 000 чел.', reach: '4 200 000+ просмотров', note: 'Полноценный медийный актив в женской нише: база сопоставима с топ-3 игроками рынка и монетизируется запусками и партнёрками' }
+    '3m': { pct: '5.5%', offset: 225.6, label: 'Забираем в свою базу за 3 месяца', val: '+6 300 чел.', reach: '750 000 просмотров', note: 'В первые 3 месяца тестируем форматы, собираем первые 3 когорты в базе и запускаем двухступенчатую монетизацию' },
+    '6m': { pct: '13.0%', offset: 207.7, label: 'Накопленная база за 6 месяцев', val: '+15 000 чел.', reach: '1 800 000 просмотров', note: 'Во втором квартале масштабируем рабочие связки и повторные продажи по базе' },
+    '12m': { pct: '30.4%', offset: 166.1, label: 'Потенциал базы за 12 месяцев (2027)', val: '+35 000 чел.', reach: '4 200 000+ просмотров', note: 'Полноценный медийный актив в женской нише, сопоставимый с топ-3 игроками рынка' }
   };
 
   function setHorizon(key, btn) {
@@ -896,73 +642,56 @@
     document.getElementById('h-note').textContent = d.note;
   }
 
-  const lmData = {
-    'lm1': '<b>Прототип уже собран:</b> 3 домашних теста трихолога (белая точка на волосе, натяжение пряди со счётчиком, тест на растяжение) -> персональная карта корней, кожи головы и длины -> автоматический мост в мини-продукт.<div style="margin-top:12px;"><a class="btn btn-outline" href="https://kursk-24.github.io/gribova-strategiya/volosy/" target="_blank">Открыть живой прототип теста волос</a></div>',
-    'lm2': '<b>Схемы по типу проблемы (модель Регины):</b> короткий квиз в боте «Какое у вас выпадение?» (после стресса / жирная кожа головы / ломкость по длине) -> персонализированная памятка с первым шагом и переходом на полную схему за 4 900 - 5 900 ₽',
-    'lm3': '<b>Чек-лист анализов + разбор банок (модель Марковой и Ишуткиной):</b> «5 анализов, которые реально нужны при выпадении, и 3 компонента в шампуне, за которые не стоит переплачивать» -> сбор базы и прогрев к разборам составов',
-    'lm4': '<b>Платный мини-продукт недели (990 ₽):</b> каждую неделю берём одну острую тему (например, «Схема домашнего пилинга» или «Разбор вашего шампуня»), всю неделю ведём сторителлинг в боте и канале -> быстрая окупаемость трафика'
-  };
-
-  function showLM(key, btn) {
-    document.querySelectorAll('#lm-tabs .seg-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('lm-content').innerHTML = lmData[key];
-  }
-
-  const econModes = {
-    '4900_mix': { check: 3275, label: 'Линейка до 4 900 ₽ (микс 990/2490/4900)' },
-    '4900_pure': { check: 4900, label: 'Фокус 4 900 ₽' },
-    '5900_mix': { check: 3725, label: 'Линейка до 5 900 ₽ (микс 990/2490/5900)' },
-    '5900_pure': { check: 5900, label: 'Фокус 5 900 ₽ (по Роме)' }
-  };
-
-  function calcScenario(reach, crKw, crBot, crBuy, rep, check) {
+  function calcCohort(reach, crKw, crBot, crM, crRep, crUp, crBaseM, miniCheck) {
     const leads = Math.round(reach * crKw * crBot);
-    const orders = Math.round(leads * crBuy * (1 + rep));
-    const rev = orders * check;
-    const srv = (leads <= 1000 ? 22497 : leads <= 2000 ? 37497 : leads <= 5000 ? 73800 : 98100) + Math.round(rev * 0.035);
-    const team = 350000;
-    const prof = rev - team - srv;
-    return { reach, leads, orders, rev, srv, team, prof };
+    const k1 = Math.round(leads / 3), k2 = Math.round(leads / 3), k3 = leads - k1 - k2;
+    const miniFirst = Math.round(leads * crM);
+    const miniRep = Math.round(k1 * crM * crRep * 1.3 + k2 * crM * crRep * 0.8);
+    const miniOrd = miniFirst + miniRep;
+    const revMini = miniOrd * miniCheck;
+    const mainOrd = Math.round(miniFirst * crUp) + Math.round((k1 + k2 * 0.5) * crBaseM);
+    const revMain = mainOrd * 12567;
+    const totRev = revMini + revMain;
+    return { reach, leads, miniOrd, revMini, mainOrd, revMain, totRev };
   }
 
   function fmt(n) { return n.toLocaleString('ru-RU'); }
 
-  function setEconMode(modeKey, btn) {
+  function setEconMode(mode, btn) {
     if (btn) {
       document.querySelectorAll('#econ-cap-tabs .seg-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
-    const check = econModes[modeKey].check;
+    const mc = mode === '4900_mix' ? 3275 : 3725;
     const scs = [
-      { name: 'Пессимистичный', cls: 'rose', badge: 'Минимум · без залётов', data: calcScenario(350000, 0.008, 0.70, 0.025, 0.10, check) },
-      { name: 'Реалистичный', cls: 'teal', badge: 'Базовый ориентир', data: calcScenario(750000, 0.012, 0.70, 0.045, 0.20, check) },
-      { name: 'Оптимистичный', cls: 'indigo', badge: 'При прострелах 50-100К+', data: calcScenario(1500000, 0.018, 0.75, 0.065, 0.25, check) }
+      { name: 'Пессимистичный', cls: 'rose', badge: '350 тыс. охватов', d: calcCohort(350000, 0.008, 0.70, 0.030, 0.25, 0.22, 0.008, mc) },
+      { name: 'Реалистичный',   cls: 'teal', badge: '750 тыс. охватов', d: calcCohort(750000, 0.012, 0.70, 0.045, 0.30, 0.25, 0.012, mc) },
+      { name: 'Оптимистичный',  cls: 'indigo', badge: '1,5 млн охватов', d: calcCohort(1500000, 0.018, 0.75, 0.060, 0.35, 0.28, 0.015, mc) },
+      { name: 'Вау-эффект',     cls: 'amber', badge: '3,0 млн охватов', d: calcCohort(3000000, 0.020, 0.75, 0.070, 0.40, 0.30, 0.018, mc) }
     ];
 
     document.getElementById('econ-cards').innerHTML = scs.map(s => `
       <div class="card ${s.cls}">
         <span class="badge ${s.cls}">${s.badge}</span>
         <h3>${s.name}</h3>
-        <div style="font-size:24px; font-weight:800; margin:6px 0;" class="${s.data.prof >= 0 ? 'pos' : 'neg'}">
-          ${s.data.prof >= 0 ? '+' : ''}${fmt(s.data.prof)} ₽
-        </div>
+        <div style="font-size:22px; font-weight:800; margin:6px 0; color:var(--accent);">${fmt(s.d.totRev)} ₽</div>
         <div style="font-size:13px; color:var(--muted);">
-          Выручка: <b>${fmt(s.data.rev)} ₽</b><br>
-          Заказов: <b>${fmt(s.data.orders)}</b> · База: <b>+${fmt(s.data.leads)} чел.</b>
+          Мини (${s.d.miniOrd} зак.): <b>${fmt(s.d.revMini)} ₽</b><br>
+          Осн. 12.5К (${s.d.mainOrd} зак.): <b>${fmt(s.d.revMain)} ₽</b><br>
+          База в боте: <b>+${fmt(s.d.leads)} чел.</b>
         </div>
       </div>
     `).join('');
 
-    const [p, r, o] = scs.map(x => x.data);
+    const [p, r, o, w] = scs.map(x => x.d);
     document.getElementById('econ-tbody').innerHTML = `
-      <tr><td>Охваты за 3 месяца</td><td class="num">${fmt(p.reach)}</td><td class="num">${fmt(r.reach)}</td><td class="num">${fmt(o.reach)}</td></tr>
-      <tr><td>Прирост базы в боте (чел.)</td><td class="num">+${fmt(p.leads)}</td><td class="num">+${fmt(r.leads)}</td><td class="num">+${fmt(o.leads)}</td></tr>
-      <tr><td>Всего заказов (первые + повторные)</td><td class="num">${fmt(p.orders)}</td><td class="num">${fmt(r.orders)}</td><td class="num">${fmt(o.orders)}</td></tr>
-      <tr><td>Выручка (ср. чек ${fmt(check)} ₽)</td><td class="num">${fmt(p.rev)} ₽</td><td class="num">${fmt(r.rev)} ₽</td><td class="num">${fmt(o.rev)} ₽</td></tr>
-      <tr><td>Команда (3 мес)</td><td class="num">${fmt(p.team)} ₽</td><td class="num">${fmt(r.team)} ₽</td><td class="num">${fmt(o.team)} ₽</td></tr>
-      <tr><td>Сервисы (GetCourse + BotHelp + экв. 3,5%)</td><td class="num">${fmt(p.srv)} ₽</td><td class="num">${fmt(r.srv)} ₽</td><td class="num">${fmt(o.srv)} ₽</td></tr>
-      <tr><td><b>Чистая прибыль за 3 месяца</b></td><td class="num ${p.prof>=0?'pos':'neg'}">${p.prof>=0?'+':''}${fmt(p.prof)} ₽</td><td class="num ${r.prof>=0?'pos':'neg'}">${r.prof>=0?'+':''}${fmt(r.prof)} ₽</td><td class="num ${o.prof>=0?'pos':'neg'}">${o.prof>=0?'+':''}${fmt(o.prof)} ₽</td></tr>
+      <tr><td>Охваты за 3 месяца</td><td class="num">${fmt(p.reach)}</td><td class="num">${fmt(r.reach)}</td><td class="num">${fmt(o.reach)}</td><td class="num">${fmt(w.reach)}</td></tr>
+      <tr><td>База в боте (когорты К1-К3)</td><td class="num">+${fmt(p.leads)}</td><td class="num">+${fmt(r.leads)}</td><td class="num">+${fmt(o.leads)}</td><td class="num">+${fmt(w.leads)}</td></tr>
+      <tr><td>Заказы мини-продуктов (ср. ${fmt(mc)} ₽)</td><td class="num">${fmt(p.miniOrd)}</td><td class="num">${fmt(r.miniOrd)}</td><td class="num">${fmt(o.miniOrd)}</td><td class="num">${fmt(w.miniOrd)}</td></tr>
+      <tr><td>Выручка мини-продуктов</td><td class="num">${fmt(p.revMini)} ₽</td><td class="num">${fmt(r.revMini)} ₽</td><td class="num">${fmt(o.revMini)} ₽</td><td class="num">${fmt(w.revMini)} ₽</td></tr>
+      <tr><td>Заказы осн. продукта (ср. 12 567 ₽)</td><td class="num">${fmt(p.mainOrd)}</td><td class="num">${fmt(r.mainOrd)}</td><td class="num">${fmt(o.mainOrd)}</td><td class="num">${fmt(w.mainOrd)}</td></tr>
+      <tr><td>Выручка основного продукта</td><td class="num">${fmt(p.revMain)} ₽</td><td class="num">${fmt(r.revMain)} ₽</td><td class="num">${fmt(o.revMain)} ₽</td><td class="num">${fmt(w.revMain)} ₽</td></tr>
+      <tr><td><b>Итого выручка проекта (до расходов)</b></td><td class="num pos"><b>${fmt(p.totRev)} ₽</b></td><td class="num pos"><b>${fmt(r.totRev)} ₽</b></td><td class="num pos"><b>${fmt(o.totRev)} ₽</b></td><td class="num pos"><b>${fmt(w.totRev)} ₽</b></td></tr>
     `;
   }
 
@@ -971,19 +700,16 @@
     const kw = +document.getElementById('s-kw').value / 100;
     const buy = +document.getElementById('s-buy').value / 100;
     const check = +document.getElementById('s-check').value;
-
     document.getElementById('s-reach-v').textContent = fmt(reach);
     document.getElementById('s-kw-v').textContent = (kw * 100).toFixed(1) + '%';
     document.getElementById('s-buy-v').textContent = (buy * 100).toFixed(1) + '%';
     document.getElementById('s-check-v').textContent = fmt(check) + ' ₽';
 
-    const d = calcScenario(reach, kw, 0.70, buy, 0.20, check);
+    const d = calcCohort(reach, kw, 0.70, buy, 0.30, 0.25, 0.012, check);
     document.getElementById('r-leads').textContent = fmt(d.leads);
-    document.getElementById('r-orders').textContent = fmt(d.orders);
-    document.getElementById('r-rev').textContent = fmt(d.rev) + ' ₽';
-    const el = document.getElementById('r-prof');
-    el.textContent = (d.prof >= 0 ? '+' : '') + fmt(d.prof) + ' ₽';
-    el.style.color = d.prof >= 0 ? '#5eead4' : '#fda4af';
+    document.getElementById('r-rev-mini').textContent = fmt(d.revMini) + ' ₽';
+    document.getElementById('r-rev-main').textContent = fmt(d.revMain) + ' ₽';
+    document.getElementById('r-rev-tot').textContent = fmt(d.totRev) + ' ₽';
   }
 
   function selectPlan(n) {
