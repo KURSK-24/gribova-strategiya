@@ -192,6 +192,41 @@
   .vf-card.open .vf-detail { display: block; }
   .vf-arrow { text-align: center; font-size: 20px; font-weight: 800; color: var(--accent); line-height: 1; padding: 6px 0; }
 
+  /* Animated Conveyor Cartoon (AI Content Factory Live) */
+  .conv-stage {
+    background: radial-gradient(circle at 18% 15%, #1e293b 0%, #0f172a 55%, #090d16 100%);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 22px 22px 18px;
+    margin-bottom: 18px; color: #fff; box-shadow: 0 18px 44px rgba(15,23,42,0.22); overflow: hidden;
+  }
+  .conv-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  .conv-live { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5eead4; background: rgba(45,212,191,0.12); padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(45,212,191,0.3); }
+  .conv-dot { width: 8px; height: 8px; border-radius: 50%; background: #2dd4bf; box-shadow: 0 0 10px #2dd4bf; animation: pulseDot 1.4s infinite; }
+  .conv-controls { display: flex; gap: 6px; flex-wrap: wrap; }
+  .conv-btn { background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16); border-radius: 9px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+  .conv-btn:hover { background: rgba(255,255,255,0.16); }
+  .conv-btn.active { background: #0f766e; border-color: #2dd4bf; color: #fff; }
+  .conv-svg-wrap { width: 100%; overflow-x: auto; }
+  .conv-svg { width: 100%; min-width: 680px; height: auto; display: block; }
+  .belt-dash { stroke-dasharray: 12 10; animation: beltMove 1.1s linear infinite; }
+  .return-dash { stroke-dasharray: 8 10; animation: returnMove 2.2s linear infinite; }
+  .conv-stage.paused .belt-dash, .conv-stage.paused .return-dash, .conv-stage.paused .gear-spin { animation-play-state: paused; }
+  .gear-spin { transform-box: fill-box; transform-origin: center; animation: spinGear 4s linear infinite; }
+  .station-g { cursor: pointer; transition: opacity 0.25s ease; }
+  .station-g .st-box { transition: stroke-width 0.25s ease, filter 0.25s ease, fill 0.25s ease; }
+  .station-g.active .st-box { stroke-width: 3; filter: drop-shadow(0 0 14px rgba(45,212,191,0.45)); }
+  .conv-ticker {
+    margin-top: 12px; padding: 13px 16px; border-radius: 14px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .conv-ticker-step { font-size: 14px; color: #f8fafc; line-height: 1.45; }
+  .conv-ticker-step b { color: #5eead4; }
+  .conv-ticker-out { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 8px; background: rgba(45,212,191,0.16); color: #5eead4; white-space: nowrap; }
+  @keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
+  @keyframes beltMove { to { stroke-dashoffset: -44; } }
+  @keyframes returnMove { to { stroke-dashoffset: 36; } }
+  @keyframes spinGear { to { transform: rotate(360deg); } }
+
   /* Gantt */
   .gantt-wrap { overflow-x: auto; }
   .gantt-table { min-width: 680px; }
@@ -961,6 +996,132 @@
       </div>
     </div>
 
+    <!-- ЖИВОЙ КОНВЕЙЕР-МУЛЬТИК ИИ-КОНТЕНТ-ЗАВОДА -->
+    <div class="conv-stage" id="conv-stage">
+      <div class="conv-top">
+        <div class="conv-live"><span class="conv-dot"></span>Конвейер в работе · 24/7</div>
+        <div class="conv-controls">
+          <button class="conv-btn active" id="cb-0" onclick="setConvStep(0, true)">1. Мозг</button>
+          <button class="conv-btn" id="cb-1" onclick="setConvStep(1, true)">2. Постинг</button>
+          <button class="conv-btn" id="cb-2" onclick="setConvStep(2, true)">3. Бот</button>
+          <button class="conv-btn" id="cb-3" onclick="setConvStep(3, true)">4. Касса</button>
+          <button class="conv-btn" id="cb-4" onclick="setConvStep(4, true)" style="border-color:rgba(244,114,182,0.5); color:#fbcfe8;">✦ + AI-Аватар (тест)</button>
+          <button class="conv-btn" id="cb-play" onclick="toggleConvPlay()">⏸ Пауза</button>
+        </div>
+      </div>
+
+      <div class="conv-svg-wrap">
+        <svg class="conv-svg" viewBox="0 0 1000 375" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="beltGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="35%" stop-color="#f59e0b"/>
+              <stop offset="70%" stop-color="#14b8a6"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+
+          <!-- Основная конвейерная лента -->
+          <rect x="45" y="184" width="910" height="24" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+          <line x1="65" y1="196" x2="935" y2="196" stroke="url(#beltGrad)" stroke-width="5" stroke-linecap="round" class="belt-dash"/>
+
+          <!-- Вращающиеся ролики конвейера -->
+          <g class="gear-spin"><circle cx="70" cy="196" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/><line x1="65" y1="196" x2="75" y2="196" stroke="#94a3b8" stroke-width="2"/></g>
+          <g class="gear-spin"><circle cx="295" cy="196" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/><line x1="290" y1="196" x2="300" y2="196" stroke="#94a3b8" stroke-width="2"/></g>
+          <g class="gear-spin"><circle cx="525" cy="196" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/><line x1="520" y1="196" x2="530" y2="196" stroke="#94a3b8" stroke-width="2"/></g>
+          <g class="gear-spin"><circle cx="755" cy="196" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/><line x1="750" y1="196" x2="760" y2="196" stroke="#94a3b8" stroke-width="2"/></g>
+          <g class="gear-spin"><circle cx="930" cy="196" r="7" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/><line x1="925" y1="196" x2="935" y2="196" stroke="#94a3b8" stroke-width="2"/></g>
+
+          <!-- Обратная ветка аналитики (Цех 4 -> Цех 1) -->
+          <path d="M 865 212 L 865 268 Q 865 280 853 280 L 147 280 Q 135 280 135 268 L 135 212" fill="none" stroke="#334155" stroke-width="3"/>
+          <path d="M 865 212 L 865 268 Q 865 280 853 280 L 147 280 Q 135 280 135 268 L 135 212" fill="none" stroke="#2dd4bf" stroke-width="2.5" class="return-dash"/>
+          <rect x="372" y="266" width="256" height="26" rx="13" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.2"/>
+          <text x="500" y="283" text-anchor="middle" fill="#5eead4" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">↺ Аналитика возвращается в Цех 1 (что залетело)</text>
+
+          <!-- Капсулы-пакеты, которые физически едут по конвейеру -->
+          <g filter="url(#glow)">
+            <rect x="-32" y="-12" width="64" height="24" rx="12" fill="#4f46e5" stroke="#a5b4fc" stroke-width="1.5"/>
+            <text x="0" y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Inter, sans-serif">100 Reels</text>
+            <animateMotion dur="5.2s" repeatCount="indefinite" path="M 140 196 L 380 196"/>
+          </g>
+          <g filter="url(#glow)">
+            <rect x="-34" y="-12" width="68" height="24" rx="12" fill="#d97706" stroke="#fde68a" stroke-width="1.5"/>
+            <text x="0" y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Inter, sans-serif">Охваты</text>
+            <animateMotion dur="5.2s" begin="1.3s" repeatCount="indefinite" path="M 380 196 L 620 196"/>
+          </g>
+          <g filter="url(#glow)">
+            <rect x="-34" y="-12" width="68" height="24" rx="12" fill="#0d9488" stroke="#99f6e4" stroke-width="1.5"/>
+            <text x="0" y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Inter, sans-serif">Лид в бот</text>
+            <animateMotion dur="5.2s" begin="2.6s" repeatCount="indefinite" path="M 620 196 L 860 196"/>
+          </g>
+
+          <!-- ЦЕХ 1 -->
+          <g class="station-g active" id="st-0" onclick="setConvStep(0, true)">
+            <rect class="st-box" x="28" y="24" width="214" height="142" rx="16" fill="#171e31" stroke="#6366f1" stroke-width="2"/>
+            <rect x="44" y="38" width="72" height="20" rx="10" fill="rgba(99,102,241,0.22)"/>
+            <text x="80" y="52" text-anchor="middle" fill="#a5b4fc" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">ЦЕХ 1 · МОЗГ</text>
+            <text x="44" y="82" fill="#fff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif">Сервер + Gemini</text>
+            <text x="44" y="101" fill="#fff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif">+ Codex</text>
+            <text x="44" y="126" fill="#94a3b8" font-size="11.5" font-family="Inter, sans-serif">• Сценарии в голосе Арины</text>
+            <text x="44" y="144" fill="#94a3b8" font-size="11.5" font-family="Inter, sans-serif">• 100 подложек из хита</text>
+            <line x1="135" y1="166" x2="135" y2="184" stroke="#6366f1" stroke-width="3"/>
+          </g>
+
+          <!-- ЦЕХ 2 -->
+          <g class="station-g" id="st-1" onclick="setConvStep(1, true)">
+            <rect class="st-box" x="270" y="24" width="214" height="142" rx="16" fill="#1d1b26" stroke="#f59e0b" stroke-width="2"/>
+            <rect x="286" y="38" width="90" height="20" rx="10" fill="rgba(245,158,11,0.2)"/>
+            <text x="331" y="52" text-anchor="middle" fill="#fcd34d" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">ЦЕХ 2 · ВЫКЛАДКА</text>
+            <text x="286" y="82" fill="#fff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif">Postmypost -></text>
+            <text x="286" y="101" fill="#fff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif">5 площадок</text>
+            <text x="286" y="126" fill="#94a3b8" font-size="11.5" font-family="Inter, sans-serif">• IG Лента (1->3/день)</text>
+            <text x="286" y="144" fill="#94a3b8" font-size="11.5" font-family="Inter, sans-serif">• Пробный (3-10/день)</text>
+            <line x1="377" y1="166" x2="377" y2="184" stroke="#f59e0b" stroke-width="3"/>
+          </g>
+
+          <!-- ЦЕХ 3 -->
+          <g class="station-g" id="st-2" onclick="setConvStep(2, true)">
+            <rect class="st-box" x="512" y="24" width="214" height="142" rx="16" fill="#132328" stroke="#14b8a6" stroke-width="2"/>
+            <rect x="528" y="38" width="88" height="20" rx="10" fill="rgba(20,184,166,0.22)"/>
+            <text x="572" y="52" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">ЦЕХ 3 · ПЕРЕХВАТ</text>
+            <text x="528" y="82" fill="#fff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif">BotHelp +</text>
+            <text x="528" y="101" fill="#fff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif">Тест волос</text>
+            <text x="528" y="126" fill="#94a3b8" font-size="11.5" font-family="Inter, sans-serif">• Кодовое слово -> Директ</text>
+            <text x="528" y="144" fill="#94a3b8" font-size="11.5" font-family="Inter, sans-serif">• Подписка ТГ и сегмент</text>
+            <line x1="619" y1="166" x2="619" y2="184" stroke="#14b8a6" stroke-width="3"/>
+          </g>
+
+          <!-- ЦЕХ 4 -->
+          <g class="station-g" id="st-3" onclick="setConvStep(3, true)">
+            <rect class="st-box" x="754" y="24" width="218" height="142" rx="16" fill="#11241f" stroke="#10b981" stroke-width="2"/>
+            <rect x="770" y="38" width="80" height="20" rx="10" fill="rgba(16,185,129,0.22)"/>
+            <text x="810" y="52" text-anchor="middle" fill="#6ee7b7" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">ЦЕХ 4 · КАССА</text>
+            <text x="770" y="82" fill="#fff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif">GetCourse +</text>
+            <text x="770" y="101" fill="#fff" font-size="15.5" font-weight="800" font-family="Inter, sans-serif">ИИ-куратор</text>
+            <text x="770" y="126" fill="#94a3b8" font-size="11.5" font-family="Inter, sans-serif">• 990 ₽ -> 4 900 / 5 900 ₽</text>
+            <text x="770" y="144" fill="#94a3b8" font-size="11.5" font-family="Inter, sans-serif">• Когорты -> 12 567 ₽</text>
+            <line x1="863" y1="166" x2="863" y2="184" stroke="#10b981" stroke-width="3"/>
+          </g>
+
+          <!-- ДОП-ЦЕХ · AI-АВАТАР ПРО ВОЛОСЫ (ВИШЕНКА НА ТОРТЕ · ТЕСТ) -->
+          <path d="M 377 208 L 377 308" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <g class="station-g" id="st-4" onclick="setConvStep(4, true)">
+            <rect class="st-box" x="145" y="308" width="710" height="56" rx="14" fill="#231426" stroke="#f472b6" stroke-width="2" stroke-dasharray="7 4"/>
+            <rect x="163" y="324" width="152" height="24" rx="12" fill="rgba(244,114,182,0.22)"/>
+            <text x="239" y="340" text-anchor="middle" fill="#fbcfe8" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">✦ ДОП-ЦЕХ · ТЕСТ / БОНУС</text>
+            <text x="330" y="333" fill="#fff" font-size="14" font-weight="800" font-family="Inter, sans-serif">AI-Аватар про волосы (качественный визуал без съёмок)</text>
+            <text x="330" y="351" fill="#d4d4d8" font-size="11.5" font-family="Inter, sans-serif">Запускаем в тест как усиление основного конвейера: может не залететь, но если «выстрелит» - кратный объём контента</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="conv-ticker">
+        <div class="conv-ticker-step" id="conv-msg"><b>Цех 1 · Мозг:</b> Сервер и Gemini находят вирусные боли, а Codex собирает сценарии и до 100 подложек из залетевшей темы</div>
+        <div class="conv-ticker-out" id="conv-out">Передаёт в Цех 2 -> Пакет роликов</div>
+      </div>
+    </div>
+
     <div class="vf-wrap">
       <div class="vf-tier">
         <div class="vf-tier-title"><span>Этаж 1 · Мозг и Производство (Нейросети + Сервер)</span><span>Работает 24/7</span></div>
@@ -976,6 +1137,10 @@
           <div class="vf-card" onclick="toggleVF(this)">
             <div class="vf-head"><div><b>Codex</b><span class="vf-sub">Видео, 100 подложек, тесты</span></div><span class="vf-toggle">▾</span></div>
             <div class="vf-detail"><strong>Технический цех:</strong> собирает карусели, обновляет интерактивный тест волос и уникализирует залетевший ролик до 100 вариаций сменой подложек</div>
+          </div>
+          <div class="vf-card" onclick="toggleVF(this)" style="border-style:dashed; border-color:#ec4899;">
+            <div class="vf-head"><div><b>✦ AI-Аватар (тест-цех)</b><span class="vf-sub">Вишенка на торте · усиление</span></div><span class="vf-toggle" style="background:#fce7f3; color:#be185d;">▾</span></div>
+            <div class="vf-detail"><strong>Отдельный тестовый цех (гипотеза):</strong> делаем качественного цифрового аватара про волосы с сильной визуальной подачей без съёмочных дней Арины. Честно фиксируем: аватары могут не залететь в конкретной нише, поэтому запускаем аккуратным тестом параллельно с живыми роликами - если заходит, получаем мощное усиление охватов</div>
           </div>
         </div>
       </div>
@@ -1354,6 +1519,42 @@
   function toggleVF(card) {
     card.classList.toggle('open');
   }
+
+  // Анимация живого конвейера (мультик по 4 цехам + тест-цех AI-Аватар)
+  const convSteps = [
+    { msg: '<b>Цех 1 · Мозг:</b> Сервер и Gemini находят вирусные боли, а Codex собирает сценарии и до 100 подложек из залетевшей темы', out: 'Передаёт в Цех 2 -> Пакет роликов' },
+    { msg: '<b>Цех 2 · Выкладка:</b> Postmypost публикует ролики в IG Ленту (1->3/день), Пробный режим (3-10/день на холодных женщин), ТГ, VK и Shorts', out: 'Передаёт в Цех 3 -> Холодные охваты' },
+    { msg: '<b>Цех 3 · Перехват:</b> BotHelp за 30 сек отвечает на кодовое слово в директ, переводит в ТГ, выдаёт тест волос и сегментирует женщину', out: 'Передаёт в Цех 4 -> Тёплого лида' },
+    { msg: '<b>Цех 4 · Касса:</b> GetCourse продаёт магнит 990 ₽, мини-продукт и флагман 12 567 ₽ с ИИ-куратором, а цифры возвращаются в Цех 1', out: '↺ Возврат аналитики -> Цех 1' },
+    { msg: '<b>✦ Доп-цех · AI-Аватар про волосы (тест):</b> вишенка на торте - пробуем качественного аватара с визуалом про волосы. Это гипотеза: может не залететь, но при успехе кратно усиливает объём без съёмок', out: '⚡ Тестовое усиление -> Цех 2' }
+  ];
+  let convIdx = 0, convPlaying = true, convTimer = null;
+  function setConvStep(idx, manual) {
+    convIdx = idx;
+    for (let i = 0; i < 5; i++) {
+      const st = document.getElementById('st-' + i);
+      const cb = document.getElementById('cb-' + i);
+      if (st) st.classList.toggle('active', i === idx);
+      if (cb) cb.classList.toggle('active', i === idx);
+    }
+    const m = document.getElementById('conv-msg');
+    const o = document.getElementById('conv-out');
+    if (m) m.innerHTML = convSteps[idx].msg;
+    if (o) o.textContent = convSteps[idx].out;
+    if (manual && convPlaying) { clearInterval(convTimer); startConvLoop(); }
+  }
+  function startConvLoop() {
+    convTimer = setInterval(() => setConvStep((convIdx + 1) % 5, false), 3200);
+  }
+  function toggleConvPlay() {
+    convPlaying = !convPlaying;
+    const stg = document.getElementById('conv-stage');
+    const btn = document.getElementById('cb-play');
+    if (stg) stg.classList.toggle('paused', !convPlaying);
+    if (btn) btn.textContent = convPlaying ? '⏸ Пауза' : '▶ Старт';
+    if (convPlaying) startConvLoop(); else clearInterval(convTimer);
+  }
+  startConvLoop();
 
   selectDecomp('real');
   setEconMode('4900_mix');
