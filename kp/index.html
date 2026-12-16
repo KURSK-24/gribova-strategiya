@@ -125,10 +125,11 @@
   .decomp-step b { font-size: 16px; }
   .decomp-step small { display: block; color: var(--muted); font-size: 13px; }
   .decomp-num { font-size: 20px; font-weight: 800; color: var(--accent); white-space: nowrap; }
-  .sc-tile { padding: 14px; border-radius: 12px; cursor: pointer; border: 2px solid transparent; transition: all 0.15s ease; }
+  .sc-tile { padding: 15px; border-radius: 14px; cursor: pointer; border: 2px solid transparent; transition: all 0.15s ease; display: flex; flex-direction: column; justify-content: space-between; }
   .sc-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
   .sc-tile.active { border-color: var(--ink); box-shadow: 0 8px 22px rgba(24,24,27,0.14); }
-  .sc-cta { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: underline; }
+  .sc-cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; padding: 8px 12px; border-radius: 9px; font-size: 13px; font-weight: 800; background: var(--ink); color: #fff; text-decoration: none; width: 100%; }
+  .sc-tile.active .sc-cta { background: var(--accent); color: #fff; }
 
   /* Editorial photo banners */
   .ed-banner {
@@ -563,43 +564,51 @@
 
     <div class="grid-2" style="margin-bottom:18px;">
       <div class="card">
+        <h3 style="margin-bottom:6px;">4 сценария охватов за 3 месяца</h3>
+        <p style="margin:0 0 12px; font-size:14px; color:var(--accent); font-weight:700;">Кликните на любую плашку ниже — подробный расчёт откроется справа ➔</p>
+        <div class="grid-2" style="gap:12px;">
+          <div class="sc-tile" id="sc-pess" style="background:var(--rose-soft);" onclick="selectDecomp('pess')">
+            <div>
+              <span class="badge rose">Пессимистичный</span>
+              <div style="font-size:20px; font-weight:800;">350 000 охватов</div>
+              <div style="font-size:13px; color:var(--muted);">База: <b>+1 960 чел.</b> · Без залётных роликов</div>
+            </div>
+            <span class="sc-cta">Развернуть расчёт &nbsp;➔</span>
+          </div>
+          <div class="sc-tile active" id="sc-real" style="background:var(--accent-soft);" onclick="selectDecomp('real')">
+            <div>
+              <span class="badge teal">Реалистичный (пример)</span>
+              <div style="font-size:20px; font-weight:800;">750 000 охватов</div>
+              <div style="font-size:13px; color:var(--muted);">База: <b>+6 300 чел.</b> · 2-3 ролика 20-30К/мес</div>
+            </div>
+            <span class="sc-cta">Открыто справа ✓</span>
+          </div>
+          <div class="sc-tile" id="sc-opt" style="background:var(--indigo-soft);" onclick="selectDecomp('opt')">
+            <div>
+              <span class="badge indigo">Оптимистичный</span>
+              <div style="font-size:20px; font-weight:800;">1 500 000 охватов</div>
+              <div style="font-size:13px; color:var(--muted);">База: <b>+20 250 чел.</b> · Прострелы 50-100К+</div>
+            </div>
+            <span class="sc-cta">Развернуть расчёт &nbsp;➔</span>
+          </div>
+          <div class="sc-tile" id="sc-wow" style="background:var(--amber-soft);" onclick="selectDecomp('wow')">
+            <div>
+              <span class="badge amber">Вау-эффект</span>
+              <div style="font-size:20px; font-weight:800;">3 000 000 охватов</div>
+              <div style="font-size:13px; color:var(--muted);">База: <b>+45 000 чел.</b> · Вирусные серии 300К+</div>
+            </div>
+            <span class="sc-cta">Развернуть расчёт &nbsp;➔</span>
+          </div>
+        </div>
+        <p style="margin:14px 0 0; font-size:13px; color:var(--muted);">Даже при текущих охватах Арины (~3 677 медиана) адаптивный постинг + мега-постинг в пробный режим дают 350-750 тыс. просмотров без учёта вирусных взлётов</p>
+      </div>
+
+      <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
           <h3 id="decomp-title" style="margin:0;">Пример декомпозиции: Реалистичный (750 000 за 3 мес)</h3>
           <span class="badge teal" id="decomp-badge" style="margin:0;">Пример расчёта</span>
         </div>
         <div id="decomp-steps"></div>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-bottom:6px;">4 сценария охватов за 3 месяца</h3>
-        <p style="margin:0 0 12px; font-size:13px; color:var(--accent); font-weight:700;">Нажмите на любую плашку ниже, чтобы развернуть её полную декомпозицию слева ←</p>
-        <div class="grid-2" style="gap:12px;">
-          <div class="sc-tile" id="sc-pess" style="background:var(--rose-soft);" onclick="selectDecomp('pess')">
-            <span class="badge rose">Пессимистичный</span>
-            <div style="font-size:20px; font-weight:800;">350 000 охватов</div>
-            <div style="font-size:13px; color:var(--muted);">База: <b>+1 960 чел.</b> · Без залётных роликов</div>
-            <span class="sc-cta">Развернуть расчёт →</span>
-          </div>
-          <div class="sc-tile active" id="sc-real" style="background:var(--accent-soft);" onclick="selectDecomp('real')">
-            <span class="badge teal">Реалистичный (пример)</span>
-            <div style="font-size:20px; font-weight:800;">750 000 охватов</div>
-            <div style="font-size:13px; color:var(--muted);">База: <b>+6 300 чел.</b> · 2-3 ролика 20-30К/мес</div>
-            <span class="sc-cta">Открыто слева ✓</span>
-          </div>
-          <div class="sc-tile" id="sc-opt" style="background:var(--indigo-soft);" onclick="selectDecomp('opt')">
-            <span class="badge indigo">Оптимистичный</span>
-            <div style="font-size:20px; font-weight:800;">1 500 000 охватов</div>
-            <div style="font-size:13px; color:var(--muted);">База: <b>+20 250 чел.</b> · Прострелы 50-100К+</div>
-            <span class="sc-cta">Развернуть расчёт →</span>
-          </div>
-          <div class="sc-tile" id="sc-wow" style="background:var(--amber-soft);" onclick="selectDecomp('wow')">
-            <span class="badge amber">Вау-эффект</span>
-            <div style="font-size:20px; font-weight:800;">3 000 000 охватов</div>
-            <div style="font-size:13px; color:var(--muted);">База: <b>+45 000 чел.</b> · Вирусные серии 300К+</div>
-            <span class="sc-cta">Развернуть расчёт →</span>
-          </div>
-        </div>
-        <p style="margin:14px 0 0; font-size:13px; color:var(--muted);">Даже при текущих охватах Арины (~3 677 медиана) адаптивный постинг + мега-постинг в пробный режим дают 350-750 тыс. просмотров без учёта вирусных взлётов</p>
       </div>
     </div>
 
@@ -1150,7 +1159,7 @@
     ['pess', 'real', 'opt', 'wow'].forEach(k => {
       const el = document.getElementById('sc-' + k);
       el.classList.toggle('active', k === key);
-      el.querySelector('.sc-cta').textContent = k === key ? 'Открыто слева ✓' : 'Развернуть расчёт →';
+      el.querySelector('.sc-cta').textContent = k === key ? 'Открыто справа ✓' : 'Развернуть расчёт  ➔';
     });
   }
 
