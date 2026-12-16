@@ -159,6 +159,45 @@
   .touchpoint { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--amber-soft); font-size: 13px; color: #78350f; }
   .artifact-box { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #f0fdfa; border: 1px solid #99f6e4; font-size: 13px; color: #0f766e; }
 
+  /* WOW AI Content Factory section */
+  .factory-shell {
+    background: radial-gradient(circle at top right, #134e4a 0%, #0f172a 48%, #09090b 100%);
+    color: #fff; border-radius: 24px; padding: 32px 28px;
+    box-shadow: 0 24px 60px rgba(9, 9, 11, 0.25);
+    border: 1px solid rgba(94, 234, 212, 0.2);
+  }
+  .factory-nodes {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
+    margin: 22px 0 18px;
+  }
+  .f-node {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px; padding: 16px 14px; cursor: pointer;
+    transition: all 0.18s ease; position: relative;
+  }
+  .f-node:hover { background: rgba(255,255,255,0.09); transform: translateY(-2px); border-color: rgba(94,234,212,0.5); }
+  .f-node.active {
+    background: linear-gradient(145deg, rgba(15,118,110,0.42), rgba(55,48,163,0.32));
+    border-color: #2dd4bf; box-shadow: 0 0 24px rgba(45,212,191,0.22);
+  }
+  .f-step-num { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5eead4; margin-bottom: 6px; display: block; }
+  .f-node b { display: block; font-size: 15px; margin-bottom: 6px; color: #fff; }
+  .f-node small { display: block; font-size: 12px; color: #cbd5e1; line-height: 1.4; }
+  .f-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .f-chip { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,0.1); color: #e2e8f0; }
+  .f-detail {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(94,234,212,0.3);
+    border-radius: 18px; padding: 22px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start;
+  }
+  @media (max-width: 760px) { .f-detail { grid-template-columns: 1fr; } }
+  .f-detail h3 { margin: 0 0 8px; color: #5eead4; font-size: 19px; }
+  .f-detail ul { margin: 0; padding-left: 18px; font-size: 14px; color: #e2e8f0; }
+  .f-detail ul li { margin-bottom: 7px; }
+  .f-flow-box { background: rgba(9,9,11,0.55); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 14px 16px; font-size: 13px; color: #cbd5e1; }
+  .f-flow-box b { color: #fde68a; display: block; margin-bottom: 6px; }
+  .plat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); align-items: center; }
+  .plat-pill { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: rgba(45,212,191,0.14); color: #5eead4; border: 1px solid rgba(45,212,191,0.35); }
+
   /* Gantt */
   .gantt-wrap { overflow-x: auto; }
   .gantt-table { min-width: 680px; }
@@ -878,6 +917,59 @@
     </div>
   </section>
 
+  <!-- 6Б. ВАУ-ЭКРАН: ИНТЕРАКТИВНЫЙ ИИ-КОНТЕНТ-ЗАВОД ПО ЦЕХАМ -->
+  <section id="factory">
+    <div class="factory-shell">
+      <span class="kicker" style="background:rgba(45,212,191,0.16); color:#5eead4;">Инфраструктура под ключ · Как работает машина внутри</span>
+      <h2 style="margin:0 0 8px; font-size:clamp(22px, 3.2vw, 30px); color:#fff;">Ваш ИИ-контент-завод по цехам: от анализа рынка до автопродаж в боте</h2>
+      <p style="margin:0; color:#cbd5e1; max-width:780px; font-size:15px;">Нажмите на любой из 5 цехов ниже, чтобы увидеть, какая нейросеть и сервис отвечают за участок, как контент расходится по площадкам и как трафик стекается в воронки</p>
+
+      <div class="factory-nodes">
+        <div class="f-node active" id="fn-1" onclick="selectFactory(1)">
+          <span class="f-step-num">Цех 01 · Мозг</span>
+          <b>Сервер, Радар и Аналитика</b>
+          <small>Скан конкурентов, тренды и сводка в Telegram-чат</small>
+          <div class="f-chips"><span class="f-chip">Сервер</span><span class="f-chip">TG-чат</span><span class="f-chip">Gemini</span></div>
+        </div>
+        <div class="f-node" id="fn-2" onclick="selectFactory(2)">
+          <span class="f-step-num">Цех 02 · Производство</span>
+          <b>ИИ-редакция и Рендер</b>
+          <small>Смыслы, ролики, карусели, уникализация до 100 шт</small>
+          <div class="f-chips"><span class="f-chip">Antigravity</span><span class="f-chip">Codex</span></div>
+        </div>
+        <div class="f-node" id="fn-3" onclick="selectFactory(3)">
+          <span class="f-step-num">Цех 03 · Дистрибуция</span>
+          <b>Автопостинг в 5 площадок</b>
+          <small>IG, пробный режим, TG-канал, VK, Threads, Shorts</small>
+          <div class="f-chips"><span class="f-chip">Postmypost</span><span class="f-chip">Бот-постер</span></div>
+        </div>
+        <div class="f-node" id="fn-4" onclick="selectFactory(4)">
+          <span class="f-step-num">Цех 04 · Перехват</span>
+          <b>Кодовые слова и Воронки</b>
+          <small>Автоответ в директ -> бот -> тест волос за 5 мин</small>
+          <div class="f-chips"><span class="f-chip">ChatPlace</span><span class="f-chip">BotHelp</span></div>
+        </div>
+        <div class="f-node" id="fn-5" onclick="selectFactory(5)">
+          <span class="f-step-num">Цех 05 · Деньги</span>
+          <b>База и Нейрокуратор</b>
+          <small>Когорты, догревы, мини-чек и продукт 12 567 ₽</small>
+          <div class="f-chips"><span class="f-chip">Нейрокуратор</span><span class="f-chip">GetCourse</span></div>
+        </div>
+      </div>
+
+      <div class="f-detail" id="factory-detail"></div>
+
+      <div class="plat-row">
+        <span style="font-size:12px; color:#94a3b8; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Охват площадок с одного завода:</span>
+        <span class="plat-pill">Instagram (лента + пробный)</span>
+        <span class="plat-pill">Telegram-канал + Бот</span>
+        <span class="plat-pill">VK (Клипы + Сообщество)</span>
+        <span class="plat-pill">Threads (текстовые ветки)</span>
+        <span class="plat-pill">YouTube Shorts</span>
+      </div>
+    </div>
+  </section>
+
   <!-- 7. СТОИМОСТЬ РАБОТЫ И СВЕРКА ОКУПАЕМОСТИ -->
   <section id="offer">
     <div class="sec-head">
@@ -1149,6 +1241,74 @@
     });
   }
 
+  const factoryData = {
+    1: {
+      title: 'Цех 01 · Выделенный сервер, Радар рынка и Telegram-управление',
+      bullets: [
+        '<b>Выделенный сервер (1 080 ₽/мес):</b> круглосуточно держит ботов, скрипты аналитики и синхронизацию — ничего не зависит от личного компьютера',
+        '<b>Рабочий чат в Telegram:</b> все готовые пакеты контента, согласования и еженедельные сводки приходят в структурированные ветки чата',
+        '<b>Радар рынка (Antigravity / Gemini):</b> каждые 2 недели анализируем залетевшие ролики конкурентов по волосам, собираем банк рабочих хуков и проверяем спрос',
+        '<b>Сквозная аналитика:</b> данные по каждому ролику (просмотры -> доля холодных -> кодовое слово -> бот -> оплата) возвращаются сюда и определяют, какие темы масштабировать'
+      ],
+      io: '<b>Вход:</b> база знаний Арины + данные рынка и конкурентов.<br><br><b>Выход в Цех 02:</b> утверждённый план тем, банк проверенных заголовков и ТЗ на ролики/карусели.'
+    },
+    2: {
+      title: 'Цех 02 · Производство контента: Antigravity (Gemini) + Codex',
+      bullets: [
+        '<b>Antigravity (Gemini) — Главный редактор и стратег:</b> пишет сценарии роликов, посты в Telegram, ветки для Threads, цепочки прогревов и тексты бота в живом голосе Арины без нейроштампов',
+        '<b>Codex — Технический и визуальный цех:</b> собирает и уникализирует до 100 видео-вариаций на залетевшую тему (смена подложек и ритма), верстает карусели, обновляет интерактивный тест волос и дашборды',
+        '<b>Отдел коротких видео:</b> ленивые рилс, япинг, нарезки Арины — без ежедневных съёмок эксперта',
+        '<b>Отдел текстов и каруселей:</b> экспертные карусели (подключаем от 100К просмотров/мес) + живые посты для тёплого Telegram-канала'
+      ],
+      io: '<b>Вход:</b> банк хуков и смыслы из Цеха 01.<br><br><b>Выход в Цех 03:</b> готовые MP4-ролики, уникализированные пачки для пробного режима, карусели, посты и подписи с кодовыми словами.'
+    },
+    3: {
+      title: 'Цех 03 · Автодистрибуция (Postmypost + Telegram-постинг)',
+      bullets: [
+        '<b>Postmypost (1 200 ₽/мес):</b> единый пульт автопубликации по расписанию сразу на несколько площадок без ручной рутины',
+        '<b>Instagram (основная лента):</b> адаптивный темп от просмотров (до 500 -> 1/день, 500+ -> 2/день, 1 000+ -> 3/день) + карусели от 100К/мес',
+        '<b>Instagram (пробный режим):</b> мега-постинг хитов по 3-5-10 роликов/день строго на холодную аудиторию неподписчиков',
+        '<b>Кросс-дистрибуция:</b> те же ролики автоматически уходят в <b>VK Клипы</b> и <b>YouTube Shorts</b>, смыслы адаптируются в <b>Telegram-канал</b> и <b>Threads</b>'
+      ],
+      io: '<b>Вход:</b> готовые медиа-пакеты из Цеха 02.<br><br><b>Выход в Цех 04:</b> ежедневный поток холодного трафика с 5 площадок, который пишет кодовые слова.'
+    },
+    4: {
+      title: 'Цех 04 · Перехват трафика и Автоворонки (ChatPlace + BotHelp)',
+      bullets: [
+        '<b>Своя метка на каждый ролик:</b> кодовое слово в комментариях или директе мгновенно фиксирует, какой именно ролик привёл человека',
+        '<b>ChatPlace (автоответ за 30 сек):</b> без ручных переписок отправляет ссылку на вход в Telegram-бот',
+        '<b>BotHelp (Telegram-бот):</b> проверяет подписку на основной Telegram-канал Арины (база канала растёт автоматически!) и выдаёт бесплатный подарок — <b>тест «Проверка волос за 5 минут»</b>',
+        '<b>Сегментация на входе:</b> бот запоминает проблему женщины (мама после родов / 45+ / ломкость и корни) для точных дальнейших предложений'
+      ],
+      io: '<b>Вход:</b> комментарии и сообщения с кодовыми словами.<br><br><b>Выход в Цех 05:</b> сегментированная база подписчиц в Telegram-канале и боте, прошедших диагностику.'
+    },
+    5: {
+      title: 'Цех 05 · Монетизация базы, Когорты и Нейрокуратор 24/7',
+      bullets: [
+        '<b>Еженедельный платный магнит (990 ₽):</b> раз в неделю бот и канал ведут сторителлинг вокруг 1 острой темы -> быстрая окупаемость трафика',
+        '<b>Ступень 1 (Мини-продукт 2 490 / 4 900 / 5 900 ₽):</b> схемы домашнего ухода на GetCourse — выдаются автоматически сразу после оплаты',
+        '<b>Ступень 2 (Основной продукт «Было -> Стало» 9 900 / 12 900 / 14 900 ₽):</b> когортный догрев базы К1-К3 через кейсы, отзывы и разборы',
+        '<b>Нейрокуратор 24/7 (на тарифе 12 900 ₽):</b> обученный на методологии Арины ИИ-помощник отвечает ученицам по составам и этапам ухода, снимая нагрузку с эксперта'
+      ],
+      io: '<b>Вход:</b> тёплая сегментированная база из Цеха 04.<br><br><b>Выход:</b> стабильная выручка когорт + данные по оплатам уходят обратно в Цех 01 (замкнутый цикл аналитики).'
+    }
+  };
+
+  function selectFactory(num) {
+    for (let i = 1; i <= 5; i++) {
+      document.getElementById('fn-' + i).classList.toggle('active', i === num);
+    }
+    const d = factoryData[num];
+    document.getElementById('factory-detail').innerHTML = `
+      <div>
+        <h3>${d.title}</h3>
+        <ul>${d.bullets.map(b => '<li>' + b + '</li>').join('')}</ul>
+      </div>
+      <div class="f-flow-box">${d.io}</div>
+    `;
+  }
+
+  selectFactory(1);
   selectDecomp('real');
   setEconMode('4900_mix');
   recalc();
