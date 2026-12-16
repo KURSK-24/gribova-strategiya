@@ -148,55 +148,36 @@
   .chat-msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 3px; }
   .chat-msg.bot { align-self: flex-start; background: #fff; color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 3px; }
 
-  /* Rich visual Gantt phases */
-  .phase-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 14px; box-shadow: var(--shadow); }
-  .phase-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .week-pills { display: flex; gap: 5px; flex-wrap: wrap; }
-  .w-pill { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px; background: var(--surface-2); color: var(--muted); }
-  .w-pill.on-indigo { background: var(--indigo); color: #fff; }
-  .w-pill.on-amber { background: var(--amber); color: #fff; }
-  .w-pill.on-teal { background: var(--accent); color: #fff; }
-  .touchpoint { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--amber-soft); font-size: 13px; color: #78350f; }
-  .artifact-box { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #f0fdfa; border: 1px solid #99f6e4; font-size: 13px; color: #0f766e; }
+  /* Clean visual Gantt (Krasota / December style, non-pink) */
+  .kg-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; margin-bottom: 12px; }
+  .kg-legend span { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .kg-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .kg-box { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  .kg-grid { display: grid; grid-template-columns: 175px repeat(13, minmax(52px, 1fr)); min-width: 880px; font-size: 12px; }
+  .kg-hd { background: var(--surface-2); text-align: center; padding: 8px 2px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); font-weight: 700; color: var(--muted); }
+  .kg-hd b { display: block; color: var(--ink); font-size: 13px; }
+  .kg-lbl { position: sticky; left: 0; background: var(--surface); z-index: 2; padding: 10px 12px; border-right: 1px solid var(--line); border-top: 1px solid var(--line); font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .kg-lbl i { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .kg-cell { border-top: 1px solid var(--line); border-left: 1px solid var(--line); min-height: 36px; }
+  .kg-bar { margin: 5px 3px; border-radius: 7px; padding: 4px 8px; color: #fff; font-size: 11.5px; font-weight: 600; line-height: 1.3; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; align-self: center; z-index: 1; }
+  .kg-bar.ms { border: 2px solid currentColor; background: #fff !important; font-weight: 700; }
 
-  /* WOW AI Content Factory section */
-  .factory-shell {
-    background: radial-gradient(circle at top right, #134e4a 0%, #0f172a 48%, #09090b 100%);
-    color: #fff; border-radius: 24px; padding: 32px 28px;
-    box-shadow: 0 24px 60px rgba(9, 9, 11, 0.25);
-    border: 1px solid rgba(94, 234, 212, 0.2);
+  /* Simple visual Factory Diagram (12-year-old clear!) */
+  .vf-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); }
+  .vf-tier { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--bg); }
+  .vf-tier-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .vf-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .vf-card {
+    background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    cursor: pointer; transition: all 0.14s ease; text-align: left;
   }
-  .factory-nodes {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
-    margin: 22px 0 18px;
-  }
-  .f-node {
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 16px; padding: 16px 14px; cursor: pointer;
-    transition: all 0.18s ease; position: relative;
-  }
-  .f-node:hover { background: rgba(255,255,255,0.09); transform: translateY(-2px); border-color: rgba(94,234,212,0.5); }
-  .f-node.active {
-    background: linear-gradient(145deg, rgba(15,118,110,0.42), rgba(55,48,163,0.32));
-    border-color: #2dd4bf; box-shadow: 0 0 24px rgba(45,212,191,0.22);
-  }
-  .f-step-num { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #5eead4; margin-bottom: 6px; display: block; }
-  .f-node b { display: block; font-size: 15px; margin-bottom: 6px; color: #fff; }
-  .f-node small { display: block; font-size: 12px; color: #cbd5e1; line-height: 1.4; }
-  .f-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-  .f-chip { font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,0.1); color: #e2e8f0; }
-  .f-detail {
-    background: rgba(255,255,255,0.06); border: 1px solid rgba(94,234,212,0.3);
-    border-radius: 18px; padding: 22px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start;
-  }
-  @media (max-width: 760px) { .f-detail { grid-template-columns: 1fr; } }
-  .f-detail h3 { margin: 0 0 8px; color: #5eead4; font-size: 19px; }
-  .f-detail ul { margin: 0; padding-left: 18px; font-size: 14px; color: #e2e8f0; }
-  .f-detail ul li { margin-bottom: 7px; }
-  .f-flow-box { background: rgba(9,9,11,0.55); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 14px 16px; font-size: 13px; color: #cbd5e1; }
-  .f-flow-box b { color: #fde68a; display: block; margin-bottom: 6px; }
-  .plat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.12); align-items: center; }
-  .plat-pill { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: rgba(45,212,191,0.14); color: #5eead4; border: 1px solid rgba(45,212,191,0.35); }
+  .vf-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .vf-card.active { border-color: var(--accent); background: #f0fdfa; box-shadow: 0 6px 18px rgba(15,118,110,0.12); }
+  .vf-card b { display: block; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+  .vf-card span { display: block; font-size: 12px; color: var(--muted); }
+  .vf-arrow { text-align: center; font-size: 20px; font-weight: 800; color: var(--accent); line-height: 1; padding: 6px 0; }
+  .vf-explain { margin-top: 14px; padding: 14px 18px; border-radius: 12px; background: #18181b; color: #fff; font-size: 14px; }
+  .vf-explain b { color: #5eead4; }
 
   /* Gantt */
   .gantt-wrap { overflow-x: auto; }
@@ -798,66 +779,19 @@
       </div>
     </div>
 
-    <!-- СОЧНЫЙ ВИЗУАЛЬНЫЙ ГАНТ ПО 3 ФАЗАМ -->
-    <div class="phase-card" style="border-left:5px solid var(--indigo);">
-      <div class="phase-top">
-        <div>
-          <span class="badge indigo" style="margin-bottom:4px;">Фаза 1 · Месяц 1 · Установка, запуск и стадия гипотез</span>
-          <h3 style="margin:0;">Поднимаем инфраструктуру, тестируем форматы и собираем когорту К1</h3>
-        </div>
-        <div class="week-pills">
-          <span class="w-pill on-indigo">Неделя 1</span><span class="w-pill on-indigo">Неделя 2</span><span class="w-pill on-indigo">Неделя 3</span><span class="w-pill on-indigo">Неделя 4</span>
-          <span class="w-pill">Н5-Н13</span>
-        </div>
+    <!-- ГАНТ В СТИЛЕ КРАСОТЫ (НАГЛЯДНАЯ СЕТКА 13 НЕДЕЛЬ, БЕЗ РОЗОВОГО) -->
+    <div style="margin-bottom:18px;">
+      <div class="kg-legend">
+        <span><i style="background:#3730a3;"></i>Инфраструктура и сервер</span>
+        <span><i style="background:#b45309;"></i>Контент (Лента + Пробный)</span>
+        <span><i style="background:#0f766e;"></i>Бот, база и когорты</span>
+        <span><i style="background:#be123c;"></i>Продукт 12,5К и Нейрокуратор</span>
+        <span><i style="border:2px solid #18181b; background:#fff;"></i>Созвон / Контрольная точка</span>
       </div>
-      <ul class="clean" style="font-size:14px;">
-        <li><b>Неделя 1:</b> снимаем входящую фактуру (старые посты, эфиры, касдевы), разворачиваем сервер, нейросети, Postmypost, Telegram-бот, ChatPlace, тест волос и сквозную аналитику</li>
-        <li><b>Неделя 2:</b> осторожный старт постинга в основную ленту (1->2/день), замер доли холодной аудитории и реакции на 3 сегмента боли</li>
-        <li><b>Недели 3-4:</b> выход на плановый темп ленты + первые хиты уводим в мега-постинг пробного режима (3-5/день), запускаем первые еженедельные платные магниты (990 ₽)</li>
-      </ul>
-      <div class="touchpoint"><b>Точка участия Вики и Арины:</b> установочный созвон (60 мин) на Неделе 1 + короткое согласование смыслов и теста волос (15 мин на Неделе 2)</div>
-      <div class="artifact-box"><b>Что у вас на руках в конце Месяца 1:</b> работающий бот и автоворонка, тест волос, сквозная аналитика, 2-3 проверенных рабочих формата и первые ~1 200 лидов в базе (когорта К1)</div>
-    </div>
-
-    <div class="phase-card" style="border-left:5px solid var(--amber);">
-      <div class="phase-top">
-        <div>
-          <span class="badge amber" style="margin-bottom:4px;">Фаза 2 · Месяц 2 · Выход из гипотез и запуск 2-й ступени</span>
-          <h3 style="margin:0;">Масштабируем хиты в пробном режиме и запускаем продукт 12 567 ₽ с нейрокуратором</h3>
-        </div>
-        <div class="week-pills">
-          <span class="w-pill">Н1-Н4</span>
-          <span class="w-pill on-amber">Неделя 5</span><span class="w-pill on-amber">Неделя 6</span><span class="w-pill on-amber">Неделя 7</span><span class="w-pill on-amber">Неделя 8</span>
-          <span class="w-pill">Н9-Н13</span>
-        </div>
+      <div class="kg-box">
+        <div class="kg-grid" id="kg-gantt"></div>
       </div>
-      <ul class="clean" style="font-size:14px;">
-        <li><b>Недели 5-6:</b> стадия гипотез завершена — лучшие ролики уникализируем (до 100 подложек) и ставим на поток в пробный режим (5-10/день), при охватах 100К+ подключаем карусели</li>
-        <li><b>Недели 5-7:</b> упаковываем основной продукт «Было -> Стало» (9 900 / 12 900 с нейрокуратором 24/7 / 14 900 ₽) на базе материалов Арины</li>
-        <li><b>Недели 7-8:</b> запускаем когортный прогрев и рассылки по базе К1 и К2 — делаем первую кассу на основном чеке</li>
-      </ul>
-      <div class="touchpoint"><b>Точка участия Вики и Арины:</b> 1 созвон (40 мин) на Неделе 5 — утверждаем программу продукта «Было -> Стало» и базу ответов для нейрокуратора</div>
-      <div class="artifact-box"><b>Что у вас на руках в конце Месяца 2:</b> ~3 400 лидов в базе, стабильный приток с пробных Reels, работающий нейрокуратор и выход проекта в уверенный плюс (~1,1 млн ₽ накопительной выручки)</div>
-    </div>
-
-    <div class="phase-card" style="border-left:5px solid var(--accent);">
-      <div class="phase-top">
-        <div>
-          <span class="badge teal" style="margin-bottom:4px;">Фаза 3 · Месяц 3 · Плановая мощность и передача системы</span>
-          <h3 style="margin:0;">Дожим когорт К1-К3, фиксация связок и передача Паспорта проекта</h3>
-        </div>
-        <div class="week-pills">
-          <span class="w-pill">Н1-Н8</span>
-          <span class="w-pill on-teal">Неделя 9</span><span class="w-pill on-teal">Неделя 10</span><span class="w-pill on-teal">Неделя 11</span><span class="w-pill on-teal">Неделя 12</span><span class="w-pill on-teal">Неделя 13</span>
-        </div>
-      </div>
-      <ul class="clean" style="font-size:14px;">
-        <li><b>Недели 9-11:</b> полная мощность контент-завода + дожим всех 3 когорт (К1-К3) через цепочки в боте и еженедельные платные магниты</li>
-        <li><b>Недели 11-13:</b> собираем полный <b>Паспорт проекта</b> (банк рабочих заголовков, схемы всех ботов, промпты, регламенты публикаций и сквозной аналитики)</li>
-        <li><b>Неделя 13:</b> финальный разбор экономики за 3 месяца — решаем: передаём систему вашему оператору (сможет вести с 1-го дня) или продолжаем ведение с нами</li>
-      </ul>
-      <div class="touchpoint"><b>Точка участия Вики и Арины:</b> финальный созвон по итогам 3 месяцев (60 мин) на Неделе 13 — защита цифр и передача доступов/Паспорта</div>
-      <div class="artifact-box"><b>Что у вас на руках в конце Месяца 3:</b> база +6 300 живых подписчиц, ~2,5-2,65 млн ₽ выручки, отлаженный конвейер и полный Паспорт проекта в вашей собственности</div>
+      <p style="margin:8px 0 0; font-size:13px; color:var(--muted);">Полоса с заливкой — непрерывная работа нашей команды. Рамка без заливки — короткая контрольная точка, где нужно участие Вики или Арины (15-60 мин)</p>
     </div>
 
     <!-- Годовой план 2027 (из 00-biznes-plan-2027-arina.xlsx) -->
@@ -911,56 +845,84 @@
     </div>
   </section>
 
-  <!-- 6Б. ВАУ-ЭКРАН: ИНТЕРАКТИВНЫЙ ИИ-КОНТЕНТ-ЗАВОД ПО ЦЕХАМ -->
+  <!-- 6Б. ПРОСТАЯ И НАГЛЯДНАЯ СХЕМА ИИ-КОНТЕНТ-ЗАВОДА -->
   <section id="factory">
-    <div class="factory-shell">
-      <span class="kicker" style="background:rgba(45,212,191,0.16); color:#5eead4;">Инфраструктура под ключ · Как работает машина внутри</span>
-      <h2 style="margin:0 0 8px; font-size:clamp(22px, 3.2vw, 30px); color:#fff;">Ваш ИИ-контент-завод по цехам: от анализа рынка до автопродаж в боте</h2>
-      <p style="margin:0; color:#cbd5e1; max-width:780px; font-size:15px;">Нажмите на любой из 5 цехов ниже, чтобы увидеть, какая нейросеть и сервис отвечают за участок, как контент расходится по площадкам и как трафик стекается в воронки</p>
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">6Б · Как устроен ИИ-контент-завод (понятно за 10 секунд)</span>
+        <h2>Схема работы машины: от нейросетей и сервера до денег на счёте</h2>
+        <p>Нажмите на любой блок на схеме — внизу появится короткое пояснение, что именно он делает</p>
+      </div>
+    </div>
 
-      <div class="factory-nodes">
-        <div class="f-node active" id="fn-1" onclick="selectFactory(1)">
-          <span class="f-step-num">Цех 01 · Мозг</span>
-          <b>Сервер, Радар и Аналитика</b>
-          <small>Скан конкурентов, тренды и сводка в Telegram-чат</small>
-          <div class="f-chips"><span class="f-chip">Сервер</span><span class="f-chip">TG-чат</span><span class="f-chip">Gemini</span></div>
-        </div>
-        <div class="f-node" id="fn-2" onclick="selectFactory(2)">
-          <span class="f-step-num">Цех 02 · Производство</span>
-          <b>ИИ-редакция и Рендер</b>
-          <small>Смыслы, ролики, карусели, уникализация до 100 шт</small>
-          <div class="f-chips"><span class="f-chip">Antigravity</span><span class="f-chip">Codex</span></div>
-        </div>
-        <div class="f-node" id="fn-3" onclick="selectFactory(3)">
-          <span class="f-step-num">Цех 03 · Дистрибуция</span>
-          <b>Автопостинг в 5 площадок</b>
-          <small>IG, пробный режим, TG-канал, VK, Threads, Shorts</small>
-          <div class="f-chips"><span class="f-chip">Postmypost</span><span class="f-chip">Бот-постер</span></div>
-        </div>
-        <div class="f-node" id="fn-4" onclick="selectFactory(4)">
-          <span class="f-step-num">Цех 04 · Перехват</span>
-          <b>Кодовые слова и Воронки</b>
-          <small>Автоответ в директ -> бот -> тест волос за 5 мин</small>
-          <div class="f-chips"><span class="f-chip">ChatPlace</span><span class="f-chip">BotHelp</span></div>
-        </div>
-        <div class="f-node" id="fn-5" onclick="selectFactory(5)">
-          <span class="f-step-num">Цех 05 · Деньги</span>
-          <b>База и Нейрокуратор</b>
-          <small>Когорты, догревы, мини-чек и продукт 12 567 ₽</small>
-          <div class="f-chips"><span class="f-chip">Нейрокуратор</span><span class="f-chip">GetCourse</span></div>
+    <div class="vf-wrap">
+      <div class="vf-tier">
+        <div class="vf-tier-title"><span>Этаж 1 · Мозг и Производство (Нейросети + Сервер)</span><span>Работает 24/7</span></div>
+        <div class="vf-cards">
+          <div class="vf-card active" onclick="showVF(this, '<b>Сервер (1 080 ₽/мес) + TG-чат:</b> круглосуточно держит ботов, аналитику и присылает готовые отчёты и пакеты контента прямо в ваш рабочий чат Telegram')">
+            <b>Сервер + TG-чат</b><span>Пульт управления и радар рынка</span>
+          </div>
+          <div class="vf-card" onclick="showVF(this, '<b>Antigravity (Gemini):</b> главный редактор и стратег — анализирует конкурентов, пишет сценарии, посты и прогревы в живом голосе Арины без нейроштампов')">
+            <b>Antigravity (Gemini)</b><span>Смыслы, тексты, прогревы</span>
+          </div>
+          <div class="vf-card" onclick="showVF(this, '<b>Codex:</b> технический цех — собирает карусели, обновляет интерактивный тест волос и уникализирует залетевший ролик до 100 вариаций сменой подложек')">
+            <b>Codex</b><span>Видео, 100 подложек, тесты</span>
+          </div>
         </div>
       </div>
 
-      <div class="f-detail" id="factory-detail"></div>
+      <div class="vf-arrow">↓</div>
 
-      <div class="plat-row">
-        <span style="font-size:12px; color:#94a3b8; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Охват площадок с одного завода:</span>
-        <span class="plat-pill">Instagram (лента + пробный)</span>
-        <span class="plat-pill">Telegram-канал + Бот</span>
-        <span class="plat-pill">VK (Клипы + Сообщество)</span>
-        <span class="plat-pill">Threads (текстовые ветки)</span>
-        <span class="plat-pill">YouTube Shorts</span>
+      <div class="vf-tier">
+        <div class="vf-tier-title"><span>Этаж 2 · Автопостинг в 5 площадок (Postmypost · 1 200 ₽/мес)</span><span>Без ручной выкладки</span></div>
+        <div class="vf-cards">
+          <div class="vf-card" onclick="showVF(this, '<b>Instagram Лента:</b> адаптивный темп (до 500 просмотров -> 1/день, 500+ -> 2/день, 1000+ -> 3/день), карусели подключаем от 100К/мес')">
+            <b>Instagram Лента</b><span>1 -> 2 -> 3 ролика/день</span>
+          </div>
+          <div class="vf-card" onclick="showVF(this, '<b>Пробный режим IG:</b> залетевшую тему уникализируем и заливаем по 3-5-10 роликов/день строго на холодную аудиторию неподписчиков')">
+            <b>Пробный режим</b><span>3-10 роликов/день на холодных</span>
+          </div>
+          <div class="vf-card" onclick="showVF(this, '<b>Telegram-канал:</b> тёплое ядро базы — разборы, кейсы и сторителлинг вокруг платного магнита недели')">
+            <b>Telegram-канал</b><span>Тёплое ядро и прогрев</span>
+          </div>
+          <div class="vf-card" onclick="showVF(this, '<b>VK + Threads + YouTube Shorts:</b> те же ролики и тезисы автоматически дублируются через Postmypost для бесплатного доп-охвата')">
+            <b>VK · Threads · Shorts</b><span>Кросс-постинг на автомате</span>
+          </div>
+        </div>
       </div>
+
+      <div class="vf-arrow">↓</div>
+
+      <div class="vf-tier">
+        <div class="vf-tier-title"><span>Этаж 3 · Перехват трафика в базу</span><span>Автоответ за 30 секунд</span></div>
+        <div class="vf-cards">
+          <div class="vf-card" onclick="showVF(this, '<b>ChatPlace:</b> ловит кодовое слово под любым роликом и мгновенно отправляет ссылку в директ — без ручной переписки')">
+            <b>Кодовое слово -> ChatPlace</b><span>Мгновенный ответ в директ</span>
+          </div>
+          <div class="vf-card" onclick="showVF(this, '<b>BotHelp + Тест волос:</b> проверяет подписку на Telegram-канал, выдаёт домашний тест за 5 минут и сегментирует женщину (мама / 45+ / длина)')">
+            <b>BotHelp + Тест волос</b><span>Подписка и сегментация</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vf-arrow">↓</div>
+
+      <div class="vf-tier" style="border-color:var(--accent); background:#f0fdfa;">
+        <div class="vf-tier-title" style="color:var(--accent);"><span>Этаж 4 · Деньги (2 ступени + Нейрокуратор)</span><span>Данные уходят обратно в Этаж 1 ↺</span></div>
+        <div class="vf-cards">
+          <div class="vf-card" onclick="showVF(this, '<b>Еженедельный платный магнит (990 ₽):</b> 1 острая тема в неделю + весь сторителлинг вокруг неё -> быстрая окупаемость трафика')">
+            <b>Магнит недели · 990 ₽</b><span>Быстрый вход и тест</span>
+          </div>
+          <div class="vf-card" onclick="showVF(this, '<b>Мини-продукт (2 490 / 4 900 / 5 900 ₽):</b> схемы домашнего ухода на GetCourse — выдаются автоматически сразу после оплаты')">
+            <b>Мини-продукт · 4 900 / 5 900 ₽</b><span>Схемы ухода на автомате</span>
+          </div>
+          <div class="vf-card" onclick="showVF(this, '<b>Продукт «Было -> Стало» (9 900 / 12 900 / 14 900 ₽):</b> когортный догрев базы К1-К3 + Нейрокуратор 24/7 отвечает на вопросы вместо Арины')">
+            <b>Основной · 12 567 ₽ + ИИ</b><span>Главная касса когорт</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vf-explain" id="vf-explain"><b>Сервер (1 080 ₽/мес) + TG-чат:</b> круглосуточно держит ботов, аналитику и присылает готовые отчёты и пакеты контента прямо в ваш рабочий чат Telegram</div>
     </div>
   </section>
 
@@ -968,98 +930,69 @@
   <section id="offer">
     <div class="sec-head">
       <div>
-        <span class="sec-tag">7 · Стоимость нашей работы, инфраструктура и окупаемость</span>
-        <h2>Сколько стоит запуск под ключ и как он бьётся с выручкой</h2>
-        <p>После того как видна когортная выручка (от 490 тыс. ₽ в пессимистичном до 2,5+ млн ₽ в реалистичном сценарии), сравниваем наш чек с наймом команды и проверяем чистый итог</p>
+        <span class="sec-tag">7 · Инвестиции в запуск и чистая прибыль</span>
+        <h2>Два варианта оплаты за 3 месяца и итоговый плюс по каждому сценарию</h2>
+        <p>Выберите удобный график платежей. Вся инфраструктура (6 280 ₽/мес) и сервисы (GetCourse + BotHelp) уже учтены в чистой прибыли ниже</p>
       </div>
     </div>
 
     <div class="grid-2" style="margin-bottom:18px;">
       <div class="price-card selected" id="pc-1" onclick="selectPlan(1)">
-        <span class="badge teal">Вариант 1 · Ступенчатый (под объём работ)</span>
-        <h3>Запуск + 2 месяца ведения и докрутки</h3>
+        <span class="badge teal">Вариант 1 · Ступенчатый</span>
         <div class="price-big">350 000 ₽ <small style="font-size:15px; font-weight:500; color:var(--muted);">за 3 месяца</small></div>
-        <ul class="clean" style="margin-top:12px;">
-          <li><b>Месяц 1 (Установка + старт контента):</b> 150 000 ₽</li>
-          <li><b>Месяц 2 (Докрутка + запуск продукта 12.5К):</b> 100 000 ₽</li>
-          <li><b>Месяц 3 (Масштаб + передача Паспорта):</b> 100 000 ₽</li>
-        </ul>
+        <p style="margin:8px 0 0; font-size:15px;"><b>150 000 ₽</b> (Мес 1: запуск) + <b>100 000 ₽</b> (Мес 2) + <b>100 000 ₽</b> (Мес 3)</p>
       </div>
 
       <div class="price-card" id="pc-2" onclick="selectPlan(2)">
         <span class="badge indigo">Вариант 2 · Ровный фикс</span>
-        <h3>Равномерный платёж на 3 месяца</h3>
         <div class="price-big">360 000 ₽ <small style="font-size:15px; font-weight:500; color:var(--muted);">за 3 месяца</small></div>
-        <ul class="clean" style="margin-top:12px;">
-          <li><b>Месяц 1:</b> 120 000 ₽</li>
-          <li><b>Месяц 2:</b> 120 000 ₽</li>
-          <li><b>Месяц 3:</b> 120 000 ₽</li>
-        </ul>
+        <p style="margin:8px 0 0; font-size:15px;"><b>120 000 ₽ / месяц</b> равными долями все 3 месяца</p>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="card rose" style="padding:16px;">
+        <span class="badge rose">Пессимистичный</span>
+        <div style="font-size:21px; font-weight:800; color:var(--accent);">+66 — +96 тыс. ₽</div>
+        <div style="font-size:12px; color:var(--muted);">чистыми после всех костов + база 1 960 чел.</div>
+      </div>
+      <div class="card teal" style="padding:16px;">
+        <span class="badge teal">Реалистичный</span>
+        <div style="font-size:21px; font-weight:800; color:var(--accent);">+1,94 — +2,09 млн ₽</div>
+        <div style="font-size:12px; color:var(--muted);">чистыми после всех костов + база 6 300 чел.</div>
+      </div>
+      <div class="card indigo" style="padding:16px;">
+        <span class="badge indigo">Оптимистичный</span>
+        <div style="font-size:21px; font-weight:800; color:var(--accent);">+10,2 — +10,9 млн ₽</div>
+        <div style="font-size:12px; color:var(--muted);">чистыми после всех костов + база 20 250 чел.</div>
+      </div>
+      <div class="card amber" style="padding:16px;">
+        <span class="badge amber">Вау-эффект</span>
+        <div style="font-size:21px; font-weight:800; color:var(--accent);">+28,6 — +30,3 млн ₽</div>
+        <div style="font-size:12px; color:var(--muted);">чистыми после всех костов + база 45 000 чел.</div>
       </div>
     </div>
 
     <div class="card">
-      <h3>Итоговый баланс: Выручка минус команда (350 000 ₽) минус сервисы и инфра (GetCourse + BotHelp + 6 280 ₽/мес + 3,5%)</h3>
-      <div class="tbl-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Сценарий (мини до 4 900 / до 5 900 ₽)</th>
-              <th class="num">Выручка проекта</th>
-              <th class="num">Сервисы + Инфра + Экв.</th>
-              <th class="num">Команда (3 мес)</th>
-              <th class="num">Чистый итог для клиента</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><b>Пессимистичный</b> (350 тыс. охватов, база +1 960)</td>
-              <td class="num">489 882 - 520 932 ₽</td>
-              <td class="num">73 483 - 74 570 ₽</td>
-              <td class="num">350 000 ₽</td>
-              <td class="num pos">+66 399 - +96 362 ₽</td>
-            </tr>
-            <tr>
-              <td><b>Реалистичный</b> (750 тыс. охватов, база +6 300)</td>
-              <td class="num">2 496 403 - 2 651 203 ₽</td>
-              <td class="num">204 314 - 209 732 ₽</td>
-              <td class="num">350 000 ₽</td>
-              <td class="num pos">+1 942 089 - +2 091 471 ₽</td>
-            </tr>
-            <tr>
-              <td><b>Оптимистичный</b> (1,5 млн охватов, база +20 250)</td>
-              <td class="num">11 138 039 - 11 818 889 ₽</td>
-              <td class="num">561 071 - 584 901 ₽</td>
-              <td class="num">350 000 ₽</td>
-              <td class="num pos">+10 226 968 - +10 883 988 ₽</td>
-            </tr>
-            <tr>
-              <td><b>Вау-эффект</b> (3,0 млн охватов, база +45 000)</td>
-              <td class="num">30 170 250 - 31 984 650 ₽</td>
-              <td class="num">1 227 199 - 1 290 703 ₽</td>
-              <td class="num">350 000 ₽</td>
-              <td class="num pos">+28 593 051 - +30 343 947 ₽</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <details class="acc">
-        <summary>Детализация инфраструктуры (6 280 ₽/мес), найма по рынку и тарифов GetCourse / BotHelp</summary>
+      <details class="acc bright" style="margin-top:0;">
+        <summary>Открыть полную сверку окупаемости, детализацию 6 280 ₽/мес и сравнение с наймом команды</summary>
         <div class="acc-body tbl-scroll">
-          <p style="margin:0 0 10px; font-size:14px;">Найм 4 отдельных специалистов (стратег, сценарист, монтажёр, техспец) на рынке стоит <b>470 000 - 665 000 ₽ за 3 месяца</b>. В расчёт выше уже включены технические расходы: <b>нейросети 4 000 ₽/мес + сервер 1 080 ₽/мес + Postmypost 1 200 ₽/мес = 6 280 ₽/мес (18 840 ₽ за 3 мес)</b>, а также официальные тарифы GetCourse и BotHelp:</p>
           <table>
-            <thead><tr><th>Сервис</th><th>До 1 000 чел.</th><th>До 2 000 чел.</th><th>До 5 000 чел.</th><th>До 10 000 чел.</th></tr></thead>
+            <thead>
+              <tr><th>Сценарий (мини до 4 900 / 5 900 ₽)</th><th class="num">Выручка</th><th class="num">Сервисы+Инфра+Экв.</th><th class="num">Команда</th><th class="num">Чистый итог</th></tr>
+            </thead>
             <tbody>
-              <tr><td><b>GetCourse</b></td><td>5 900 ₽/мес</td><td>10 100 ₽/мес</td><td>21 100 ₽/мес</td><td>27 200 ₽/мес</td></tr>
-              <tr><td><b>BotHelp</b></td><td>1 599 ₽/мес</td><td>2 399 ₽/мес</td><td>~3 500 ₽/мес</td><td>~5 500 ₽/мес</td></tr>
+              <tr><td><b>Пессимистичный</b> (350К)</td><td class="num">489 882 - 520 932 ₽</td><td class="num">73 483 - 74 570 ₽</td><td class="num">350 000 ₽</td><td class="num pos">+66 399 - +96 362 ₽</td></tr>
+              <tr><td><b>Реалистичный</b> (750К)</td><td class="num">2 496 403 - 2 651 203 ₽</td><td class="num">204 314 - 209 732 ₽</td><td class="num">350 000 ₽</td><td class="num pos">+1 942 089 - +2 091 471 ₽</td></tr>
+              <tr><td><b>Оптимистичный</b> (1,5М)</td><td class="num">11 138 039 - 11 818 889 ₽</td><td class="num">561 071 - 584 901 ₽</td><td class="num">350 000 ₽</td><td class="num pos">+10 226 968 - +10 883 988 ₽</td></tr>
+              <tr><td><b>Вау-эффект</b> (3,0М)</td><td class="num">30 170 250 - 31 984 650 ₽</td><td class="num">1 227 199 - 1 290 703 ₽</td><td class="num">350 000 ₽</td><td class="num pos">+28 593 051 - +30 343 947 ₽</td></tr>
             </tbody>
           </table>
+          <p style="margin:12px 0 0; font-size:13px; color:var(--muted);">Найм 4 отдельных специалистов на рынке стоит <b>470 000 - 665 000 ₽ за 3 мес</b>. Инфраструктура завода: нейросети 4 000 ₽ + сервер 1 080 ₽ + Postmypost 1 200 ₽ = <b>6 280 ₽/мес</b> + официальные тарифы GetCourse (от 5 900 ₽) и BotHelp (от 1 599 ₽)</p>
         </div>
       </details>
 
-      <!-- Полный пакет файлов в самом конце для удобства -->
-      <div style="margin-top:18px; padding:16px 18px; background:var(--surface-2); border-radius:14px;">
+      <div style="margin-top:16px; padding:16px 18px; background:var(--surface-2); border-radius:14px;">
         <b style="display:block; font-size:15px; margin-bottom:10px;">Все 6 заполненных бизнес-таблиц проекта (Excel с формулами):</b>
         <div class="grid-3" style="gap:10px;">
           <a class="btn btn-outline" href="files/00-biznes-plan-2027-arina.xlsx?v=3" download style="justify-content:space-between;"><span>00. Бизнес-план 2027 и бюджет</span><span>↓</span></a>
@@ -1235,74 +1168,64 @@
     });
   }
 
-  const factoryData = {
-    1: {
-      title: 'Цех 01 · Выделенный сервер, Радар рынка и Telegram-управление',
-      bullets: [
-        '<b>Выделенный сервер (1 080 ₽/мес):</b> круглосуточно держит ботов, скрипты аналитики и синхронизацию — ничего не зависит от личного компьютера',
-        '<b>Рабочий чат в Telegram:</b> все готовые пакеты контента, согласования и еженедельные сводки приходят в структурированные ветки чата',
-        '<b>Радар рынка (Antigravity / Gemini):</b> каждые 2 недели анализируем залетевшие ролики конкурентов по волосам, собираем банк рабочих хуков и проверяем спрос',
-        '<b>Сквозная аналитика:</b> данные по каждому ролику (просмотры -> доля холодных -> кодовое слово -> бот -> оплата) возвращаются сюда и определяют, какие темы масштабировать'
-      ],
-      io: '<b>Вход:</b> база знаний Арины + данные рынка и конкурентов.<br><br><b>Выход в Цех 02:</b> утверждённый план тем, банк проверенных заголовков и ТЗ на ролики/карусели.'
-    },
-    2: {
-      title: 'Цех 02 · Производство контента: Antigravity (Gemini) + Codex',
-      bullets: [
-        '<b>Antigravity (Gemini) — Главный редактор и стратег:</b> пишет сценарии роликов, посты в Telegram, ветки для Threads, цепочки прогревов и тексты бота в живом голосе Арины без нейроштампов',
-        '<b>Codex — Технический и визуальный цех:</b> собирает и уникализирует до 100 видео-вариаций на залетевшую тему (смена подложек и ритма), верстает карусели, обновляет интерактивный тест волос и дашборды',
-        '<b>Отдел коротких видео:</b> ленивые рилс, япинг, нарезки Арины — без ежедневных съёмок эксперта',
-        '<b>Отдел текстов и каруселей:</b> экспертные карусели (подключаем от 100К просмотров/мес) + живые посты для тёплого Telegram-канала'
-      ],
-      io: '<b>Вход:</b> банк хуков и смыслы из Цеха 01.<br><br><b>Выход в Цех 03:</b> готовые MP4-ролики, уникализированные пачки для пробного режима, карусели, посты и подписи с кодовыми словами.'
-    },
-    3: {
-      title: 'Цех 03 · Автодистрибуция (Postmypost + Telegram-постинг)',
-      bullets: [
-        '<b>Postmypost (1 200 ₽/мес):</b> единый пульт автопубликации по расписанию сразу на несколько площадок без ручной рутины',
-        '<b>Instagram (основная лента):</b> адаптивный темп от просмотров (до 500 -> 1/день, 500+ -> 2/день, 1 000+ -> 3/день) + карусели от 100К/мес',
-        '<b>Instagram (пробный режим):</b> мега-постинг хитов по 3-5-10 роликов/день строго на холодную аудиторию неподписчиков',
-        '<b>Кросс-дистрибуция:</b> те же ролики автоматически уходят в <b>VK Клипы</b> и <b>YouTube Shorts</b>, смыслы адаптируются в <b>Telegram-канал</b> и <b>Threads</b>'
-      ],
-      io: '<b>Вход:</b> готовые медиа-пакеты из Цеха 02.<br><br><b>Выход в Цех 04:</b> ежедневный поток холодного трафика с 5 площадок, который пишет кодовые слова.'
-    },
-    4: {
-      title: 'Цех 04 · Перехват трафика и Автоворонки (ChatPlace + BotHelp)',
-      bullets: [
-        '<b>Своя метка на каждый ролик:</b> кодовое слово в комментариях или директе мгновенно фиксирует, какой именно ролик привёл человека',
-        '<b>ChatPlace (автоответ за 30 сек):</b> без ручных переписок отправляет ссылку на вход в Telegram-бот',
-        '<b>BotHelp (Telegram-бот):</b> проверяет подписку на основной Telegram-канал Арины (база канала растёт автоматически!) и выдаёт бесплатный подарок — <b>тест «Проверка волос за 5 минут»</b>',
-        '<b>Сегментация на входе:</b> бот запоминает проблему женщины (мама после родов / 45+ / ломкость и корни) для точных дальнейших предложений'
-      ],
-      io: '<b>Вход:</b> комментарии и сообщения с кодовыми словами.<br><br><b>Выход в Цех 05:</b> сегментированная база подписчиц в Telegram-канале и боте, прошедших диагностику.'
-    },
-    5: {
-      title: 'Цех 05 · Монетизация базы, Когорты и Нейрокуратор 24/7',
-      bullets: [
-        '<b>Еженедельный платный магнит (990 ₽):</b> раз в неделю бот и канал ведут сторителлинг вокруг 1 острой темы -> быстрая окупаемость трафика',
-        '<b>Ступень 1 (Мини-продукт 2 490 / 4 900 / 5 900 ₽):</b> схемы домашнего ухода на GetCourse — выдаются автоматически сразу после оплаты',
-        '<b>Ступень 2 (Основной продукт «Было -> Стало» 9 900 / 12 900 / 14 900 ₽):</b> когортный догрев базы К1-К3 через кейсы, отзывы и разборы',
-        '<b>Нейрокуратор 24/7 (на тарифе 12 900 ₽):</b> обученный на методологии Арины ИИ-помощник отвечает ученицам по составам и этапам ухода, снимая нагрузку с эксперта'
-      ],
-      io: '<b>Вход:</b> тёплая сегментированная база из Цеха 04.<br><br><b>Выход:</b> стабильная выручка когорт + данные по оплатам уходят обратно в Цех 01 (замкнутый цикл аналитики).'
-    }
-  };
+  // Рендер наглядного Ганта (как в Красоте / Декабре)
+  const kgTracks = [
+    ['infra', 'Инфраструктура и сервер', '#3730a3'],
+    ['content', 'Контент (Лента + Пробные)', '#b45309'],
+    ['base', 'Бот, тест и база', '#0f766e'],
+    ['prod', 'Продукт 12,5К + ИИ', '#be123c'],
+    ['client', 'Участие Вики и Арины', '#18181b']
+  ];
+  const kgBars = [
+    ['infra', 1, 2, 'Сервер, нейросети, Postmypost, аналитика', 0],
+    ['infra', 11, 13, 'Сборка Паспорта проекта', 0],
+    ['content', 2, 4, 'Лента 1->2->3/день (тест холодных)', 0],
+    ['content', 3, 12, 'Мега-постинг хитов в пробный (3-10/день)', 0],
+    ['base', 1, 2, 'Сборка бота и теста волос', 0],
+    ['base', 4, 9, 'Платный магнит 990 ₽ / нед', 0],
+    ['base', 6, 13, 'Когортный прогрев К1-К3', 0],
+    ['prod', 5, 7, 'Упаковка 9900/12900/14900 + Нейрокуратор', 0],
+    ['prod', 8, 13, 'Продажи основного чека', 0],
+    ['client', 1, 1, 'Созвон 60м', 1],
+    ['client', 2, 2, 'Ок на тест', 1],
+    ['client', 5, 5, 'Созвон 40м', 1],
+    ['client', 13, 13, 'Передача', 1]
+  ];
+  (function renderKrasotaGantt() {
+    const el = document.getElementById('kg-gantt');
+    if (!el) return;
+    let html = '<div class="kg-hd" style="text-align:left; padding-left:12px;">Трек / Направление</div>';
+    for (let w = 1; w <= 13; w++) html += `<div class="kg-hd"><b>Н${w}</b>${w<=4?'Мес 1':w<=8?'Мес 2':'Мес 3'}</div>`;
+    el.innerHTML = html;
+    let row = 2;
+    kgTracks.forEach(([key, label, color]) => {
+      const bars = kgBars.filter(b => b[0] === key);
+      const lanes = [];
+      bars.forEach(b => {
+        let i = lanes.findIndex(l => l.every(x => b[1] > x[2] || b[2] < x[1]));
+        if (i < 0) { lanes.push([]); i = lanes.length - 1; }
+        lanes[i].push(b);
+      });
+      const span = lanes.length;
+      el.insertAdjacentHTML('beforeend', `<div class="kg-lbl" style="grid-row:${row}/span ${span}"><i style="background:${color}"></i>${label}</div>`);
+      for (let r = 0; r < span; r++) {
+        for (let w = 1; w <= 13; w++) {
+          el.insertAdjacentHTML('beforeend', `<div class="kg-cell" style="grid-row:${row+r}; grid-column:${w+1}"></div>`);
+        }
+      }
+      lanes.forEach((l, r) => l.forEach(b => {
+        el.insertAdjacentHTML('beforeend', `<div class="kg-bar${b[4] ? ' ms' : ''}" title="${b[3]}" style="grid-row:${row+r}; grid-column:${b[1]+1}/${b[2]+2}; background:${color}; color:${b[4] ? color : '#fff'}">${b[3]}</div>`);
+      }));
+      row += span;
+    });
+  })();
 
-  function selectFactory(num) {
-    for (let i = 1; i <= 5; i++) {
-      document.getElementById('fn-' + i).classList.toggle('active', i === num);
-    }
-    const d = factoryData[num];
-    document.getElementById('factory-detail').innerHTML = `
-      <div>
-        <h3>${d.title}</h3>
-        <ul>${d.bullets.map(b => '<li>' + b + '</li>').join('')}</ul>
-      </div>
-      <div class="f-flow-box">${d.io}</div>
-    `;
+  function showVF(card, html) {
+    document.querySelectorAll('.vf-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    document.getElementById('vf-explain').innerHTML = html;
   }
 
-  selectFactory(1);
   selectDecomp('real');
   setEconMode('4900_mix');
   recalc();
