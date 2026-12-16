@@ -129,6 +129,36 @@
   .sc-tile.active { border-color: var(--ink); box-shadow: 0 8px 22px rgba(24,24,27,0.14); }
   .sc-cta { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: underline; }
 
+  /* Editorial photo banners */
+  .ed-banner {
+    position: relative; border-radius: 18px; overflow: hidden; margin-bottom: 18px;
+    height: 220px; background: #18181b; box-shadow: var(--shadow);
+  }
+  .ed-banner img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.85; }
+  .ed-banner-cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 20px 24px;
+    background: linear-gradient(transparent, rgba(24,24,27,0.88)); color: #fff;
+  }
+  .ed-banner-cap b { display: block; font-size: 18px; margin-bottom: 3px; }
+  .ed-banner-cap span { font-size: 13px; color: #e4e4e7; }
+
+  /* Bot chat mock */
+  .chat-box { background: #eef2f6; border-radius: 14px; padding: 14px; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+  .chat-msg { max-width: 88%; padding: 9px 12px; border-radius: 12px; line-height: 1.4; }
+  .chat-msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 3px; }
+  .chat-msg.bot { align-self: flex-start; background: #fff; color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 3px; }
+
+  /* Rich visual Gantt phases */
+  .phase-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .phase-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .week-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+  .w-pill { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px; background: var(--surface-2); color: var(--muted); }
+  .w-pill.on-indigo { background: var(--indigo); color: #fff; }
+  .w-pill.on-amber { background: var(--amber); color: #fff; }
+  .w-pill.on-teal { background: var(--accent); color: #fff; }
+  .touchpoint { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--amber-soft); font-size: 13px; color: #78350f; }
+  .artifact-box { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: #f0fdfa; border: 1px solid #99f6e4; font-size: 13px; color: #0f766e; }
+
   /* Gantt */
   .gantt-wrap { overflow-x: auto; }
   .gantt-table { min-width: 680px; }
@@ -223,6 +253,14 @@
         <span class="sec-tag">1 · Рынок, 3 сегмента ЦА и Wordstat</span>
         <h2>Объём рынка по Росстату, портреты женщин и наша достижимая доля</h2>
         <p>Отталкиваемся от реальной демографии РФ (30-33 млн женщин 20-59 лет): выделяем 3 сегмента с острой болью и считаем долю от ~2 млн активного онлайн-рынка в год</p>
+      </div>
+    </div>
+
+    <div class="ed-banner">
+      <img src="assets/ed-hair-bw.jpg" alt="Женская трихология и уход за волосами">
+      <div class="ed-banner-cap">
+        <b>Рынок здоровья волос — это массовый, регулярный женский спрос круглый год</b>
+        <span>От послеродового выпадения до возрастного истончения в 45+ и восстановления длины после окрашиваний</span>
       </div>
     </div>
 
@@ -415,6 +453,71 @@
     </div>
   </section>
 
+  <!-- 2Б. КАКУЮ СИСТЕМУ МЫ СТРОИМ (ПО ТЗ РОМЫ И ВИКИ) -->
+  <section id="system">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">2Б · Архитектура системы (что именно производим и как работаем с базой)</span>
+        <h2>Какую систему мы строим: от ролика до автоматических продаж в боте</h2>
+        <p>Полный цикл «под ключ»: внешний контент-конвейер, автоматическая выдача бесплатных и платных лид-магнитов и системная работа с накопленной базой</p>
+      </div>
+    </div>
+
+    <div class="ed-banner">
+      <img src="assets/ed-care-ritual.jpg" alt="Эстетика ухода за волосами">
+      <div class="ed-banner-cap">
+        <b>Арина не тратит жизнь на ежедневные съёмки — смыслы и визуал работают как завод</b>
+        <span>Объединяем эстетичные визуальные форматы, короткие ролики, интерактивный тест и автоматический прогрев в Telegram</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="card teal">
+        <span class="badge teal">1. Внешний контур · Форматы и объёмы</span>
+        <h3>Что выходит в Instagram, Telegram и VK</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li><b>Ленивые рилс и япинг:</b> крупный цепляющий заголовок на эстетичной подложке + описание с призывом (без ежедневных съёмок Арины)</li>
+          <li><b>Говорящая голова / нарезки:</b> сильные тезисы из уже записанных эфиров и семинаров Арины</li>
+          <li><b>Адаптивный темп ленты:</b> до 500 просмотров -> 1/день, 500+ -> 2/день, 1 000+ -> 3/день с контролем доли холодной аудитории</li>
+          <li><b>Мега-постинг в пробный режим:</b> залетевшую тему уникализируем (до 100 подложек) и заливаем по 3-5-10 роликов/день</li>
+          <li><b>Карусели и посты:</b> подключаем карусели от 100К просмотров/мес + автопостинг в VK и Telegram через Postmypost</li>
+        </ul>
+      </div>
+
+      <div class="card indigo">
+        <span class="badge indigo">2. Перевод в бот · Пример автоматизации</span>
+        <h3>Как человек попадает в базу за 30 секунд</h3>
+        <div class="chat-box">
+          <div class="chat-msg user">ВОЛОСЫ</div>
+          <div class="chat-msg bot"><b>Директ (ChatPlace, автоответ):</b> «Привет! Ловите ссылку на домашний тест Арины за 5 минут — покажет, что происходит с корнями, кожей головы и длиной 👇»</div>
+          <div class="chat-msg bot"><b>Telegram-бот (BotHelp):</b> «Подпишитесь на канал, чтобы забрать персональную карту волос + короткий разбор 3 главных ошибок домашнего ухода»</div>
+          <div class="chat-msg user">Пройти тест за 5 минут →</div>
+          <div class="chat-msg bot"><b>После теста:</b> выдача личной карты + мягкое предложение платного мини-разбора недели за 990 ₽ или схемы ухода за 4 900 ₽</div>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <span class="badge amber">3. Бесплатные и платные лид-магниты</span>
+        <h3>1 платный магнит в неделю (идея Вики)</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li><b>Бесплатный вход:</b> интерактивный тест «Проверка волос за 5 минут» (уже готов) + чек-листы по 3 сегментам (мамы / 45+ / длина)</li>
+          <li><b>Платный магнит недели (990 ₽):</b> каждую неделю выбираем 1 острую тему (например, «Пилинг кожи головы дома» или «Разбор 5 популярных шампуней») и ведём вокруг неё весь сторителлинг недели</li>
+          <li><b>Зачем это нужно:</b> не перегружает команду, но каждую неделю даёт повод коснуться базы и быстро окупает трафик</li>
+        </ul>
+      </div>
+
+      <div class="card rose">
+        <span class="badge rose">4. Работа с базой (LTV и когорты)</span>
+        <h3>Как превращаем подписчиц в повторных покупательниц</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li><b>Рассылки в активированных ботах:</b> сегментируем по результату теста (выпадение / жирность / сухость) — каждая получает релевантный оффер</li>
+          <li><b>Цепочки догревов:</b> разборы реальных случаев «было -> стало», отзывы, мифы о банках и составах</li>
+          <li><b>Перевод на высокий чек (12 567 ₽):</b> кто купил мини-продукт, получает серию писем на основной продукт (9 900 / 12 900 с нейрокуратором 24/7 / 14 900 ₽)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- 3. ДЕКОМПОЗИЦИЯ ОТ ЦЕЛИ И 4 СЦЕНАРИЯ (05-dekompoziciya-arina.xlsx) -->
   <section id="decomp">
     <div class="sec-head">
@@ -596,32 +699,43 @@
     </div>
   </section>
 
-  <!-- 5. СКВОЗНАЯ АНАЛИТИКА И ТЕСТЫ -->
+  <!-- 5. СКВОЗНАЯ АНАЛИТИКА, РИСКИ И ОТВЕТСТВЕННОСТЬ -->
   <section id="analytics">
     <div class="sec-head">
       <div>
-        <span class="sec-tag">5 · Сквозная аналитика и управление рисками</span>
-        <h2>Где твёрдо, где стадия тестов и как выглядят еженедельные отчёты</h2>
-        <p>Отслеживаем каждый ролик до оплаты в боте, чтобы вовремя отключать слабые форматы и масштабировать связки с лучшим ROMI</p>
+        <span class="sec-tag">5 · Сквозная аналитика, риски и зона ответственности</span>
+        <h2>Где твёрдо, где гипотезы, срок выхода на стабильность и служба одного окна</h2>
+        <p>Честно показываем, почему в модели есть разброс от 350К до 3М охватов, где мы можем не добрать KPI и что делаем, чтобы попасть в план</p>
+      </div>
+    </div>
+
+    <div class="ed-banner">
+      <img src="assets/ed-agency-desk.jpg" alt="Аналитика и работа агентства">
+      <div class="ed-banner-cap">
+        <b>Срок стадии гипотез: первые 4-6 недель. Дальше — предсказуемая модель</b>
+        <span>Работаем как служба одного окна: не просто «выложили ролики», а докручиваем хуки, воронку и догревы до цифр</span>
       </div>
     </div>
 
     <div class="grid-2" style="margin-bottom:18px;">
       <div class="card teal">
         <span class="badge teal">Твёрдо · За что отвечаем на 100%</span>
-        <ul class="clean">
-          <li>Адаптивный темп в ленте (<b>1 -> 2 -> 3 ролика/день</b> по росту просмотров) + карусели от <b>100К/мес</b></li>
+        <h3>Наша зона ответственности (Служба одного окна)</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li>Адаптивный темп в ленте (<b>1 -> 2 -> 3 ролика/день</b>) + карусели от <b>100К/мес</b></li>
           <li>Мега-постинг залетевших тем в пробный режим: <b>3-5-10 роликов/день</b> на разных подложках</li>
-          <li>Рабочий Telegram-бот, тест волос, автовыдача и приём оплат</li>
+          <li>Сборка и поддержка бота, теста волос, автовыдачи, приёма оплат и нейрокуратора</li>
           <li>Еженедельные сквозные отчёты и передача <b>Паспорта проекта</b> в конце 3-го месяца</li>
+          <li><b>От Вики и Арины требуется минимум:</b> 1 установочный созвон (60 мин) на старте + 15-20 мин/нед на согласование смыслов</li>
         </ul>
       </div>
       <div class="card amber">
-        <span class="badge amber">Механика роста охватов · Как качаем холодную ЦА</span>
-        <ul class="clean">
-          <li><b>Доля неподписчиков:</b> в статистике каждого ролика смотрим, чтобы он шёл преимущественно на холодную аудиторию</li>
-          <li><b>Отсекаем слабое, масштабируем хит:</b> как только тема залетает в ленте, уникализируем до 100 роликов сменой подложек и ставим на поток в пробный режим</li>
-          <li><b>Докручиваем LTV:</b> подключаем прогревы на основной продукт 9 900 - 14 900 ₽ с нейрокуратором</li>
+        <span class="badge amber">Аналитика расхождений · Риски и план «Б»</span>
+        <h3>Где можем не пробить KPI и как это лечим</h3>
+        <ul class="clean" style="font-size:14px;">
+          <li><b>Риск 1 (ролики не пробивают 3-4 тыс. просмотров):</b> в 1-2 неделю меняем подачу и тестируем 3 разных сегмента боли (мамы / 45+ / жирные корни), хиты сразу уводим в мега-постинг пробного режима</li>
+          <li><b>Риск 2 (низкий CR в кодовое слово &lt; 0,8%):</b> меняем сам лид-магнит (например, с теста на «Чек-лист анализов при выпадении») и переписываем призыв на последнем кадре</li>
+          <li><b>Риск 3 (мини-продукт не вытягивает маржу в одиночку):</b> поэтому в Месяце 2 обязательно включаем 2-ю ступень (продукт 9 900 - 14 900 ₽ с нейрокуратором) и когортный прогрев</li>
         </ul>
       </div>
     </div>
@@ -651,29 +765,66 @@
       </div>
     </div>
 
-    <!-- ГАНТ -->
-    <div class="card gantt-wrap" style="margin-bottom:18px;">
-      <h3>Диаграмма Ганта на 3 месяца (13 недель запуска и докрутки)</h3>
-      <div class="gantt-table">
-        <div class="gantt-row" style="font-weight:700; color:var(--muted); border-bottom:2px solid var(--line);">
-          <div>Этап / Задача (и ответственный)</div>
-          <div style="display:grid; grid-template-columns:repeat(13,1fr); text-align:center; font-size:11px;">
-            <span>Н1</span><span>Н2</span><span>Н3</span><span>Н4</span><span>Н5</span><span>Н6</span><span>Н7</span><span>Н8</span><span>Н9</span><span>Н10</span><span>Н11</span><span>Н12</span><span>Н13</span>
-          </div>
+    <!-- СОЧНЫЙ ВИЗУАЛЬНЫЙ ГАНТ ПО 3 ФАЗАМ -->
+    <div class="phase-card" style="border-left:5px solid var(--indigo);">
+      <div class="phase-top">
+        <div>
+          <span class="badge indigo" style="margin-bottom:4px;">Фаза 1 · Месяц 1 · Установка, запуск и стадия гипотез</span>
+          <h3 style="margin:0;">Поднимаем инфраструктуру, тестируем форматы и собираем когорту К1</h3>
         </div>
-        <div class="gantt-row"><div><b>1. Установочный созвон и материалы</b><br><small>Елена / Вика</small></div><div class="gantt-track"><div class="g-bar indigo" style="grid-column:1/2;"></div></div></div>
-        <div class="gantt-row"><div><b>2. Сервер, нейросети и Postmypost</b><br><small>Команда</small></div><div class="gantt-track"><div class="g-bar indigo" style="grid-column:1/2;"></div></div></div>
-        <div class="gantt-row"><div><b>3. Сборка бота, ChatPlace, тест волос</b><br><small>Команда</small></div><div class="gantt-track"><div class="g-bar indigo" style="grid-column:1/3;"></div></div></div>
-        <div class="gantt-row"><div><b>4. Сквозная аналитика и метки</b><br><small>Команда</small></div><div class="gantt-track"><div class="g-bar indigo" style="grid-column:1/3;"></div></div></div>
-        <div class="gantt-row"><div><b>5. Старт ленты (1->2->3/день) по доле холодных</b><br><small>Команда</small></div><div class="gantt-track"><div class="g-bar amber" style="grid-column:2/4;"></div></div></div>
-        <div class="gantt-row"><div><b>6. Мега-постинг хитов в пробный (3-10/день)</b><br><small>Елена / Рома</small></div><div class="gantt-track"><div class="g-bar amber" style="grid-column:3/12;"></div></div></div>
-        <div class="gantt-row"><div><b>7. Еженедельные платные магниты (990 ₽)</b><br><small>Команда</small></div><div class="gantt-track"><div class="g-bar" style="grid-column:4/9;"></div></div></div>
-        <div class="gantt-row"><div><b>8. Упаковка продукта 12,5К + нейрокуратор</b><br><small>Елена / Арина</small></div><div class="gantt-track"><div class="g-bar rose" style="grid-column:5/7;"></div></div></div>
-        <div class="gantt-row"><div><b>9. Когортный прогрев базы К1-К2</b><br><small>Команда</small></div><div class="gantt-track"><div class="g-bar" style="grid-column:6/12;"></div></div></div>
-        <div class="gantt-row"><div><b>10. Калибровка воронки и дожим К1-К3</b><br><small>Команда</small></div><div class="gantt-track"><div class="g-bar" style="grid-column:9/13;"></div></div></div>
-        <div class="gantt-row"><div><b>11. Паспорт проекта и регламенты</b><br><small>Команда</small></div><div class="gantt-track"><div class="g-bar indigo" style="grid-column:11/14;"></div></div></div>
-        <div class="gantt-row" style="border-bottom:0;"><div><b>12. Разбор итогов и передача оператору</b><br><small>Все</small></div><div class="gantt-track"><div class="g-bar indigo" style="grid-column:13/14;"></div></div></div>
+        <div class="week-pills">
+          <span class="w-pill on-indigo">Неделя 1</span><span class="w-pill on-indigo">Неделя 2</span><span class="w-pill on-indigo">Неделя 3</span><span class="w-pill on-indigo">Неделя 4</span>
+          <span class="w-pill">Н5-Н13</span>
+        </div>
       </div>
+      <ul class="clean" style="font-size:14px;">
+        <li><b>Неделя 1:</b> снимаем входящую фактуру (старые посты, эфиры, касдевы), разворачиваем сервер, нейросети, Postmypost, Telegram-бот, ChatPlace, тест волос и сквозную аналитику</li>
+        <li><b>Неделя 2:</b> осторожный старт постинга в основную ленту (1->2/день), замер доли холодной аудитории и реакции на 3 сегмента боли</li>
+        <li><b>Недели 3-4:</b> выход на плановый темп ленты + первые хиты уводим в мега-постинг пробного режима (3-5/день), запускаем первые еженедельные платные магниты (990 ₽)</li>
+      </ul>
+      <div class="touchpoint"><b>Точка участия Вики и Арины:</b> установочный созвон (60 мин) на Неделе 1 + короткое согласование смыслов и теста волос (15 мин на Неделе 2)</div>
+      <div class="artifact-box"><b>Что у вас на руках в конце Месяца 1:</b> работающий бот и автоворонка, тест волос, сквозная аналитика, 2-3 проверенных рабочих формата и первые ~1 200 лидов в базе (когорта К1)</div>
+    </div>
+
+    <div class="phase-card" style="border-left:5px solid var(--amber);">
+      <div class="phase-top">
+        <div>
+          <span class="badge amber" style="margin-bottom:4px;">Фаза 2 · Месяц 2 · Выход из гипотез и запуск 2-й ступени</span>
+          <h3 style="margin:0;">Масштабируем хиты в пробном режиме и запускаем продукт 12 567 ₽ с нейрокуратором</h3>
+        </div>
+        <div class="week-pills">
+          <span class="w-pill">Н1-Н4</span>
+          <span class="w-pill on-amber">Неделя 5</span><span class="w-pill on-amber">Неделя 6</span><span class="w-pill on-amber">Неделя 7</span><span class="w-pill on-amber">Неделя 8</span>
+          <span class="w-pill">Н9-Н13</span>
+        </div>
+      </div>
+      <ul class="clean" style="font-size:14px;">
+        <li><b>Недели 5-6:</b> стадия гипотез завершена — лучшие ролики уникализируем (до 100 подложек) и ставим на поток в пробный режим (5-10/день), при охватах 100К+ подключаем карусели</li>
+        <li><b>Недели 5-7:</b> упаковываем основной продукт «Было -> Стало» (9 900 / 12 900 с нейрокуратором 24/7 / 14 900 ₽) на базе материалов Арины</li>
+        <li><b>Недели 7-8:</b> запускаем когортный прогрев и рассылки по базе К1 и К2 — делаем первую кассу на основном чеке</li>
+      </ul>
+      <div class="touchpoint"><b>Точка участия Вики и Арины:</b> 1 созвон (40 мин) на Неделе 5 — утверждаем программу продукта «Было -> Стало» и базу ответов для нейрокуратора</div>
+      <div class="artifact-box"><b>Что у вас на руках в конце Месяца 2:</b> ~3 400 лидов в базе, стабильный приток с пробных Reels, работающий нейрокуратор и выход проекта в уверенный плюс (~1,1 млн ₽ накопительной выручки)</div>
+    </div>
+
+    <div class="phase-card" style="border-left:5px solid var(--accent);">
+      <div class="phase-top">
+        <div>
+          <span class="badge teal" style="margin-bottom:4px;">Фаза 3 · Месяц 3 · Плановая мощность и передача системы</span>
+          <h3 style="margin:0;">Дожим когорт К1-К3, фиксация связок и передача Паспорта проекта</h3>
+        </div>
+        <div class="week-pills">
+          <span class="w-pill">Н1-Н8</span>
+          <span class="w-pill on-teal">Неделя 9</span><span class="w-pill on-teal">Неделя 10</span><span class="w-pill on-teal">Неделя 11</span><span class="w-pill on-teal">Неделя 12</span><span class="w-pill on-teal">Неделя 13</span>
+        </div>
+      </div>
+      <ul class="clean" style="font-size:14px;">
+        <li><b>Недели 9-11:</b> полная мощность контент-завода + дожим всех 3 когорт (К1-К3) через цепочки в боте и еженедельные платные магниты</li>
+        <li><b>Недели 11-13:</b> собираем полный <b>Паспорт проекта</b> (банк рабочих заголовков, схемы всех ботов, промпты, регламенты публикаций и сквозной аналитики)</li>
+        <li><b>Неделя 13:</b> финальный разбор экономики за 3 месяца — решаем: передаём систему вашему оператору (сможет вести с 1-го дня) или продолжаем ведение с нами</li>
+      </ul>
+      <div class="touchpoint"><b>Точка участия Вики и Арины:</b> финальный созвон по итогам 3 месяцев (60 мин) на Неделе 13 — защита цифр и передача доступов/Паспорта</div>
+      <div class="artifact-box"><b>Что у вас на руках в конце Месяца 3:</b> база +6 300 живых подписчиц, ~2,5-2,65 млн ₽ выручки, отлаженный конвейер и полный Паспорт проекта в вашей собственности</div>
     </div>
 
     <!-- Годовой план 2027 (из 00-biznes-plan-2027-arina.xlsx) -->
