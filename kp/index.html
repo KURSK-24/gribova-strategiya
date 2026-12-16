@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Бизнес-план, декомпозиция и КП · Арина Грибова (B2C)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   :root {
     --bg: #faf9f7;
@@ -641,14 +642,11 @@
 
       <div class="grid-4" id="econ-cards"></div>
 
-      <!-- График роста выручки по 3 месяцам (когортный эффект) -->
-      <div style="margin-top:18px;">
-        <b style="display:block; font-size:14px; margin-bottom:8px;">Как нарастает выручка по месяцам за счёт когорт К1 -> К2 -> К3 (Реалистичный сценарий):</b>
-        <div class="bar-chart">
-          <div class="bar-col"><span class="bar-val">220 000 ₽</span><div class="bar-fill indigo" style="height:20%;"></div><span class="bar-lbl">Месяц 1 (К1)<br>старт мини</span></div>
-          <div class="bar-col"><span class="bar-val">880 000 ₽</span><div class="bar-fill amber" style="height:55%;"></div><span class="bar-lbl">Месяц 2 (К1+К2)<br>запуск 12,5К</span></div>
-          <div class="bar-col"><span class="bar-val">1 550 000 ₽</span><div class="bar-fill" style="height:95%;"></div><span class="bar-lbl">Месяц 3 (К1+К2+К3)<br>дожим когорт</span></div>
-        </div>
+      <!-- Настоящий интерактивный график роста выручки по 3 месяцам (Chart.js) -->
+      <div style="margin-top:20px; background:var(--surface-2); padding:18px 20px; border-radius:16px;">
+        <b style="display:block; font-size:15px; margin-bottom:4px;">Рост выручки по месяцам за счёт когорт К1 -> К2 -> К3 (Реалистичный сценарий)</b>
+        <span style="display:block; font-size:12px; color:var(--muted); margin-bottom:12px;">Наведите на любой месяц, чтобы увидеть разбивку по мини-продукту и основному продукту (12 567 ₽)</span>
+        <div style="height:240px; position:relative;"><canvas id="chart-3m"></canvas></div>
       </div>
 
       <details class="acc bright">
@@ -794,24 +792,12 @@
       <p style="margin:8px 0 0; font-size:13px; color:var(--muted);">Полоса с заливкой — непрерывная работа нашей команды. Рамка без заливки — короткая контрольная точка, где нужно участие Вики или Арины (15-60 мин)</p>
     </div>
 
-    <!-- Годовой план 2027 (из 00-biznes-plan-2027-arina.xlsx) -->
+    <!-- Годовой план 2027 (настоящий градиентный график Chart.js) -->
     <div class="card" style="margin-bottom:18px;">
-      <h3>Горизонт на весь 2027 год (по данным листа «План на год»): как масштабируется выручка</h3>
-      <div class="bar-chart" style="height:170px;">
-        <div class="bar-col"><span class="bar-val">0.22М</span><div class="bar-fill indigo" style="height:10%;"></div><span class="bar-lbl">Янв</span></div>
-        <div class="bar-col"><span class="bar-val">0.88М</span><div class="bar-fill indigo" style="height:28%;"></div><span class="bar-lbl">Фев</span></div>
-        <div class="bar-col"><span class="bar-val">1.55М</span><div class="bar-fill indigo" style="height:48%;"></div><span class="bar-lbl">Мар</span></div>
-        <div class="bar-col"><span class="bar-val">1.75М</span><div class="bar-fill" style="height:54%;"></div><span class="bar-lbl">Апр</span></div>
-        <div class="bar-col"><span class="bar-val">1.95М</span><div class="bar-fill" style="height:60%;"></div><span class="bar-lbl">Май</span></div>
-        <div class="bar-col"><span class="bar-val">2.05М</span><div class="bar-fill" style="height:63%;"></div><span class="bar-lbl">Июн</span></div>
-        <div class="bar-col"><span class="bar-val">2.15М</span><div class="bar-fill" style="height:66%;"></div><span class="bar-lbl">Июл</span></div>
-        <div class="bar-col"><span class="bar-val">2.30М</span><div class="bar-fill" style="height:71%;"></div><span class="bar-lbl">Авг</span></div>
-        <div class="bar-col"><span class="bar-val">2.70М</span><div class="bar-fill" style="height:83%;"></div><span class="bar-lbl">Сен</span></div>
-        <div class="bar-col"><span class="bar-val">2.95М</span><div class="bar-fill" style="height:91%;"></div><span class="bar-lbl">Окт</span></div>
-        <div class="bar-col"><span class="bar-val">3.10М</span><div class="bar-fill" style="height:95%;"></div><span class="bar-lbl">Ноя</span></div>
-        <div class="bar-col"><span class="bar-val">3.25М</span><div class="bar-fill" style="height:100%;"></div><span class="bar-lbl">Дек</span></div>
-      </div>
-      <p style="margin:12px 0 0; font-size:13px; color:var(--muted);">Годовой потенциал модели на 2027 год (при сохранении темпа после 3 месяцев запуска): ~<b>43 900 лидов</b> в базе и ~<b>24,8 млн ₽</b> выручки с пиками в осенний сезон</p>
+      <h3>Горизонт на весь 2027 год (по данным листа «План на год»): динамика выручки</h3>
+      <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Наведите на любую точку — покажет план выручки в рублях по конкретному месяцу</p>
+      <div style="height:250px; position:relative;"><canvas id="chart-2027"></canvas></div>
+      <p style="margin:12px 0 0; font-size:13px; color:var(--muted);">Годовой потенциал модели на 2027 год (при сохранении темпа после 3 месяцев запуска): ~<b>43 900 лидов</b> в базе и ~<b>24,85 млн ₽</b> выручки с пиками в осенний сезон</p>
       <details class="acc bright">
         <summary>Развернуть таблицу №00 «План на весь 2027 год» (все 12 месяцев: лиды, клиенты, выручка)</summary>
         <div class="acc-body tbl-scroll">
@@ -1229,6 +1215,65 @@
   selectDecomp('real');
   setEconMode('4900_mix');
   recalc();
+
+  // Настоящие графики Chart.js
+  if (typeof Chart !== 'undefined') {
+    const ctx3 = document.getElementById('chart-3m');
+    if (ctx3) {
+      new Chart(ctx3, {
+        type: 'bar',
+        data: {
+          labels: ['Месяц 1 (К1 · запуск)', 'Месяц 2 (К1+К2 · +12,5К)', 'Месяц 3 (К1+К2+К3 · дожим)'],
+          datasets: [
+            { label: 'Мини-продукты (₽)', data: [220000, 480000, 580000], backgroundColor: '#6366f1', borderRadius: 8 },
+            { label: 'Основной продукт 12,5К (₽)', data: [0, 400000, 970000], backgroundColor: '#0f766e', borderRadius: 8 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { size: 12, weight: '600' } } },
+            tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + c.parsed.y.toLocaleString('ru-RU') + ' ₽' } }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, ticks: { callback: v => (v/1000).toLocaleString('ru-RU') + 'К ₽' }, grid: { color: '#e4e4e7' } }
+          }
+        }
+      });
+    }
+
+    const ctx27 = document.getElementById('chart-2027');
+    if (ctx27) {
+      const g2d = ctx27.getContext('2d');
+      const grad = g2d.createLinearGradient(0, 0, 0, 240);
+      grad.addColorStop(0, 'rgba(15, 118, 110, 0.35)');
+      grad.addColorStop(1, 'rgba(15, 118, 110, 0.02)');
+      new Chart(ctx27, {
+        type: 'line',
+        data: {
+          labels: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'],
+          datasets: [{
+            label: 'Выручка в месяц (₽)',
+            data: [220000, 880000, 1550000, 1750000, 1950000, 2050000, 2150000, 2300000, 2700000, 2950000, 3100000, 3250000],
+            borderColor: '#0f766e', backgroundColor: grad, borderWidth: 3,
+            fill: true, tension: 0.35, pointRadius: 5, pointBackgroundColor: '#0f766e', pointBorderColor: '#fff', pointBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: c => ' Выручка: ' + c.parsed.y.toLocaleString('ru-RU') + ' ₽' } }
+          },
+          scales: {
+            x: { grid: { display: false } },
+            y: { ticks: { callback: v => (v/1000000).toFixed(1) + ' млн ₽' }, grid: { color: '#e4e4e7' } }
+          }
+        }
+      });
+    }
+  }
 </script>
 </body>
 </html>
