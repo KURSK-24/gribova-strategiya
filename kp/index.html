@@ -194,6 +194,24 @@
   .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
   .proof-img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
 
+  .tg-proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 16px 0 18px; }
+  .tg-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(24,24,27,0.04); }
+  .tg-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+  .tg-head img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  .tg-head b { font-size: 13px; display: block; line-height: 1.2; }
+  .tg-head span { font-size: 11px; color: var(--muted); }
+  .tg-photo { width: 100%; height: 185px; object-fit: cover; display: block; background: #e4e4e7; }
+  .tg-body { padding: 12px 14px; font-size: 13px; color: var(--ink); line-height: 1.45; flex: 1; }
+  .tg-foot { padding: 9px 14px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); background: #fafafa; }
+  .tg-foot b { color: var(--accent); }
+
+  .strip-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  @media (max-width: 720px) { .strip-3 { grid-template-columns: 1fr; } }
+  .strip-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .strip-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+  .strip-card .cap { padding: 10px 12px; font-size: 12.5px; color: var(--muted); }
+  .strip-card .cap b { color: var(--ink); display: block; font-size: 13.5px; margin-bottom: 2px; }
+
   details.acc { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-top: 14px; }
   details.acc summary { cursor: pointer; font-weight: 700; font-size: 15px; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   details.acc summary::after { content: "Развернуть таблицу +"; font-size: 13px; color: #fff; background: var(--accent); padding: 6px 12px; border-radius: 8px; font-weight: 700; white-space: nowrap; }
@@ -437,26 +455,60 @@
 
       <div class="card teal" style="padding:18px;">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-          <div style="width:40px; height:40px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; flex-shrink:0;">К</div>
-          <div><b style="font-size:14px;">К. Шпилёва (@drShpileva)</b><br><small style="color:var(--muted);">ТГ + VK · Приём и промокоды</small></div>
+          <img src="assets/comp-shpileva.jpg" alt="Ксения Шпилёва" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid var(--accent); flex-shrink:0;">
+          <div><b style="font-size:14px;">К. Шпилёва (@drShpileva)</b><br><small style="color:var(--muted);">1,13К ТГ + VK · Приём и до/после</small></div>
         </div>
-        <p style="margin:0; font-size:13px; color:var(--muted);">Разборы болезней кожи головы -> рекомендации космецевтики и запись на консультацию (~4 000 ₽)</p>
+        <p style="margin:0; font-size:13px; color:var(--muted);">Разборы болезней кожи головы -> кейсы «до/после», рекомендации космецевтики и запись (~4 000 ₽)</p>
       </div>
 
       <div class="card amber" style="padding:18px;">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-          <div style="width:40px; height:40px; border-radius:50%; background:var(--amber); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; flex-shrink:0;">Н</div>
-          <div><b style="font-size:14px;">Н. Терешина (@tereshinadoc)</b><br><small style="color:var(--muted);">YouTube + ТГ · Shark Beauty</small></div>
+          <img src="assets/comp-tereshina.jpg" alt="Наталья Терешина" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid var(--amber); flex-shrink:0;">
+          <div><b style="font-size:14px;">Н. Терешина (@tereshinadoc)</b><br><small style="color:var(--muted);">2,85К ТГ + YouTube · Промокоды</small></div>
         </div>
-        <p style="margin:0; font-size:13px; color:var(--muted);">Разборы мифов (миноксидил) -> платные вебинары (~5 000 ₽) и оффлайн-трихоскопия в Москве</p>
+        <p style="margin:0; font-size:13px; color:var(--muted);">Разборы мифов (миноксидил) -> обзоры сывороток с промокодами, вебинары (~5 000 ₽) и оффлайн-трихоскопия</p>
       </div>
 
       <div class="card rose" style="padding:18px;">
         <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-          <div style="width:40px; height:40px; border-radius:50%; background:var(--rose); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; flex-shrink:0;">С</div>
+          <img src="assets/comp-kaiumov.jpg" alt="Спартак Каюмов" style="width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid var(--rose); flex-shrink:0;">
           <div><b style="font-size:14px;">С. Каюмов (@trichologkaiumov)</b><br><small style="color:var(--muted);">ТГ + эфиры · Союз трихологов</small></div>
         </div>
         <p style="margin:0; font-size:13px; color:var(--muted);">Высокий научный авторитет -> перелив на образовательные программы (~6 000 ₽+) и сложные случаи</p>
+      </div>
+    </div>
+
+    <!-- ЖИВЫЕ ПРУФЫ ПОСТОВ КОНКУРЕНТОВ ИЗ TELEGRAM -->
+    <div style="margin-bottom:6px; font-size:14px; font-weight:700; color:var(--ink);">Живые пруфы из Telegram-каналов конкурентов (актуальные посты, фото и просмотры):</div>
+    <div class="tg-proof-grid">
+      <div class="tg-card">
+        <div class="tg-head">
+          <img src="assets/comp-markova.jpg" alt="Юлия Маркова">
+          <div><b>@DoctorMarkova · Юлия Маркова</b><span>14 500 подписчиков в Telegram</span></div>
+        </div>
+        <img class="tg-photo" src="assets/post-doctormarkova.jpg" alt="Пост Юлии Марковой о масках для волос">
+        <div class="tg-body">«Недавно увидела вопрос от подписчицы про маски для волос. Покажу новенькие, которые сейчас у меня: для пористых, тонких и повреждённых...»</div>
+        <div class="tg-foot"><span>Формат: ответ на боль -> обзор</span><b>👁 2 380 просм.</b></div>
+      </div>
+
+      <div class="tg-card">
+        <div class="tg-head">
+          <img src="assets/comp-ishutkina.jpg" alt="Наталья Ишуткина">
+          <div><b>@dushechkacosm · Н. Ишуткина</b><span>20 800 подписчиков в Telegram</span></div>
+        </div>
+        <img class="tg-photo" src="assets/post-dushechkacosm.jpg" alt="Пост Натальи Ишуткиной с разбором ухода">
+        <div class="tg-body">«А не жирно ли будет мазать шею кремом для век? Разбираю частый вопрос после поста про домашний уход и составы...»</div>
+        <div class="tg-foot"><span>Формат: провокация -> каталог</span><b>👁 964 просм.</b></div>
+      </div>
+
+      <div class="tg-card">
+        <div class="tg-head">
+          <img src="assets/comp-shpileva.jpg" alt="Ксения Шпилёва">
+          <div><b>@drShpileva · Ксения Шпилёва</b><span>1 130 подписчиков · Врач-трихолог</span></div>
+        </div>
+        <img class="tg-photo" src="assets/post-drshpileva.jpg" alt="Кейс до и после у Ксении Шпилёвой">
+        <div class="tg-body">«Спасибо пациентам, которые разрешают делиться своими до/после и оставляют отзывы. Это помогает тем, кто только решается на лечение...»</div>
+        <div class="tg-foot"><span>Формат: пруф «Было -> Стало»</span><b>👁 204 просм.</b></div>
       </div>
     </div>
 
@@ -544,6 +596,29 @@
       </div>
     </div>
 
+    <div class="ed-banner">
+      <img src="assets/ed-reels-shoot.jpg" alt="Продакшн Reels и визуальная подача">
+      <div class="ed-banner-cap">
+        <b>Откуда берутся 750 000+ охватов: адаптивный темп в ленте + мега-постинг в пробный режим</b>
+        <span>Не ждём случайных миллионников - снимаем серийные темы, а хиты размножаем на 3-10 роликов/день на холодную женскую ЦА</span>
+      </div>
+    </div>
+
+    <div class="strip-3">
+      <div class="strip-card">
+        <img src="assets/cov-brovolog.jpg" alt="Пример вирусной обложки Reels с контрастом">
+        <div class="cap"><b>Формат 1 · Разбор мифа</b>Крупный заголовок боли на первом кадре останавливает скролл холодной аудитории</div>
+      </div>
+      <div class="strip-card">
+        <img src="assets/cov-elf.jpg" alt="Пример Reels с сильным стоп-кадром">
+        <div class="cap"><b>Формат 2 · Домашний тест</b>Простая проверка кожи головы и волос за 30 сек -> кодовое слово в BotHelp</div>
+      </div>
+      <div class="strip-card">
+        <img src="assets/cov-muzey.jpg" alt="Пример серийной подложки для Trial Reels">
+        <div class="cap"><b>Формат 3 · Серия в пробный режим</b>Один залетевший текст перекладываем на десятки свежих подложек</div>
+      </div>
+    </div>
+
     <details class="acc bright" style="margin-top:0; margin-bottom:18px;">
       <summary>Открыть полную таблицу №05 «Декомпозиция от цели» (все 4 сценария и обоснование каждой цифры)</summary>
       <div class="acc-body tbl-scroll">
@@ -624,7 +699,15 @@
       <div>
         <span class="sec-tag">4 · Когорты, LTV и Юнит-экономика (отчёты №01 и №03)</span>
         <h2>Когортная выручка проекта и интерактивный калькулятор</h2>
-        <p>База, собранная в Месяце 1 (К1), продолжает прогреваться и покупать в Месяце 2 и 3 — поэтому считаем двухступенчатую выручку по когортам, а не разовый чек</p>
+        <p>База, собранная в Месяце 1 (К1), продолжает прогреваться и покупать в Месяце 2 и 3 - поэтому считаем двухступенчатую выручку по когортам, а не разовый чек</p>
+      </div>
+    </div>
+
+    <div class="ed-banner">
+      <img src="assets/ed-product-result.jpg" alt="Результат ухода за волосами Было Стало">
+      <div class="ed-banner-cap">
+        <b>Двухступенчатая лестница: быстрый вход за 990-5 900 ₽ + флагман «Было -> Стало» за 12 567 ₽</b>
+        <span>Мини-продукт окупает вход, а основную чистую прибыль делает повторная продажа тёплой базе с 24/7 нейрокуратором</span>
       </div>
     </div>
 
@@ -787,6 +870,14 @@
       </div>
     </div>
 
+    <div class="ed-banner">
+      <img src="assets/ed-roadmap-team.jpg" alt="Дорожная карта запуска на 13 недель">
+      <div class="ed-banner-cap">
+        <b>90 дней по неделям: от упаковки и бота до самостоятельного Паспорта проекта</b>
+        <span>Никакого хаоса - на каждой неделе понятный результат, контрольная точка на 15 минут и готовые цифры в дашборде</span>
+      </div>
+    </div>
+
     <!-- ГАНТ В СТИЛЕ КРАСОТЫ (НАГЛЯДНАЯ СЕТКА 13 НЕДЕЛЬ, БЕЗ РОЗОВОГО) -->
     <div style="margin-bottom:18px;">
       <div class="kg-legend">
@@ -847,7 +938,15 @@
       <div>
         <span class="sec-tag">6Б · Как устроен ИИ-контент-завод (понятно за 10 секунд)</span>
         <h2>Схема работы машины: от нейросетей и сервера до денег на счёте</h2>
-        <p>Нажмите на любой блок на схеме — внизу появится короткое пояснение, что именно он делает</p>
+        <p>Нажмите на любой блок на схеме - внизу появится короткое пояснение, что именно он делает</p>
+      </div>
+    </div>
+
+    <div class="ed-banner">
+      <img src="assets/ed-ai-studio.jpg" alt="Инфраструктура ИИ контент-завода">
+      <div class="ed-banner-cap">
+        <b>Выделенный сервер + Antigravity (Gemini) + Codex + Postmypost + BotHelp</b>
+        <span>Вся техническая связка стоит 6 280 ₽/мес и заменяет ручную рутину целого отдела контента и поддержки</span>
       </div>
     </div>
 
@@ -929,6 +1028,21 @@
         <span class="sec-tag">7 · Инвестиции в запуск и чистая прибыль</span>
         <h2>Два варианта оплаты за 3 месяца и итоговый плюс по каждому сценарию</h2>
         <p>Выберите удобный график платежей. Вся инфраструктура (6 280 ₽/мес) и сервисы (GetCourse + BotHelp) уже учтены в чистой прибыли ниже</p>
+      </div>
+    </div>
+
+    <div class="strip-3">
+      <div class="strip-card">
+        <img src="assets/salon-1.jpg" alt="Арина Грибова в работе">
+        <div class="cap"><b>Экспертность Арины</b>Живая практика трихолога без выдуманных обещаний - главный актив, который продаёт</div>
+      </div>
+      <div class="strip-card">
+        <img src="assets/salon-2.jpg" alt="Диагностика волос у Арины">
+        <div class="cap"><b>Готовый тест и воронка</b>Интерактивный тест уже работает онлайн и переводит зрительниц сразу в BotHelp</div>
+      </div>
+      <div class="strip-card">
+        <img src="assets/salon-3.jpg" alt="Результат работы с клиентами">
+        <div class="cap"><b>Полная передача через 90 дней</b>База, боты, регламенты и Паспорт проекта остаются у вас навсегда</div>
       </div>
     </div>
 
