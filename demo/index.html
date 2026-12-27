@@ -234,6 +234,39 @@ h3 { font-size: 22px; }
   display: flex; flex-direction: column; gap: 8px;
 }
 .qa-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; color: #243C2C; }
+
+/* Переключатель сценариев и программа интенсива */
+.sc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sc-tab {
+  background: rgba(255,255,255,0.1); color: #F4F0E6; border: 1px solid rgba(223,189,122,0.55);
+  padding: 8px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+}
+.sc-tab.active { background: var(--gold); color: var(--emerald); border-color: var(--gold); }
+.sc-metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px;
+}
+.sc-metric {
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(223,189,122,0.38); border-radius: 12px; padding: 12px 14px;
+}
+.sc-metric b { display: block; font-size: 20px; color: var(--gold-light); line-height: 1.15; }
+.sc-metric span { font-size: 12.5px; color: #D7E2DB; display: block; margin-top: 4px; }
+.intensiv-box {
+  margin-top: 20px; background: var(--bg); border: 1.5px solid var(--emerald);
+  border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px;
+}
+.intensiv-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.in-step {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.in-step b { font-size: 14px; color: var(--emerald); }
+.in-step span { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.december-box {
+  margin-top: 18px; background: #111111; color: #FAF8F4; border: 1.5px solid var(--terracotta);
+  border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.december-box h3 { color: #FF7A50; font-size: 24px; }
+.december-box p { color: #E2DCD4; font-size: 14.5px; }
 </style>
 </head>
 <body>
@@ -275,7 +308,8 @@ h3 { font-size: 22px; }
       <img src="assets/salon/salon_kreslo.webp" alt="Интерьер салона-музея Бубикопф">
       <div>
         <h3 style="color:var(--gold-light); margin-bottom:4px;">Подтверждённый спрос: факты рынка до старта работы</h3>
-        <p>Анализ 8 действующих B2C-проектов в нише и поискового спроса (215 000+ запросов «трихолог» и 100 000+ запросов «выпадение волос» ежемесячно) показывает: 10-14 млн женщин в трёх целевых сегментах активно ищут понятные домашние протоколы ухода и готовы покупать их в среднем чеке 3 900 - 4 900 ₽</p>
+        <p style="margin-bottom:10px;">Мы уже провели анализ рынка, разобрали 8 действующих B2C-проектов в нише, оценили поисковый спрос (215 000+ запросов «трихолог» и 100 000+ запросов «выпадение волос» ежемесячно) и передали эти расчёты в подробном коммерческом предложении</p>
+        <a class="btn" href="https://kursk-24.github.io/gribova-strategiya/kp/" target="_blank">Открыть коммерческое предложение и расчёты →</a>
       </div>
     </div>
 
@@ -550,6 +584,34 @@ h3 { font-size: 22px; }
       </div>
     </div>
 
+    <div class="intensiv-box">
+      <span class="opt-num">Маркетинговая программа интенсива / практикума (Ступень 2 · 14 990 ₽)</span>
+      <h3>Почему женщины покупают вторую ступень после «Домашнего протокола»</h3>
+      <p style="font-size:14.5px; color:var(--muted);">На рынке женщины устали от разовых советов: они хотят один раз понять логику ухода за кожей головы и длиной на уровне состава, чтобы больше никогда не тратить десятки тысяч рублей на случайные банки и салонные обещания</p>
+      <div class="intensiv-steps">
+        <div class="in-step">
+          <b>1. Понимаете логику волоса без учебников</b>
+          <span>Видите, как устроены кожа головы и стержень -> перестаёте верить мифам и рекламе «чудо-сывороток»</span>
+        </div>
+        <div class="in-step">
+          <b>2. Читаете свои анализы до похода за банками</b>
+          <span>Находите внутренние дефициты и понимаете, какие показатели нужно закрыть в первую очередь</span>
+        </div>
+        <div class="in-step">
+          <b>3. Осваиваете домашние пилинги (модуль «Пилинги»)</b>
+          <span>Возвращаете прикорневой объём и чистое устье фолликула без агрессивных скрабов</span>
+        </div>
+        <div class="in-step">
+          <b>4. Защищаете длину и цвет («Тритментология»)</b>
+          <span>Восстанавливаете пористое полотно и защищаете волосы при регулярном окрашивании</span>
+        </div>
+        <div class="in-step">
+          <b>5. Собираете личный уход + 24/7 нейрокуратор</b>
+          <span>Подбираете средства по «Справочнику активов» и в любой момент сверяете состав с нейрокуратором по вашим табу</span>
+        </div>
+      </div>
+    </div>
+
     <h3 style="margin:24px 0 8px;">Рыночный бенчмарк: форматы и чеки действующих игроков</h3>
     <table class="data-table">
       <tr>
@@ -599,7 +661,7 @@ h3 { font-size: 22px; }
       <div class="route-step">
         <span class="route-num">2</span>
         <h3>Утверждение продуктов</h3>
-        <p style="font-size:14px; color:#243C2C;">Финализируем три версии «Домашнего протокола» до 5 000 ₽, связку с лид-магнитами и переход в практикум за 14 990 ₽</p>
+        <p style="font-size:14px; color:#243C2C;">Финализируем усиленный «Домашний протокол» за 4 900 ₽, связку с лид-магнитами и переход в интенсив за 14 990 ₽</p>
       </div>
       <div class="route-step">
         <span class="route-num">3</span>
@@ -614,8 +676,27 @@ h3 { font-size: 22px; }
     </div>
 
     <div class="guarantee-box">
-      <h3 style="font-size:25px; color:var(--gold-light);">Прогнозная декомпозиция на 3 месяца (реалистичный сценарий)</h3>
-      <p><b>750 000</b> охватов (Месяц 1 ~100К, Месяц 2 ~250К, Месяц 3 ~400К) -> <b>+6 300 целевых подписчиц</b> в воронке -> <b>344</b> заказа Ступени 1 + <b>109</b> заказов Ступени 2 -> прогнозируемая выручка <b>2,5 - 2,65 млн ₽</b> (CAC ~1 053 ₽ при LTV 9 032 ₽)</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h3 style="font-size:25px; color:var(--gold-light);">3 сценария декомпозиции на 3 месяца (данные из КП)</h3>
+        <a class="btn" href="https://kursk-24.github.io/gribova-strategiya/kp/" target="_blank">Полная таблица в КП →</a>
+      </div>
+      <p>Переключайте вкладки, чтобы сравнить расчёт по охватам, приходу в бот, заказам и выручке:</p>
+      <div class="sc-tabs">
+        <button class="sc-tab" onclick="setScenario('pess', this)">1. Пессимистичный (350К охватов)</button>
+        <button class="sc-tab active" onclick="setScenario('real', this)">2. Реалистичный (750К охватов)</button>
+        <button class="sc-tab" onclick="setScenario('opt', this)">3. Оптимистичный (1,5М охватов)</button>
+      </div>
+      <div class="sc-metrics" id="scMetrics">
+        <div class="sc-metric"><b id="scReach">750 000</b><span>Охваты за 3 мес (М1 ~100К, М2 ~250К, М3 ~400К)</span></div>
+        <div class="sc-metric"><b id="scBot">+6 300 чел.</b><span id="scBotSub">Прирост базы в боте (CR слово 1,2%, бот 70%)</span></div>
+        <div class="sc-metric"><b id="scOrders">344 + 109</b><span>Заказы: Ступень 1 (CR 4,5%) + Ступень 2</span></div>
+        <div class="sc-metric"><b id="scRev">2,5 - 2,65 млн ₽</b><span id="scProfit">Чистая прибыль: +1,81 - +1,95 млн ₽</span></div>
+      </div>
+    </div>
+
+    <div class="december-box">
+      <h3>Почему важно начинать прямо сейчас, в декабре</h3>
+      <p>Пока весь рынок уходит на праздники и откладывает запуск «на первый рабочий понедельник января», мы можем забрать ваши готовые материалы уже на этой неделе. За счёт высокой скорости производства мы успеваем сделать распаковку, собрать и протестировать от 10 готовых единиц контента и настроить воронку ещё до выхода остальных игроков из каникул - чтобы в январе вы уже собирали охваты и заявки</p>
     </div>
   </div>
 
@@ -634,12 +715,13 @@ h3 { font-size: 22px; }
         </ul>
       </div>
       <div class="qa-card">
-        <span class="opt-num">Для старта работ</span>
-        <h3>Что понадобится от проекта в ближайшие дни</h3>
+        <span class="opt-num">Вопросы на встрече и старт работ</span>
+        <h3>Каналы и готовые материалы (можно отдать нам «под ключ»)</h3>
         <ul>
-          <li>Доступ к записям прошлых эфиров, подкастов и учебных материалов для формирования базы знаний</li>
-          <li>10-15 вертикальных видеофрагментов из салона и повседневной практики для первых серий Reels</li>
-          <li>Комментарии по визуальному направлению (карусели и журнальная подача) для утверждения брендбука</li>
+          <li><b>Telegram:</b> ведётся ли сейчас канал, кто им занимается и как устроен выпуск?</li>
+          <li><b>YouTube:</b> ведётся ли канал сейчас или планируются ли новые съёмки?</li>
+          <li><b>Готовый архив и идеи:</b> что уже снято и записано (эфиры, лекции, подкасты, видео)? Если материала много, просто передайте его нам - мы сами соберём из него сильный контент и воронки без нагрузки на вас</li>
+          <li><b>Визуал:</b> 10-15 живых вертикальных кадров из салона и обратная связь по стилю каруселей и журнальной подачи</li>
         </ul>
       </div>
     </div>
@@ -671,6 +753,40 @@ function setYslMode(mode, btn) {
   } else {
     wrap.classList.remove('bw');
     overlay.style.display = 'none';
+  }
+}
+
+function setScenario(key, btn) {
+  document.querySelectorAll('.sc-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const reach = document.getElementById('scReach');
+  const bot = document.getElementById('scBot');
+  const botSub = document.getElementById('scBotSub');
+  const orders = document.getElementById('scOrders');
+  const rev = document.getElementById('scRev');
+  const profit = document.getElementById('scProfit');
+
+  if (key === 'pess') {
+    reach.textContent = '350 000';
+    bot.textContent = '+1 960 чел.';
+    botSub.textContent = 'Прирост базы в боте (CR слово 0,8%, бот 70%)';
+    orders.textContent = '69 + 21';
+    rev.textContent = '490 - 521 тыс. ₽';
+    profit.textContent = 'Чистая прибыль: +8,4 - +36,5 тыс. ₽ (в плюсе)';
+  } else if (key === 'real') {
+    reach.textContent = '750 000';
+    bot.textContent = '+6 300 чел.';
+    botSub.textContent = 'Прирост базы в боте (CR слово 1,2%, бот 70%)';
+    orders.textContent = '344 + 109';
+    rev.textContent = '2,5 - 2,65 млн ₽';
+    profit.textContent = 'Чистая прибыль: +1,81 - +1,95 млн ₽';
+  } else {
+    reach.textContent = '1 500 000';
+    bot.textContent = '+20 250 чел.';
+    botSub.textContent = 'Прирост базы в боте (CR слово 1,8%, бот 75%)';
+    orders.textContent = '1 513 + 492';
+    rev.textContent = '11,1 - 11,8 млн ₽';
+    profit.textContent = 'Чистая прибыль: +9,58 - +10,20 млн ₽';
   }
 }
 </script>
