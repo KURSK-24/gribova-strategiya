@@ -6,17 +6,17 @@
 <title>Арина Грибова · Штучная B2C-система для встречи</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Golos+Text:wght@400;500;600;700;800&family=Oswald:wght@700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #F4F1EA;
-  --emerald: #122A1B;
-  --emerald-soft: #1E3D29;
-  --gold: #B08D57;
-  --gold-light: #D2AD78;
-  --card: #FFFFFF;
+  --bg: #F3EFE4;
+  --emerald: #163324;
+  --emerald-soft: #1E4430;
+  --gold: #B58E4C;
+  --gold-light: #DFBD7A;
+  --card: #FFFDF8;
   --muted: #566B5D;
-  --line: rgba(176,141,87,0.35);
+  --line: rgba(181,142,76,0.38);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -38,10 +38,42 @@ body {
 }
 .nav-pills a:hover { background: var(--emerald); color: var(--bg); }
 .hero {
-  background: var(--emerald); color: var(--bg);
-  border: 1.5px solid var(--gold); border-radius: 22px;
-  padding: 36px 32px; display: flex; flex-direction: column; gap: 14px;
+  position: relative; overflow: hidden;
+  background: linear-gradient(115deg, rgba(16,38,26,0.93) 0%, rgba(22,51,36,0.82) 58%, rgba(16,38,26,0.72) 100%), url('assets/salon/salon_hero.webp') center/cover no-repeat;
+  color: var(--bg);
+  border: 2px solid var(--gold); border-radius: 22px;
+  padding: 40px 32px; display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 18px 42px rgba(18,42,27,0.18);
 }
+.salon-strip {
+  display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center;
+  background: var(--emerald); color: var(--bg); border: 1.5px solid var(--gold);
+  border-radius: 16px; padding: 16px 20px; margin-bottom: 18px;
+}
+.salon-strip img { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; border: 1.5px solid var(--gold-light); }
+.salon-strip p { color: #D7E2DB; font-size: 14.5px; }
+@media (max-width: 600px) { .salon-strip { grid-template-columns: 1fr; } }
+.font-demo-box {
+  margin-top: 18px; background: var(--emerald); color: var(--bg);
+  border: 1.5px solid var(--gold); border-radius: 16px; padding: 20px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.font-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.font-btn {
+  background: rgba(255,255,255,0.1); color: var(--bg); border: 1px solid var(--gold);
+  padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.font-btn.active { background: var(--gold); color: var(--emerald); }
+.font-preview {
+  background: rgba(0,0,0,0.28); border-radius: 12px; padding: 22px 18px; text-align: center;
+  border: 1px dashed rgba(223,189,122,0.5);
+}
+.qa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+.qa-card {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.qa-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; color: #243C2C; }
 .pill {
   align-self: flex-start; border: 1px solid var(--gold-light); color: var(--gold-light);
   padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
@@ -71,12 +103,13 @@ h3 { font-size: 22px; }
 .reel-card video { width: 100%; max-width: 270px; max-height: 480px; margin: 0 auto; display: block; border-radius: 12px; background: #000; aspect-ratio: 9/16; object-fit: cover; }
 .carousel-title { font-size: 24px; margin: 22px 0 8px; color: var(--emerald); }
 .carousel-strip {
-  display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory;
+  display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px;
+  scroll-snap-type: x mandatory; align-items: flex-start;
 }
 .carousel-strip img, .carousel-strip video {
-  height: 430px; width: auto; border-radius: 14px;
-  border: 1.5px solid var(--gold); scroll-snap-align: start;
-  box-shadow: 0 8px 20px rgba(18,42,27,0.1);
+  flex: 0 0 auto; height: 400px; width: 320px; object-fit: cover;
+  border-radius: 14px; border: 1.5px solid var(--gold); scroll-snap-align: start;
+  box-shadow: 0 8px 20px rgba(18,42,27,0.12); background: var(--emerald);
 }
 .funnel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
 .step-card {
@@ -221,13 +254,20 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; colo
   </nav>
 
   <div class="hero">
-    <span class="pill">Трихологический кабинет Арины Грибовой · Встреча 28.12</span>
-    <h1>Штучный бренд без ИИ-пластмассы и без бесконечных правок: как мы запускаем систему для женщин</h1>
-    <p>Маркетинг - это движок: мы сканируем рынок, забираем рабочие темы и триггеры, но заворачиваем их в мягкую, элегантную эстетику салона-музея «Бубикопф» и вашу химическую логику подбора ухода «не по бренду, а по составу и состоянию». Работаем как производственный движок в связке с продюсером: запускаем одно направление на цифрах, а дальше готовы забирать остальные воронки</p>
+    <span class="pill">Салон-музей «Бубикопф» · Установочная встреча 28.12</span>
+    <h1>Добро пожаловать в ваш салон-музей «Бубикопф» в онлайне: штучная система без ИИ-пластмассы</h1>
+    <p>Маркетинг - это движок: мы сканируем рынок, забираем рабочие темы и триггеры, но заворачиваем их в мягкую, элегантную эстетику вашего салона-музея и вашу химическую логику подбора ухода «не по бренду, а по составу и состоянию». Работаем как производственный движок в связке с продюсером: запускаем одно направление на цифрах, а дальше готовы забирать остальные воронки</p>
   </div>
 
   <div class="sec" id="approach">
     <h2>1. Почему раньше приходилось править (и как работает наша система)</h2>
+    <div class="salon-strip">
+      <img src="assets/salon/salon_kreslo.webp" alt="Кресло салона-музея">
+      <div>
+        <h3 style="color:var(--gold-light); margin-bottom:4px;">Антураж вашего салона вместо «пластмассы»</h3>
+        <p>Вся презентация и будущий визуал собраны в эстетике ваших изумрудных стен, антикварных кресел и музейных плакатов. Без грубых 3D-разрезов и без штамповки</p>
+      </div>
+    </div>
     <p class="sub">Мы полностью согласны с вашей позицией: в трихологии каждый второй постит грубые 3D-разрезы волоса, и это не даёт ни доверия, ни подписчиков. Без выстроенной системы под конкретного эксперта нейросеть всегда даёт штамповку - поэтому ИИ у нас работает скрыто под капотом, а снаружи остаётся ваш штучный голос</p>
 
     <div class="compare-grid">
@@ -376,7 +416,7 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; colo
       </div>
     </div>
 
-    <h3 style="margin:24px 0 12px;">Б · 3 журнально-винтажных Reels (30 секунд, эстетика дома моды)</h3>
+    <h3 style="margin:24px 0 12px;">Б · 3 журнально-винтажных Reels (профессиональная подача и выбор шрифтов)</h3>
     <div class="grid-3">
       <div class="reel-card">
         <video controls playsinline preload="metadata" src="assets/reels_3_styles/reel_dom_mody_30s.mp4"></video>
@@ -392,7 +432,25 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; colo
       </div>
     </div>
 
-    <h3 style="margin:24px 0 12px;">В · 3 готовые говорящие нарезки из вашего интервью (титры по референсу, без новых съёмок)</h3>
+    <div class="font-demo-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h3 style="color:var(--gold-light);">Примеры оформления шрифтов для роликов (меняем под ваш вкус)</h3>
+          <p style="font-size:13.5px; color:#D7E2DB;">Нажмите на стиль, чтобы увидеть, как по-разному может выглядеть один и тот же заголовок на видео</p>
+        </div>
+        <div class="font-btns">
+          <button class="font-btn active" onclick="setFontDemo('vogue', this)">1. Неоклассика «Дом моды»</button>
+          <button class="font-btn" onclick="setFontDemo('ysl', this)">2. Глянец «Saint Laurent»</button>
+          <button class="font-btn" onclick="setFontDemo('museum', this)">3. Музейный курсив</button>
+        </div>
+      </div>
+      <div class="font-preview" id="fontPreview">
+        <div id="fpSub" style="font-size:14px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-light); margin-bottom:6px;">ТРИХОЛОГИЧЕСКИЙ АТЛАС</div>
+        <div id="fpMain" style="font-family:'Cormorant Garamond', Georgia, serif; font-size:36px; font-weight:700; line-height:1.1; color:#FFFFFF;">Почему уход за 18 000 ₽ не спасает длину без пилинга</div>
+      </div>
+    </div>
+
+    <h3 style="margin:24px 0 12px;">В · 3 готовые говорящие нарезки с музыкой из вашего интервью</h3>
     <div class="grid-3">
       <div class="reel-card">
         <video controls playsinline preload="metadata" src="assets/narezki/narezka_1_15_brendov.mp4"></video>
@@ -410,8 +468,8 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; colo
   </div>
 
   <div class="sec" id="product">
-    <h2>4. Воронка и живой прототип продукта до 5 000 ₽ (без съёмок в студии)</h2>
-    <p class="sub">Снимаем страх «у меня нет продукта для женщин, давайте отложим до весны»: на рынке уже продают текстовые схемы ухода за 4 500 ₽, а мы собрали интерактивный прототип под ваши 3 сегмента с готовым Уроком №1</p>
+    <h2>4. Воронка и линейка продуктов для женщин (без инфоцыганства и без съёмок в студии)</h2>
+    <p class="sub">На рынке уже продают текстовые схемы ухода за 4 500 ₽. Мы переводим вашу научную методологию в формат «Атлас / Протокол» для женщин из других городов, которым нужно защитить волосы, а не покупать случайные банки</p>
     <div class="funnel-grid">
       <div class="step-card">
         <span class="price">0 ₽ · Вход</span>
@@ -443,6 +501,13 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; colo
 
   <div class="sec" id="rules">
     <h2>5. Пять вариантов работы без долгих согласований (визуальные схемы)</h2>
+    <div class="salon-strip">
+      <img src="assets/salon/salon_plakat.webp" alt="Винтажный плакат салона">
+      <div>
+        <h3 style="color:var(--gold-light); margin-bottom:4px;">Как работает правило салона-музея</h3>
+        <p>Один раз фиксируем эталоны и табу, а дальше вы выбираете комфортный уровень участия - от «Светофора» до 15 минут в неделю</p>
+      </div>
+    </div>
     <p class="sub">Наглядно: как устроен каждый формат, сколько времени тратит Арина и как защищена ваша репутация</p>
 
     <div class="visual-grid">
@@ -608,6 +673,79 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; colo
       </tr>
     </table>
   </div>
+
+  <div class="sec" id="qa">
+    <h2>7. Ответы на ключевые вопросы продюсера и эксперта (по 3 варианта на каждый пункт)</h2>
+    <p class="sub">Чтобы на старте зафиксировать общие правила игры, сроки и бюджет без недомолвок</p>
+    <div class="qa-grid">
+      <div class="qa-card">
+        <span class="opt-num">Вопрос 1 · Согласования и темп</span>
+        <h3>Как не застрять на 7 дней на 2 каруселях</h3>
+        <ul>
+          <li><b>Вариант А (Светофор):</b> ленивые Trial Reels на не-подписчиков идут без согласований, карусели сверяются списком тезисов за 10 мин</li>
+          <li><b>Вариант Б (Конституция):</b> 1 раз оцифровываем вашу базу и табу - всё, что по канону, выходит в поток</li>
+          <li><b>Вариант В (В договоре):</b> прописываем окно 24–48 ч и соразмерный сдвиг сроков (решение эксперта и продюсера вместе)</li>
+        </ul>
+      </div>
+      <div class="qa-card">
+        <span class="opt-num">Вопрос 2 · Уникальность vs «яичный вид»</span>
+        <h3>Как мы отстраиваем вас от шаблонного ИИ</h3>
+        <ul>
+          <li><b>Вариант А (Эстетика салона):</b> визуал на базе вашего салона-музея и 4 музейных эпох вместо 3D-разрезов</li>
+          <li><b>Вариант Б (Живой голос):</b> говорящие нарезки ваших реальных выступлений (как 3 ролика выше)</li>
+          <li><b>Вариант В (Парадоксы и табу):</b> литературная редактура от вашего лица, без клише и канцелярита</li>
+        </ul>
+      </div>
+      <div class="qa-card">
+        <span class="opt-num">Вопрос 3 · Миссия и широкий продукт</span>
+        <h3>Как продавать женщинам без «белого плаща»</h3>
+        <ul>
+          <li><b>Вариант А («Несу знания дальше»):</b> формат просвещения и защиты женщин из других городов от вредных банок</li>
+          <li><b>Вариант Б («Атлас / Протокол»):</b> уровень академического издания магистра биохимии, а не «марафона»</li>
+          <li><b>Вариант В (Без съёмок):</b> сборка из уже существующих материалов + 20 минут голосовых пояснений</li>
+        </ul>
+      </div>
+      <div class="qa-card">
+        <span class="opt-num">Вопрос 4 · Финансы после старта (4+ месяц)</span>
+        <h3>Что происходит после 3 месяцев (150К + 100К + 100К)</h3>
+        <ul>
+          <li><b>Вариант А (Поддержка):</b> администрирование работающего конвейера от 50 000 ₽/мес (без разработки новых воронок)</li>
+          <li><b>Вариант Б (Передача «под ключ»):</b> через 90 дней отдаём Паспорт проекта, ботов и регламенты вашему оператору (техсвязка ~8–12 тыс. ₽/мес)</li>
+          <li><b>Вариант В (Масштабирование):</b> если всё летит, подключаем новые направления и площадки на согласованных условиях</li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </div>
+<script>
+function setFontDemo(mode, btn) {
+  document.querySelectorAll('.font-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const sub = document.getElementById('fpSub');
+  const main = document.getElementById('fpMain');
+  if (mode === 'vogue') {
+    sub.textContent = 'ТРИХОЛОГИЧЕСКИЙ АТЛАС';
+    main.style.fontFamily = "'Cormorant Garamond', Georgia, serif";
+    main.style.fontStyle = 'normal';
+    main.style.textTransform = 'none';
+    main.style.color = '#FFFFFF';
+    main.style.fontSize = '36px';
+  } else if (mode === 'ysl') {
+    sub.textContent = 'РАЗБОР ХИМИКА-ТРИХОЛОГА';
+    main.style.fontFamily = "'Oswald', Arial, sans-serif";
+    main.style.fontStyle = 'normal';
+    main.style.textTransform = 'uppercase';
+    main.style.color = '#FFE45E';
+    main.style.fontSize = '34px';
+  } else {
+    sub.textContent = 'Салон-музей «Бубикопф»';
+    main.style.fontFamily = "'Playfair Display', Georgia, serif";
+    main.style.fontStyle = 'italic';
+    main.style.textTransform = 'none';
+    main.style.color = '#F4F1EA';
+    main.style.fontSize = '33px';
+  }
+}
+</script>
 </body>
 </html>
