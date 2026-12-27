@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Арина Грибова · Демо-система B2C для встречи</title>
+<title>Арина Грибова · Штучная B2C-система для встречи</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,15 +16,27 @@
   --gold-light: #D2AD78;
   --card: #FFFFFF;
   --muted: #566B5D;
+  --line: rgba(176,141,87,0.35);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--emerald);
   font-family: 'Golos Text', Arial, sans-serif;
   line-height: 1.55;
 }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 36px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 24px 20px 72px; display: flex; flex-direction: column; gap: 32px; }
+.nav-pills {
+  display: flex; flex-wrap: wrap; gap: 8px; position: sticky; top: 10px; z-index: 50;
+  background: rgba(244,241,234,0.92); backdrop-filter: blur(8px);
+  padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line);
+}
+.nav-pills a {
+  text-decoration: none; color: var(--emerald); font-size: 13px; font-weight: 600;
+  padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid rgba(176,141,87,0.3);
+}
+.nav-pills a:hover { background: var(--emerald); color: var(--bg); }
 .hero {
   background: var(--emerald); color: var(--bg);
   border: 1.5px solid var(--gold); border-radius: 22px;
@@ -32,33 +44,37 @@ body {
 }
 .pill {
   align-self: flex-start; border: 1px solid var(--gold-light); color: var(--gold-light);
-  padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
 }
-h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; line-height: 1.1; }
-h1 { font-size: clamp(32px, 5vw, 48px); }
-h2 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 12px; }
-.hero p { color: #CBD5CE; max-width: 780px; font-size: 16px; }
+h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; line-height: 1.12; }
+h1 { font-size: clamp(30px, 4.8vw, 46px); }
+h2 { font-size: clamp(26px, 3.8vw, 35px); margin-bottom: 10px; }
+h3 { font-size: 22px; }
+.hero p { color: #CBD5CE; max-width: 820px; font-size: 16px; }
 .sec {
-  background: var(--card); border: 1px solid rgba(176,141,87,0.35);
+  background: var(--card); border: 1px solid var(--line);
   border-radius: 20px; padding: 28px 24px;
   box-shadow: 0 10px 28px rgba(18,42,27,0.05);
 }
-.sub { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 18px; }
+.compare-card { border-radius: 16px; padding: 20px; border: 1px solid var(--line); background: var(--bg); }
+.compare-card.bad { background: #FBF4F3; border-color: rgba(168,58,58,0.28); }
+.compare-card.good { background: #F2F7F3; border-color: rgba(30,61,41,0.35); }
+.compare-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; margin-top: 8px; }
 .reel-card {
   background: var(--bg); border: 1px solid rgba(176,141,87,0.4);
-  border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
 }
 .reel-card video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 9/16; object-fit: cover; }
-.reel-card h3 { font-size: 22px; color: var(--emerald); }
-details { background: #fff; border-radius: 10px; padding: 10px 12px; border: 1px solid rgba(18,42,27,0.12); font-size: 13.5px; }
-summary { cursor: pointer; font-weight: 600; color: var(--emerald); }
-details pre { white-space: pre-wrap; font-family: inherit; margin-top: 10px; color: #243C2C; line-height: 1.48; }
+.carousel-title { font-size: 24px; margin: 22px 0 8px; color: var(--emerald); }
 .carousel-strip {
-  display: flex; gap: 16px; overflow-x: auto; padding-bottom: 14px; scroll-snap-type: x mandatory;
+  display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory;
 }
-.carousel-strip img {
-  height: 440px; width: auto; border-radius: 14px;
+.carousel-strip img, .carousel-strip video {
+  height: 430px; width: auto; border-radius: 14px;
   border: 1.5px solid var(--gold); scroll-snap-align: start;
   box-shadow: 0 8px 20px rgba(18,42,27,0.1);
 }
@@ -69,37 +85,30 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 10px; col
 }
 .step-card.dark { background: var(--emerald); color: var(--bg); border-left-color: var(--gold-light); }
 .step-card.dark p, .step-card.dark li { color: #CBD5CE; }
-.price { font-size: 22px; font-weight: 800; color: var(--gold); }
+.price { font-size: 21px; font-weight: 800; color: var(--gold); }
 .step-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; }
 .btn {
   display: inline-block; align-self: flex-start; text-decoration: none;
   background: var(--gold); color: var(--emerald); font-weight: 700; font-size: 14px;
   padding: 10px 18px; border-radius: 10px; margin-top: auto;
 }
-.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 18px; }
-.compare-card { border-radius: 16px; padding: 20px; border: 1px solid rgba(176,141,87,0.35); background: var(--bg); }
-.compare-card.bad { background: #FBF4F3; border-color: rgba(168,58,58,0.28); }
-.compare-card.good { background: #F2F7F3; border-color: rgba(30,61,41,0.35); }
-.compare-card h3 { font-size: 22px; margin-bottom: 10px; }
-.compare-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14.5px; }
 .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
 .opt-card {
   background: var(--bg); border: 1px solid rgba(176,141,87,0.4);
   border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px;
 }
 .opt-num { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); }
-.opt-card h3 { font-size: 21px; }
 .opt-card p { font-size: 14.5px; color: #243C2C; }
 .guarantee-box {
   margin-top: 18px; background: var(--emerald); color: var(--bg);
   border: 1.5px solid var(--gold); border-radius: 16px; padding: 22px;
   display: flex; flex-direction: column; gap: 10px;
 }
-.guarantee-box p, .guarantee-box li { color: #CBD5CE; font-size: 15px; }
+.guarantee-box p { color: #CBD5CE; font-size: 15px; }
 .ysl-frame {
-  position: relative; aspect-ratio: 9/16; border-radius: 14px; overflow: hidden;
+  position: relative; aspect-ratio: 9/16; border-radius: 12px; overflow: hidden;
   background: #0D1410; border: 1.5px solid var(--gold);
-  display: flex; flex-direction: column; justify-content: space-between; padding: 18px 14px;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 16px 12px;
 }
 .ysl-frame img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.62;
@@ -107,16 +116,19 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 10px; col
 }
 .ysl-overlay { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
 .ysl-hook {
-  background: rgba(13,20,16,0.78); border-left: 3px solid var(--gold-light);
-  padding: 10px 12px; border-radius: 8px; color: #fff; font-size: 14px; font-weight: 700; line-height: 1.3;
+  background: rgba(13,20,16,0.8); border-left: 3px solid var(--gold-light);
+  padding: 9px 11px; border-radius: 8px; color: #fff; font-size: 13.5px; font-weight: 700; line-height: 1.3;
 }
 .ysl-subs { text-align: center; display: flex; flex-direction: column; gap: 4px; text-shadow: 0 2px 10px rgba(0,0,0,0.9); }
-.ysl-subs .w-sm { color: #FFFFFF; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
-.ysl-subs .w-xl { color: #E2BE84; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 27px; font-weight: 700; line-height: 1.05; text-transform: uppercase; }
+.ysl-subs .w-sm { color: #FFFFFF; font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.ysl-subs .w-xl { color: #E2BE84; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1.05; text-transform: uppercase; }
 .ysl-cta {
   align-self: center; background: var(--gold); color: var(--emerald);
-  padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+  padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
 }
+details { background: #fff; border-radius: 10px; padding: 9px 12px; border: 1px solid rgba(18,42,27,0.12); font-size: 13.5px; }
+summary { cursor: pointer; font-weight: 600; color: var(--emerald); }
+details pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; color: #243C2C; line-height: 1.45; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
 .data-table th, .data-table td { border-bottom: 1px solid rgba(18,42,27,0.12); padding: 10px 8px; text-align: left; }
 .data-table th { background: var(--bg); font-weight: 700; color: var(--emerald); }
@@ -124,47 +136,57 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 10px; col
 </head>
 <body>
 <div class="wrap">
+  <nav class="nav-pills">
+    <a href="#approach">1. Подход и До/После</a>
+    <a href="#carousels">2. Все 4 XL-карусели</a>
+    <a href="#reels">3. Все свежие Reels</a>
+    <a href="#product">4. Продукт до 5 000 ₽</a>
+    <a href="#rules">5. 5 вариантов без согласований</a>
+    <a href="#analytics">6. Аналитика</a>
+  </nav>
+
   <div class="hero">
-    <span class="pill">Трихологический кабинет Арины Грибовой · Встреча по запуску B2C</span>
+    <span class="pill">Трихологический кабинет Арины Грибовой · Встреча 28.12</span>
     <h1>Штучный бренд без ИИ-пластмассы и без бесконечных правок: как мы запускаем систему для женщин</h1>
-    <p>Маркетинг - это движок: мы сканируем рынок, забираем рабочие темы и триггеры, но заворачиваем их в мягкую, элегантную эстетику салона-музея «Бубикопф» и вашу химическую логику подбора ухода «не по бренду, а по составу и состоянию». Работаем как производственный движок в связке с продюсером: начинаем с одного направления на цифрах, а дальше готовы забирать реализацию остальных воронок</p>
+    <p>Маркетинг - это движок: мы сканируем рынок, забираем рабочие темы и триггеры, но заворачиваем их в мягкую, элегантную эстетику салона-музея «Бубикопф» и вашу химическую логику подбора ухода «не по бренду, а по составу и состоянию». Работаем как производственный движок в связке с продюсером: запускаем одно направление на цифрах, а дальше готовы забирать остальные воронки</p>
   </div>
 
-  <div class="sec">
-    <h2>Почему сейчас приходится править (и как мы убираем «топорный ИИ»)</h2>
-    <p class="sub">Мы полностью согласны с вашей позицией: в трихологии каждый второй постит одинаковые 3D-разрезы волоса, и это не даёт ни доверия, ни подписчиков. Первый месяц мы посвящаем калибровке вашего штучного стиля и базы методологии, чтобы дальше контент выходил быстрее, больше и качественнее</p>
+  <div class="sec" id="approach">
+    <h2>1. Почему раньше приходилось править (и как работает наша система)</h2>
+    <p class="sub">Мы полностью согласны с вашей позицией: в трихологии каждый второй постит грубые 3D-разрезы волоса, и это не даёт ни доверия, ни подписчиков. Без выстроенной системы под конкретного эксперта нейросеть всегда даёт штамповку - поэтому ИИ у нас работает скрыто под капотом, а снаружи остаётся ваш штучный голос</p>
+
     <div class="compare-grid">
       <div class="compare-card bad">
-        <h3>Как работает шаблонный подход (почему приходится править)</h3>
+        <h3>Шаблонный подход (почему приходится править)</h3>
         <ul>
-          <li>Смотрят 3-5 конкурентов «на ощущениях», без медианных охватов и цифр рынка</li>
-          <li>Грубые 3D-рендеры кожи и волоса в разрезе, «пластмассовая» визуальная подача</li>
-          <li>Сухие лекции с порога («Вода есть везде», «моральные страдания», «хумектанты» без перевода)</li>
-          <li>Нейросеть выдаёт усреднённую «логику», поэтому тексты скучные и как у всех</li>
+          <li>Смотрят 3-5 конкурентов «на ощущениях», без медианных охватов и цифр</li>
+          <li>Грубые 3D-рендеры кожи и волоса в разрезе, «пластмассовый» визуал</li>
+          <li>Канцелярит с порога («Вода есть везде», «моральные страдания», «хумектанты» без перевода)</li>
+          <li>Усреднённая логика нейросети без характера и личной позиции автора</li>
         </ul>
       </div>
       <div class="compare-card good">
-        <h3>Как работаем мы (рынок + ваша аутентичность)</h3>
+        <h3>Наша система (рынок + ваша аутентичность)</h3>
         <ul>
-          <li><b>Скан рынка на цифрах:</b> срез до 150 аккаунтов и аналитика вашего профиля через официальный Graph API - берём модные темы, боли и препараты, на которые реально реагируют женщины</li>
-          <li><b>Фундамент Арины:</b> транскрибируем ваши эфиры и голосовые, собираем Tone of Voice, Карту смыслов и список Табу</li>
-          <li><b>Литературная редактура и «нелогичность»:</b> нейросеть не пишет с первого раза хорошо. Мы вычитываем, чистим и закладываем ваш парадокс и отличное от толпы мнение - именно оно пробивает баннерную слепоту</li>
-          <li><b>Ваша уникальная сборка:</b> парикмахер + трихолог + магистр биохимии + кандидат искусствоведческих наук и антикварный салон-музей «Бубикопф» в мягкой журнальной эстетике</li>
+          <li><b>Скан рынка на цифрах:</b> срез до 150 аккаунтов и аналитика через официальный Graph API - берём модные темы, боли и препараты, на которые реально реагируют женщины</li>
+          <li><b>Фундамент Арины:</b> транскрибируем ваши эфиры и голосовые, собираем Tone of Voice, Карту смыслов и Табу</li>
+          <li><b>Литературная редактура и «нелогичность»:</b> мы вычитываем тексты и закладываем ваше отличное от толпы мнение - именно оно пробивает баннерную слепоту</li>
+          <li><b>Уникальная сборка:</b> трихолог + магистр биохимии + кандидат искусствоведческих наук + салон-музей «Бубикопф»</li>
         </ul>
       </div>
     </div>
 
-    <div class="card-soft" style="margin-top:14px; border:1.5px solid var(--gold); background:#FAF7F0;">
+    <div class="card-soft" style="border:1.5px solid var(--gold); background:#FAF7F0; border-radius:16px; padding:20px; margin-bottom:18px;">
       <span class="opt-num">Уже сделано до оплаты · Из расшифровки вашего 56-минутного интервью</span>
-      <h3 style="margin-top:4px;">Живые углы и ваш реальный голос (то, что не придумает ни один шаблонный маркетолог)</h3>
-      <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:14.5px; margin-top:6px;">
-        <li><b>Почему вы пришли в трихологию:</b> <i>«Мы с моими клиентками начали взрослеть... Эх, девки, если б мы с вами 10 лет назад знали то, что знаю я сейчас, мы бы сейчас сидели с другими волосами»</i> -> готовый триггер для женщин 35-55 лет</li>
-        <li><b>Анти-брендовая правда (пробивает баннерную слепоту):</b> <i>«15 брендам невыгодно решать проблему навсегда - заинтересована только сама женщина»</i> -> объясняет вашу химическую логику без скучных лекций</li>
-        <li><b>Этика мастера как «цирюльника-хирурга»:</b> отказать клиенту ради здоровья волос важнее, чем «заработать бабла» на пустой банке</li>
+      <h3 style="margin-top:4px;">Живые углы и ваш реальный голос</h3>
+      <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:14.5px; margin-top:8px;">
+        <li><b>Личная причина прийти в трихологию:</b> <i>«Мы с моими клиентками начали взрослеть... Эх, девки, если б мы с вами 10 лет назад знали то, что знаю я сейчас, мы бы сейчас сидели с другими волосами»</i></li>
+        <li><b>Анти-брендовая правда:</b> <i>«15 брендам невыгодно решать проблему седины навсегда - заинтересована только сама женщина»</i></li>
+        <li><b>Этика «цирюльника-хирурга»:</b> отказать клиенту ради здоровья волос важнее, чем продать лишнюю банку</li>
       </ul>
     </div>
 
-    <div class="compare-grid" style="margin-top:16px;">
+    <div class="compare-grid">
       <div class="compare-card bad">
         <h3>До · Текущая карусель («топорный ИИ»)</h3>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
@@ -173,93 +195,109 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 10px; col
         </div>
       </div>
       <div class="compare-card good">
-        <h3>После · Наш эталон (мягкая музейная эстетика)</h3>
+        <h3>После · Наш эталон (XL-типографика и музейная эстетика)</h3>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
-          <img src="assets/royal_carousel/royal_02.png" alt="После 1" style="width:100%; border-radius:10px; border:1px solid var(--gold);">
-          <img src="assets/belle_epoque_carousel/epoch_03.png" alt="После 2" style="width:100%; border-radius:10px; border:1px solid var(--gold);">
+          <img src="assets/sissi_carousel_xl/sissi_01.png" alt="После 1" style="width:100%; border-radius:10px; border:1px solid var(--gold);">
+          <img src="assets/chanel_carousel_xl/chanel_01.png" alt="После 2" style="width:100%; border-radius:10px; border:1px solid var(--gold);">
         </div>
-      </div>
-    </div>
-
-    <div class="grid-3" style="margin-top:16px;">
-      <div class="opt-card">
-        <span class="opt-num">Формат 1 · Говорящие Reels на месяц вперёд</span>
-        <h3>Нарезки из ваших выступлений в дорогом монтаже</h3>
-        <p>Только из 1 интервью уже выделено <b>8-10 готовых тезисов</b> (с 3-4 эфиров это пул на весь месяц вперёд). Монтаж с динамическими субтитрами разного размера (белый + золото/терракот в стиле модных домов), виральный заголовок по банку рынка и чёткий финал с призывом в воронку</p>
-      </div>
-      <div class="opt-card">
-        <span class="opt-num">Формат 2 · Ленивые эстетичные Reels</span>
-        <h3>Подсъёмы салона + визуальные вставки</h3>
-        <p>Не нужно постоянно снимать «говорящую голову». Берём ваши живые кадры работы с волосами, дополняем эстетичными вставками/отрисовками и короткими вкраплениями вас в кадре</p>
-      </div>
-      <div class="opt-card">
-        <span class="opt-num">Формат 3 · Штучные карусели эпох</span>
-        <h3>Антиквариат, история и стиль без «ИИ-пластмассы»</h3>
-        <p>Карусели в эстетике любой эпохи (Сисси, Шанель, Павлова, Египет) - мягко, дорого, достойно вашего статуса и салона-музея</p>
       </div>
     </div>
   </div>
 
-  <div class="sec">
-    <h2>1. Три готовых ленивых ролика (из ваших видео без титров и без говорящей головы)</h2>
-    <p class="sub">Нарезано 12 чистых 6-секундных подложек из ваших видео. Элегантная типографика в палитре салона-музея (Cormorant Garamond + Golos Text) и проверенные нейроописания на 1887-1907 знаков с кодовым словом ВОЛОСЫ</p>
+  <div class="sec" id="carousels">
+    <h2>2. Все 4 штучные карусели с правильными XL-шрифтами (по 12 слайдов)</h2>
+    <p class="sub">Мягкая, элегантная подача без грубых ИИ-разрезов: крупная читаемая типографика для телефона, выверенная композиция без наезда на лица и единая драматургия от исторического крючка к вашей трихологической логике</p>
+
+    <h3 class="carousel-title">А · Императрица Сисси (XIX век, королевский уход и плотность волос)</h3>
+    <div class="carousel-strip">
+      <img src="assets/sissi_carousel_xl/sissi_01.png" alt="Сисси 1">
+      <img src="assets/sissi_carousel_xl/sissi_02.png" alt="Сисси 2">
+      <img src="assets/sissi_carousel_xl/sissi_03.png" alt="Сисси 3">
+      <img src="assets/sissi_carousel_xl/sissi_04.png" alt="Сисси 4">
+      <img src="assets/sissi_carousel_xl/sissi_05.png" alt="Сисси 5">
+      <img src="assets/sissi_carousel_xl/sissi_06.png" alt="Сисси 6">
+      <img src="assets/sissi_carousel_xl/sissi_07.png" alt="Сисси 7">
+      <img src="assets/sissi_carousel_xl/sissi_08.png" alt="Сисси 8">
+      <img src="assets/sissi_carousel_xl/sissi_09.png" alt="Сисси 9">
+      <img src="assets/sissi_carousel_xl/sissi_10.png" alt="Сисси 10">
+      <img src="assets/sissi_carousel_xl/sissi_11.png" alt="Сисси 11">
+      <img src="assets/sissi_carousel_xl/sissi_12.png" alt="Сисси 12">
+    </div>
+
+    <h3 class="carousel-title">Б · Коко Шанель (1920-е ар-деко, стрижка и архитектура волоса)</h3>
+    <div class="carousel-strip">
+      <img src="assets/chanel_carousel_xl/chanel_01.png" alt="Шанель 1">
+      <img src="assets/chanel_carousel_xl/chanel_02.png" alt="Шанель 2">
+      <img src="assets/chanel_carousel_xl/chanel_03.png" alt="Шанель 3">
+      <img src="assets/chanel_carousel_xl/chanel_04.png" alt="Шанель 4">
+      <img src="assets/chanel_carousel_xl/chanel_05.png" alt="Шанель 5">
+      <img src="assets/chanel_carousel_xl/chanel_06.png" alt="Шанель 6">
+      <img src="assets/chanel_carousel_xl/chanel_07.png" alt="Шанель 7">
+      <img src="assets/chanel_carousel_xl/chanel_08.png" alt="Шанель 8">
+      <img src="assets/chanel_carousel_xl/chanel_09.png" alt="Шанель 9">
+      <img src="assets/chanel_carousel_xl/chanel_10.png" alt="Шанель 10">
+      <img src="assets/chanel_carousel_xl/chanel_11.png" alt="Шанель 11">
+      <img src="assets/chanel_carousel_xl/chanel_12.png" alt="Шанель 12">
+    </div>
+
+    <h3 class="carousel-title">В · Анна Павлова (Русский балет, мягкость и живой 4-й слайд)</h3>
+    <div class="carousel-strip">
+      <img src="assets/pavlova_carousel_xl/pavlova_01.png" alt="Павлова 1">
+      <img src="assets/pavlova_carousel_xl/pavlova_02.png" alt="Павлова 2">
+      <img src="assets/pavlova_carousel_xl/pavlova_03.png" alt="Павлова 3">
+      <video controls playsinline autoplay loop muted src="assets/pavlova_carousel_xl/pavlova_04.mp4"></video>
+      <img src="assets/pavlova_carousel_xl/pavlova_05.png" alt="Павлова 5">
+      <img src="assets/pavlova_carousel_xl/pavlova_06.png" alt="Павлова 6">
+      <img src="assets/pavlova_carousel_xl/pavlova_07.png" alt="Павлова 7">
+      <img src="assets/pavlova_carousel_xl/pavlova_08.png" alt="Павлова 8">
+      <img src="assets/pavlova_carousel_xl/pavlova_09.png" alt="Павлова 9">
+      <img src="assets/pavlova_carousel_xl/pavlova_10.png" alt="Павлова 10">
+      <img src="assets/pavlova_carousel_xl/pavlova_11.png" alt="Павлова 11">
+      <img src="assets/pavlova_carousel_xl/pavlova_12.png" alt="Павлова 12">
+    </div>
+
+    <h3 class="carousel-title">Г · Древний Египет (живые слайды 1 и 3 + 12 карточек)</h3>
+    <div class="carousel-strip">
+      <video controls playsinline autoplay loop muted src="assets/egypt_carousel_xl/egypt_01.mp4"></video>
+      <img src="assets/egypt_carousel_xl/egypt_02.png" alt="Египет 2">
+      <video controls playsinline autoplay loop muted src="assets/egypt_carousel_xl/egypt_03.mp4"></video>
+      <img src="assets/egypt_carousel_xl/egypt_04.png" alt="Египет 4">
+      <img src="assets/egypt_carousel_xl/egypt_05.png" alt="Египет 5">
+      <img src="assets/egypt_carousel_xl/egypt_06.png" alt="Египет 6">
+      <img src="assets/egypt_carousel_xl/egypt_07.png" alt="Египет 7">
+      <img src="assets/egypt_carousel_xl/egypt_08.png" alt="Египет 8">
+      <img src="assets/egypt_carousel_xl/egypt_09.png" alt="Египет 9">
+      <img src="assets/egypt_carousel_xl/egypt_10.png" alt="Египет 10">
+      <img src="assets/egypt_carousel_xl/egypt_11.png" alt="Египет 11">
+      <img src="assets/egypt_carousel_xl/egypt_12.png" alt="Египет 12">
+    </div>
+  </div>
+
+  <div class="sec" id="reels">
+    <h2>3. Все свежие Reels: стильные ленивые, журнальные 30 сек и нарезка выступлений</h2>
+    <p class="sub">Контент на целый месяц вперёд без необходимости каждый день ехать на студийную съёмку</p>
+
+    <h3 style="margin-bottom:12px;">А · 5 стильных ленивых Reels (бытовые сцены боли + ваш салон-музей)</h3>
     <div class="grid-3">
       <div class="reel-card">
-        <video controls playsinline preload="metadata" src="assets/reel_1_ready.mp4"></video>
-        <h3>Вариант 1 · Ошибка шампуня</h3>
-        <details><summary>Открыть нейроописание (1887 зн.)</summary><pre>Почему женщины с дорогим шампунем от выпадения ЛЫСЕЮТ ещё быстрее (и вот почему):
-
-1. Вчера на приёме клиентка принесла пакет банок на 18 тысяч рублей и с обидой сказала «Я же мою голову только дорогим шампунем от выпадения, почему пробор стал шире?». Пока вы верите этикетке, фолликулы задыхаются под слоем жира и силиконов. Шампунь находится на коже 60 секунд и умеет только очищать. Проникнуть вглубь луковицы он физически не способен
-
-2. Самая коварная ловушка - начать мыть голову реже ради спасения волос. Когда вы терпите четыре дня с грязной кожей, себум окисляется прямо в устьях фолликулов. Волосы из фазы покоя просто копятся на голове и при мытье выпадают пучком. Редкое мытьё лишь провоцирует воспаление и зуд кожи
-
-3. Ещё быстрее густоту добивают домашние жгучие маски с перцовкой, горчицей и луком. Ощущение тепла кажется признаком пользы, хотя на деле кожа получает микроожог вокруг ослабленной луковицы. После таких опытов к сезонному волосопаду добавляется реактивное шелушение. Кожа уплотняется для защиты, и новым тонким волоскам ещё сложнее пробиться наружу
-
-4. При этом 8 из 10 женщин годами меняют флаконы вместо проверки трёх простых зон: корней, кожи и длины. Разные типы проблем требуют разной химии в составе. То, что подходит жирной коже, на сухой усиливает ломкость и стянутость. Выбирать уход по чужим отзывам всё равно что пить таблетки наугад
-
-5. Чтобы понять причину, не нужно сразу скупать новую полку средств. Достаточно за 5 минут проверить корни, кожу головы и длину по трём тестам с приёма трихолога. Когда перед глазами появляется карта трёх зон, паника сразу уходит. Лишние траты на пустые баночки прекращаются в тот же день
-
-Бесконечная смена шампуней лишь маскирует сбой, пока фолликулы теряют ресурс. А вы знаете, какая из трёх зон сейчас тянет ваши волосы вниз?
-
-Все, кто писал мне ВОЛОСЫ, уже получили тест и карту своих зон за 5 минут, а ты?</pre></details>
+        <video controls playsinline preload="metadata" src="assets/stilnye_reels/reel_polotence_ready.mp4"></video>
+        <h3>Полотенце после душа</h3>
       </div>
       <div class="reel-card">
-        <video controls playsinline preload="metadata" src="assets/reel_2_ready.mp4"></video>
-        <h3>Вариант 2 · Анализы и ферритин</h3>
-        <details><summary>Открыть нейроописание (1907 зн.)</summary><pre>Волосы сыпятся ГОДАМИ, а анализы в поликлинике «идеальные» (вот что врачи не смотрят):
-
-1. Знакомая картина: вы приносите терапевту бланк с гемоглобином 124, слышите «Вы здоровы, пейте витаминки» и выходите со слезами. На следующий день в сливе снова клок волос, а пробор светится сильнее. Нормы лаборатории созданы для поиска тяжёлых болезней. Организм отдаёт ресурсы волосам в самую последнюю очередь
-
-2. Главный показатель, который редко проверяют по полису, называется ферритин. Это склад железа в тканях, и при цифре 15 вы уже чувствуете дикую усталость при хорошем гемоглобине. Для активного роста трихологи ориентируются на уровень ближе к весу тела. Пока склад пустой, луковица засыпает и сбрасывает волос раньше срока
-
-3. Вторая слепая зона - задержка реакции на стресс и болезни на 2-3 месяца. Вы могли переболеть вирусом или родить ещё зимой, а волосопад накроет только весной. Из-за этой паузы женщины винят новый фен, воду или краску и зря меняют уход. На деле фолликул просто отработал трёхмесячный цикл после сбоя
-
-4. Третья ошибка - скупать на маркетплейсах комплексы с биотином, цинком и селеном наугад. Избыток селена или витамина А сам запускает токсическое выпадение даже у здорового человека. Вместо густоты вы получаете нагрузку на организм и выброшенные 5-7 тысяч рублей. Любой актив должен закрывать подтверждённую нехватку
-
-5. Первый разумный шаг при затяжном выпадении - оценить состояние корней, кожи и самого стержня. За 5 минут дома можно пройти три теста, которые покажут, выпадает ли волос с луковицей или обламывается по длине. Разница между двумя сценариями полностью меняет план действий. Без точки А невозможно выстроить рабочий маршрут
-
-Когда в бланке всё хорошо, а хвост стал вдвое тоньше, причина просто спрятана глубже шаблонных цифр. Готовы проверить свои волосы за 5 минут?
-
-Поделись своим мнением под роликом и напиши ВОЛОСЫ, чтобы сразу забрать три теста трихолога</pre></details>
+        <video controls playsinline preload="metadata" src="assets/stilnye_reels/reel_sliv_ready.mp4"></video>
+        <h3>Волосы в сливе</h3>
       </div>
       <div class="reel-card">
-        <video controls playsinline preload="metadata" src="assets/reel_3_ready.mp4"></video>
-        <h3>Вариант 3 · Маски и составы</h3>
-        <details><summary>Открыть нейроописание (1891 зн.)</summary><pre>Говорю как трихолог-химик: ваши любимые маски на корни ДУШАТ новые волосы (проверь полку):
-
-1. Ко мне регулярно приходят женщины с жирными корнями и сухими кончиками, которые наносят питательную маску от самых ушей. Производители умалчивают, что тяжёлые силиконы и масла созданы только для мёртвой части стержня. На коже головы они смешиваются с себумом в плотную плёнку. Под ней устье фолликула воспаляется, и выпадение ускоряется
-
-2. Сразу после мытья волосы кажутся гладкими, но уже к вечеру голова выглядит несвежей и зудит. Через пару недель появляется мелкая перхоть, а на расчёске остаётся всё больше луковиц. Женщина пугается и мажет маску ещё гуще для укрепления корней. Полка забита дорогими банками, но объём уходит
-
-3. Как химик с двадцатилетним стажем я всегда смотрю на первые пять строчек состава. Формулы для восстановления длины категорически не подходят для живой кожи и её микробиома. Коже нужны мягкие ПАВы и регулярный кислотный пилинг раз в неделю для снятия ороговевшего слоя. Только чистая кожа способна принять активные сыворотки
-
-4. Отдельная беда - твёрдые органические шампуни и масла в чистом виде. Кокосовое или репейное масло внутрь фолликула не проникает, зато намертво склеивает чешуйки и собирает пыль. Смыть его с первого раза невозможно, приходится тереть голову сильнее и травмировать корни. В итоге вы теряете больше волос прямо в душе
-
-5. Чтобы навести порядок на полке, важно отделить проблему кожи головы от ломкости самого полотна. Сделать это можно дома за пять минут с помощью карты корней, кожи и длины. Когда вы знаете свой тип сбоя, 80% лишних банок улетают в мусорку. Простой верный порядок всегда побеждает случайную косметику
-
-Один неверный шаг с масками месяцами тормозит рост новых волос. Уверены, что ваш домашний уход не вредит корням прямо сейчас?
-
-Повторяем за мной под этим рилс: ВОЛОСЫ, и забирайте карту проверки трёх зон за 5 минут</pre></details>
+        <video controls playsinline preload="metadata" src="assets/stilnye_reels/reel_rezinka_ready.mp4"></video>
+        <h3>Тугая резинка и пробор</h3>
+      </div>
+      <div class="reel-card">
+        <video controls playsinline preload="metadata" src="assets/stilnye_reels/reel_18k_strochka_ready.mp4"></video>
+        <h3>Уход на 18 000 ₽ и одна строчка</h3>
+      </div>
+      <div class="reel-card">
+        <video controls playsinline preload="metadata" src="assets/stilnye_reels/reel_podushka_pesnya_ready.mp4"></video>
+        <h3>Волосы на подушке</h3>
       </div>
       <div class="reel-card">
         <div class="ysl-frame">
@@ -274,46 +312,31 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 10px; col
             <div class="ysl-cta">ВОЛОСЫ -> тест за 5 минут</div>
           </div>
         </div>
-        <h3>Макет нарезки · «15 брендов и седина»</h3>
-        <details><summary>Как собирается из выступления (без съёмок)</summary><pre>Источник: открытое 56-минутное интервью Арины (фрагмент про Procter &amp; Gamble и 15 брендов краски).
+        <h3>Макет говорящей нарезки · «15 брендов»</h3>
+        <details><summary>Пул из ваших выступлений на месяц</summary><pre>Только из 1 открытого 56-минутного интервью уже выделено 8-10 таких тезисов. Из 3-4 эфиров/семинаров собирается запас говорящих Reels на целый месяц вперёд - с динамическими субтитрами разного размера (белый + золото/терракот) и призывом в воронку.</pre></details>
+      </div>
+    </div>
 
-Монтаж в эстетике модных домов (Saint Laurent):
-- Динамические субтитры разной величины (белые + золотой/терракотовый акцент на ключевом слове)
-- Сильный виральный хук на обложке
-- Финальный переход на кодовое слово ВОЛОСЫ (вход в воронку)
-
-Из 1 интервью уже выделено 8-10 таких фрагментов; из 3-4 эфиров собирается пул говорящих Reels на целый месяц вперёд.</pre></details>
+    <h3 style="margin:24px 0 12px;">Б · 3 журнально-винтажных Reels (30 секунд, эстетика дома моды)</h3>
+    <div class="grid-3">
+      <div class="reel-card">
+        <video controls playsinline preload="metadata" src="assets/reels_3_styles/reel_dom_mody_30s.mp4"></video>
+        <h3>Дом моды (30 сек)</h3>
+      </div>
+      <div class="reel-card">
+        <video controls playsinline preload="metadata" src="assets/reels_3_styles/reel_retro_syemka_30s.mp4"></video>
+        <h3>Ретро-съёмка (30 сек)</h3>
+      </div>
+      <div class="reel-card">
+        <video controls playsinline preload="metadata" src="assets/reels_3_styles/reel_vintazh_30s.mp4"></video>
+        <h3>Винтаж (30 сек)</h3>
       </div>
     </div>
   </div>
 
-  <div class="sec">
-    <h2>2. Визуальные концепции каруселей (без ИИ-штамповки, уровень дома моды и музея)</h2>
-    <p class="sub">На встрече можно показать 2 готовых визуальных направления под статус Арины (тексты адаптируем под её распаковку и живую ассоциацию для современных женщин):</p>
-
-    <h3 style="font-size:24px; margin:16px 0 8px;">Направление А · «Царское золото и Chanel» (живая мерцающая обложка + 7 живописных слайдов)</h3>
-    <div class="carousel-strip">
-      <video controls playsinline autoplay loop muted style="height:440px; border-radius:14px; border:1.5px solid var(--gold); scroll-snap-align:start;" src="assets/royal_carousel/royal_01_live.mp4"></video>
-      <img src="assets/royal_carousel/royal_02.png" alt="Слайд 2">
-      <img src="assets/royal_carousel/royal_03.png" alt="Слайд 3">
-      <img src="assets/royal_carousel/royal_04.png" alt="Слайд 4">
-      <img src="assets/royal_carousel/royal_05.png" alt="Слайд 5">
-      <img src="assets/royal_carousel/royal_06.png" alt="Слайд 6">
-      <img src="assets/royal_carousel/royal_07.png" alt="Слайд 7">
-    </div>
-
-    <h3 style="font-size:24px; margin:24px 0 8px;">Направление Б · «Изумрудный будуар, перо и ювелирная структура Фаберже»</h3>
-    <div class="carousel-strip">
-      <img src="assets/belle_epoque_carousel/epoch_02.png" alt="Будуар перо">
-      <img src="assets/belle_epoque_carousel/epoch_03.png" alt="Фаберже структура волоса">
-      <img src="assets/belle_epoque_carousel/epoch_04.png" alt="Шёлк перо">
-      <img src="assets/belle_epoque_carousel/epoch_05.png" alt="Финал АТЛАСЪ">
-    </div>
-  </div>
-
-  <div class="sec">
-    <h2>3. Воронка и продуктовая линейка (путь клиентки без участия Арины)</h2>
-    <p class="sub">Женщина не знает, что с её волосами (перхоть, диффузное выпадение, истончение или ломкость), к врачу не ходит и скупает случайные банки. Наша линейка проводит её от бесплатного теста к системе ухода</p>
+  <div class="sec" id="product">
+    <h2>4. Воронка и живой прототип продукта до 5 000 ₽ (без съёмок в студии)</h2>
+    <p class="sub">Снимаем страх «у меня нет продукта для женщин, давайте отложим до весны»: на рынке уже продают текстовые схемы ухода за 4 500 ₽, а мы собрали интерактивный прототип под ваши 3 сегмента с готовым Уроком №1</p>
     <div class="funnel-grid">
       <div class="step-card">
         <span class="price">0 ₽ · Вход</span>
@@ -321,97 +344,94 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 10px; col
         <ul>
           <li>Кодовое слово <b>ВОЛОСЫ</b> в комментариях -> бот сразу выдаёт тест</li>
           <li>3 быстрые проверки с приёма: корень, кожа головы и длина</li>
-          <li>Женщина впервые видит, где именно у неё сбой, и не делает хуже</li>
         </ul>
         <a class="btn" href="https://kursk-24.github.io/gribova-strategiya/volosy/" target="_blank">Открыть живой тест →</a>
       </div>
       <div class="step-card">
         <span class="price">3 900 – 4 900 ₽ · Ступень 1</span>
-        <h3>Интерактивный «Атлас идеального ухода» (без новых съёмок)</h3>
+        <h3>Интерактивный «Атлас идеального ухода»</h3>
         <ul>
-          <li>Собирается из ваших готовых материалов и 20 минут голосовых пояснений под 3 сегмента женщин</li>
-          <li>Красивый веб-формат вместо сухого PDF (на рынке за такие схемы уже берут 4 500 ₽)</li>
-          <li>Урок №1 уже прописан по вашей методологии как живой образец</li>
+          <li>Собирается из ваших материалов и 20 минут голосовых пояснений</li>
+          <li>Внутри уже прописан Урок №1 по вашей методологии</li>
         </ul>
         <a class="btn" href="mini-kurs.html">Открыть прототип мини-курса →</a>
       </div>
       <div class="step-card dark">
         <span class="price">9 900 – 14 900 ₽ · Ступень 2</span>
-        <h3>Расширенный практикум «Сама себе трихологический кабинет»</h3>
+        <h3>Практикум «Сама себе трихологический кабинет»</h3>
         <ul>
-          <li>Упаковывается один раз на базе ваших эфиров и пособий, без постоянного ведения</li>
-          <li>Чтение этикеток (ПАВы, кислоты, липиды, ККМ) + разбор анализов (ферритин, ТТГ, витамин D)</li>
-          <li>Личная обратная связь или разбор куратора только на верхнем тарифе</li>
+          <li>Упаковывается 1 раз на базе ваших эфиров и пособий</li>
+          <li>Чтение этикеток (ПАВы, кислоты, липиды, ККМ) + разбор анализов</li>
         </ul>
       </div>
     </div>
   </div>
 
-  <div class="sec">
-    <h2>4. Пять вариантов работы без долгих согласований (выбираете удобный уровень контроля)</h2>
-    <p class="sub">Вам не нужно вычитывать каждую единицу контента. Выберите формат, при котором ваша репутация и вкус на 100% защищены, а поток не встаёт</p>
+  <div class="sec" id="rules">
+    <h2>5. Пять вариантов работы без долгих согласований</h2>
+    <p class="sub">Выберите комфортный уровень контроля, чтобы ваша репутация была на 100% защищена, а выпуск не вставал</p>
     <div class="options-grid">
       <div class="opt-card">
         <span class="opt-num">Вариант 1</span>
         <h3>«Светофор по уровню риска»</h3>
-        <p><b>Зелёный поток (без согласования):</b> ленивые рилсы в Trial Reels (их видят только незнакомые люди, подписчики и коллеги не видят). <b>Жёлтый (10 мин/нед):</b> карусели проверяете списком «голого текста» до дизайна. <b>Красный:</b> только прямые продажи и новые тезисы</p>
+        <p><b>Зелёный (без согласования):</b> ленивые рилсы в Trial Reels (подписчики и коллеги их не видят). <b>Жёлтый (10 мин/нед):</b> карусели списком «голого текста» до дизайна. <b>Красный:</b> только продажи и новые тезисы</p>
       </div>
       <div class="opt-card">
         <span class="opt-num">Вариант 2</span>
-        <h3>«Утверждаем Конституцию, а не каждый пост»</h3>
-        <p>Один раз собираем единую базу вашей методологии (из видео, уроков и эфиров), список запрещённых слов/подходов и 2–3 эталонных стиля. Всё, что сделано строго по этим правилам, выходит в эфир без ежедневных правок</p>
+        <h3>«Конституция вместо каждого поста»</h3>
+        <p>Один раз оцифровываем базу вашей методологии, табу и 2-3 эталонных стиля. Всё, что собрано строго по этим правилам, выходит без ежедневных правок</p>
       </div>
       <div class="opt-card">
         <span class="opt-num">Вариант 3</span>
-        <h3>«Тест цифрами вместо споров о вкусах»</h3>
-        <p>Вместо 2 часов обсуждения заголовка мы запускаем 3 варианта в пробный режим (Trial Reels). Официальная аналитика Graph API (сохранения, досмотры, кодовые слова) сама показывает победителя, которого мы масштабируем</p>
+        <h3>«Тест цифрами в Trial Reels»</h3>
+        <p>Не спорим 2 часа о заголовке: пускаем 3 варианта на холодную аудиторию, а аналитика Graph API показывает победителя</p>
       </div>
       <div class="opt-card">
         <span class="opt-num">Вариант 4</span>
-        <h3>«Согласование в 3 клика + правило 24 часов»</h3>
-        <p>Раз в неделю присылаем готовую пачку карточек: «Ок / Убрать / Голосовая правка за 10 секунд». Если за 24–48 часов нет «стопа», материал уходит в очередь строго в рамках утверждённых табу</p>
+        <h3>«Согласование в 3 клика + 24 часа»</h3>
+        <p>Раз в неделю пачка карточек: «Ок / Убрать / Голосовая правка». Если за 24-48 часов нет «стопа», материал уходит в очередь в рамках утверждённых табу</p>
       </div>
       <div class="opt-card">
         <span class="opt-num">Вариант 5</span>
-        <h3>«Режим 15 минут в неделю + старт с одного направления»</h3>
-        <p>От вас раз в неделю одно голосовое с интересным случаем с приёма и сырые кадры работы. Вся упаковка на нас. По пятницам вы смотрите не черновики, а одну таблицу цифр по первому направлению</p>
+        <h3>«Режим 15 минут в неделю»</h3>
+        <p>От вас раз в неделю голосовое с приёма и сырые кадры. По пятницам смотрите не черновики, а отчёт с цифрами по первому направлению</p>
       </div>
     </div>
 
     <div class="guarantee-box">
-      <h3 style="font-size:26px; color:var(--gold-light);">Гарантия для продюсера и план старта до Нового года</h3>
-      <p><b>Оценка по результату, а не по календарю:</b> мы не включаем «счётчик 3 месяцев впустую», если согласования затянулись. Этап оценивается по факту выпущенного пула, запущенных воронок и первого среза цифр (при задержке вводных сроки этапа соразмерно сдвигаются)</p>
-      <p><b>Почему выгодно начать сейчас (до НГ):</b> за оставшиеся дни декабря мы собираем стартовый пул ленивых рилсов и каруселей, чтобы уже в первую неделю января забрать первые охваты и кодовые слова, а не тратить январь на раскачку</p>
+      <h3 style="font-size:26px; color:var(--gold-light);">Гарантия для продюсера и старт до Нового года</h3>
+      <p><b>Оценка по результату, а не по календарю:</b> мы не сжигаем 3 месяца впустую, если согласования затянулись. Этап оценивается по факту выпущенного пула, запущенных воронок и первого среза цифр (при задержке вводных сроки соразмерно сдвигаются)</p>
+      <p><b>Зачем начинать до НГ:</b> за оставшиеся дни декабря мы собираем базу материалов и стартовый пул контента, чтобы в первую неделю января сразу забрать охваты и кодовые слова</p>
     </div>
   </div>
 
-  <div class="sec">
-    <h2>5. Аналитика на цифрах вместо «ощущений» (как мы оцениваем результат)</h2>
-    <p class="sub">Раньше смотрели 3-5 конкурентов «на глаз». Сейчас мы подключаем официальный вход Meta (Graph API - бесплатно, без передачи пароля) и видим то, что недоступно со стороны: сохранения, репосты, подписки с поста и среднее время просмотра. Уже на старте по вашему аккаунту (55K подписчиков) виден разброс: личная история набрала 3 056 просмотров против 797 у анонса курса (в 3,8 раза выше)</p>
+  <div class="sec" id="analytics">
+    <h2>6. Аналитика на цифрах вместо «ощущений» (Graph API Meta)</h2>
+    <p class="sub">Подключаем официальный ключ Meta (бесплатно, без передачи пароля) и видим сохранения, репосты, подписки с поста и удержание. Уже по вашему аккаунту (55K) виден контраст: личная история дала 3 056 просмотров против 797 у анонса курса (в 3,8 раза выше)</p>
     <table class="data-table">
       <tr>
         <th>Формат / Гипотеза</th>
-        <th>Просмотры (ориентир)</th>
+        <th>Просмотры (факт / ориентир)</th>
         <th>Главная метрика роста</th>
-        <th>Зачем смотрим</th>
+        <th>Решение</th>
       </tr>
       <tr>
-        <td><b>Личная история / позиция</b> (пример из ленты @arisha.gennadevna)</td>
-        <td>3 056 (против ~1 000 медианы)</td>
+        <td><b>Личная история / позиция</b> (@arisha.gennadevna)</td>
+        <td>3 056 (при медиане ~1 000)</td>
         <td>Сохранения и репосты на 1 000 охвата</td>
-        <td>Показывает, какие углы Арины пробивают баннерную слепоту</td>
+        <td>Масштабируем авторские углы</td>
       </tr>
       <tr>
-        <td><b>Прямой анонс курса</b> (пример из ленты)</td>
+        <td><b>Прямой анонс курса</b> (лента)</td>
         <td>797</td>
         <td>Конверсия в кодовое слово</td>
-        <td>Подтверждает, что в лоб без прогрева и боли охваты падают</td>
+        <td>Убираем продажи в лоб без прогрева</td>
       </tr>
       <tr>
         <td><b>Trial Reels (пробный режим)</b></td>
-        <td>Относительно медианы за 48 часов</td>
+        <td>Оценка к медиане через 48 часов</td>
         <td>Комменты <b>ВОЛОСЫ</b> на 1 000 просмотров</td>
-        <td>Выбирает победителей на холодной аудитории без засорения профиля</td>
+        <td>Победители уходят в основной профиль</td>
       </tr>
     </table>
   </div>
