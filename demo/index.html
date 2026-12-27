@@ -132,6 +132,81 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; colo
 .data-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
 .data-table th, .data-table td { border-bottom: 1px solid rgba(18,42,27,0.12); padding: 10px 8px; text-align: left; }
 .data-table th { background: var(--bg); font-weight: 700; color: var(--emerald); }
+
+/* Визуальные схемы для 5 вариантов работы */
+.visual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+.vis-card {
+  background: var(--bg); border: 1.5px solid rgba(176,141,87,0.45);
+  border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+}
+.vis-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.vis-badge {
+  background: var(--emerald); color: var(--gold-light); font-size: 11.5px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.vis-time { font-size: 12.5px; font-weight: 700; color: var(--gold); }
+
+/* Светофор */
+.traffic { display: flex; flex-direction: column; gap: 8px; }
+.tf-row {
+  display: flex; align-items: center; gap: 12px; background: #fff;
+  padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(18,42,27,0.08);
+}
+.tf-lamp { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 3px rgba(0,0,0,0.06); }
+.tf-green { background: #2E8B57; }
+.tf-yellow { background: #E0A82E; }
+.tf-red { background: #C84B31; }
+.tf-text b { display: block; font-size: 13.5px; color: var(--emerald); }
+.tf-text span { font-size: 12.5px; color: var(--muted); }
+
+/* Схема-поток */
+.flow-steps { display: flex; flex-direction: column; gap: 6px; }
+.flow-box {
+  background: #fff; border-left: 4px solid var(--gold); padding: 9px 12px;
+  border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--emerald);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.flow-arrow { text-align: center; color: var(--gold); font-weight: 800; font-size: 14px; line-height: 1; }
+
+/* Мини-интерфейс 3 клика */
+.tinder-mock {
+  background: #fff; border: 1px solid rgba(18,42,27,0.12); border-radius: 12px;
+  padding: 12px; display: flex; flex-direction: column; gap: 10px;
+}
+.tinder-preview {
+  background: var(--emerald); color: var(--bg); border-radius: 8px; padding: 10px;
+  font-size: 12.5px; line-height: 1.4;
+}
+.tinder-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.t-btn {
+  text-align: center; padding: 7px 4px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+}
+.t-ok { background: #E6F4EA; color: #1E6B3A; }
+.t-no { background: #FCE8E6; color: #A5281B; }
+.t-voice { background: #FEF7E0; color: #8A6100; }
+
+/* Неделя 15 минут */
+.week-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.week-col {
+  background: #fff; border-radius: 10px; padding: 10px 8px; text-align: center;
+  border: 1px solid rgba(18,42,27,0.08);
+}
+.week-col b { display: block; font-size: 12px; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+.week-col span { font-size: 12px; color: var(--emerald); font-weight: 600; display: block; line-height: 1.3; }
+
+/* Таймлайн для продюсера */
+.sprint-visual {
+  display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: center;
+  margin-top: 10px;
+}
+.sp-node {
+  background: rgba(255,255,255,0.08); border: 1px solid var(--gold); border-radius: 12px;
+  padding: 12px; text-align: center;
+}
+.sp-node b { display: block; color: var(--gold-light); font-size: 13px; margin-bottom: 4px; }
+.sp-node span { color: #CBD5CE; font-size: 12.5px; }
+.sp-arr { color: var(--gold-light); font-weight: 800; font-size: 18px; }
+@media (max-width: 720px) { .sprint-visual { grid-template-columns: 1fr; } .sp-arr { transform: rotate(90deg); text-align: center; } }
 </style>
 </head>
 <body>
@@ -299,22 +374,6 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; colo
         <video controls playsinline preload="metadata" src="assets/stilnye_reels/reel_podushka_pesnya_ready.mp4"></video>
         <h3>Волосы на подушке</h3>
       </div>
-      <div class="reel-card">
-        <div class="ysl-frame">
-          <img src="assets/arina_scena.jpg" alt="Арина на сцене">
-          <div class="ysl-overlay">
-            <div class="ysl-hook">Пятнадцати брендам НЕВЫГОДНО чтобы ваша седина исчезла (правда химика о краске):</div>
-            <div class="ysl-subs">
-              <span class="w-sm">потому что 15 брендов ждёт</span>
-              <span class="w-xl">РАЗОРЕНИЕ</span>
-              <span class="w-sm">заинтересована только сама женщина</span>
-            </div>
-            <div class="ysl-cta">ВОЛОСЫ -> тест за 5 минут</div>
-          </div>
-        </div>
-        <h3>Макет говорящей нарезки · «15 брендов»</h3>
-        <details><summary>Пул из ваших выступлений на месяц</summary><pre>Только из 1 открытого 56-минутного интервью уже выделено 8-10 таких тезисов. Из 3-4 эфиров/семинаров собирается запас говорящих Reels на целый месяц вперёд - с динамическими субтитрами разного размера (белый + золото/терракот) и призывом в воронку.</pre></details>
-      </div>
     </div>
 
     <h3 style="margin:24px 0 12px;">Б · 3 журнально-винтажных Reels (30 секунд, эстетика дома моды)</h3>
@@ -349,12 +408,11 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; colo
       </div>
       <div class="step-card">
         <span class="price">3 900 – 4 900 ₽ · Ступень 1</span>
-        <h3>Интерактивный «Атлас идеального ухода»</h3>
+        <h3>Мини-продукт для женщин (без съёмок в студии)</h3>
         <ul>
-          <li>Собирается из ваших материалов и 20 минут голосовых пояснений</li>
-          <li>Внутри уже прописан Урок №1 по вашей методологии</li>
+          <li>Собирается на базе ваших протоколов под 3 сегмента женщин</li>
+          <li>Формат и тексты утверждаются в диалоге с вами до запуска</li>
         </ul>
-        <a class="btn" href="mini-kurs.html">Открыть прототип мини-курса →</a>
       </div>
       <div class="step-card dark">
         <span class="price">9 900 – 14 900 ₽ · Ступень 2</span>
@@ -368,40 +426,139 @@ details pre { white-space: pre-wrap; font-family: inherit; margin-top: 8px; colo
   </div>
 
   <div class="sec" id="rules">
-    <h2>5. Пять вариантов работы без долгих согласований</h2>
-    <p class="sub">Выберите комфортный уровень контроля, чтобы ваша репутация была на 100% защищена, а выпуск не вставал</p>
-    <div class="options-grid">
-      <div class="opt-card">
-        <span class="opt-num">Вариант 1</span>
-        <h3>«Светофор по уровню риска»</h3>
-        <p><b>Зелёный (без согласования):</b> ленивые рилсы в Trial Reels (подписчики и коллеги их не видят). <b>Жёлтый (10 мин/нед):</b> карусели списком «голого текста» до дизайна. <b>Красный:</b> только продажи и новые тезисы</p>
+    <h2>5. Пять вариантов работы без долгих согласований (визуальные схемы)</h2>
+    <p class="sub">Наглядно: как устроен каждый формат, сколько времени тратит Арина и как защищена ваша репутация</p>
+
+    <div class="visual-grid">
+      <div class="vis-card">
+        <div class="vis-head">
+          <span class="vis-badge">Вариант 1 · Светофор</span>
+          <span class="vis-time">~10 мин/нед</span>
+        </div>
+        <h3>Разделение потоков по уровню риска</h3>
+        <div class="traffic">
+          <div class="tf-row">
+            <div class="tf-lamp tf-green"></div>
+            <div class="tf-text">
+              <b>Зелёный · Без согласования</b>
+              <span>Ленивые Reels в Trial Reels (видят только незнакомые люди, подписчики и коллеги не видят)</span>
+            </div>
+          </div>
+          <div class="tf-row">
+            <div class="tf-lamp tf-yellow"></div>
+            <div class="tf-text">
+              <b>Жёлтый · Быстрая сверка (10 мин)</b>
+              <span>Карусели: проверяете только список тезисов до вёрстки</span>
+            </div>
+          </div>
+          <div class="tf-row">
+            <div class="tf-lamp tf-red"></div>
+            <div class="tf-text">
+              <b>Красный · Полное «да»</b>
+              <span>Продающие посты, запуски и новые смыслы</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="opt-card">
-        <span class="opt-num">Вариант 2</span>
-        <h3>«Конституция вместо каждого поста»</h3>
-        <p>Один раз оцифровываем базу вашей методологии, табу и 2-3 эталонных стиля. Всё, что собрано строго по этим правилам, выходит без ежедневных правок</p>
+
+      <div class="vis-card">
+        <div class="vis-head">
+          <span class="vis-badge">Вариант 2 · Конституция</span>
+          <span class="vis-time">1 раз на старте</span>
+        </div>
+        <h3>Согласуем правила игры, а не каждый пост</h3>
+        <div class="flow-steps">
+          <div class="flow-box"><span>1. База из ваших эфиров и уроков</span><span>→</span></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box"><span>2. Список жёстких табу и стоп-слов</span><span>→</span></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box"><span>3. Утверждённые 2–3 эталона стиля</span><span>→</span></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box" style="background:var(--emerald); color:var(--bg);"><span>Выход в эфир строго по канону без правок</span><span>✓</span></div>
+        </div>
       </div>
-      <div class="opt-card">
-        <span class="opt-num">Вариант 3</span>
-        <h3>«Тест цифрами в Trial Reels»</h3>
-        <p>Не спорим 2 часа о заголовке: пускаем 3 варианта на холодную аудиторию, а аналитика Graph API показывает победителя</p>
+
+      <div class="vis-card">
+        <div class="vis-head">
+          <span class="vis-badge">Вариант 3 · Тест цифрами</span>
+          <span class="vis-time">0 споров</span>
+        </div>
+        <h3>Вместо 2 часов споров о заголовке</h3>
+        <div class="flow-steps">
+          <div class="flow-box"><span>3 варианта хука уходят в Trial Reels</span><span>3x</span></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box"><span>Холодная аудитория (профиль чист)</span><span>48 ч</span></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box"><span>Graph API: сохранения + комменты ВОЛОСЫ</span><span>📊</span></div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box" style="background:var(--emerald); color:var(--bg);"><span>Победитель идёт в профиль и масштаб</span><span>★</span></div>
+        </div>
       </div>
-      <div class="opt-card">
-        <span class="opt-num">Вариант 4</span>
-        <h3>«Согласование в 3 клика + 24 часа»</h3>
-        <p>Раз в неделю пачка карточек: «Ок / Убрать / Голосовая правка». Если за 24-48 часов нет «стопа», материал уходит в очередь в рамках утверждённых табу</p>
+
+      <div class="vis-card">
+        <div class="vis-head">
+          <span class="vis-badge">Вариант 4 · 3 клика + 24ч</span>
+          <span class="vis-time">5 мин в день</span>
+        </div>
+        <h3>Карточки в Telegram вместо простыней</h3>
+        <div class="tinder-mock">
+          <div class="tinder-preview">
+            <b>Карточка #12 · Карусель «Шанель»</b><br>
+            Тема: Почему уход за 18К не работает без пилинга...
+          </div>
+          <div class="tinder-btns">
+            <div class="t-btn t-ok">✓ В очередь</div>
+            <div class="t-btn t-no">✕ Убрать</div>
+            <div class="t-btn t-voice">🎤 Правка</div>
+          </div>
+          <div style="font-size:12px; color:var(--muted); text-align:center;">
+            Правило 24ч: если нет «стопа», уходит в выпуск в рамках табу
+          </div>
+        </div>
       </div>
-      <div class="opt-card">
-        <span class="opt-num">Вариант 5</span>
-        <h3>«Режим 15 минут в неделю»</h3>
-        <p>От вас раз в неделю голосовое с приёма и сырые кадры. По пятницам смотрите не черновики, а отчёт с цифрами по первому направлению</p>
+
+      <div class="vis-card">
+        <div class="vis-head">
+          <span class="vis-badge">Вариант 5 · 15 мин в неделю</span>
+          <span class="vis-time">1 созвон/голосовое</span>
+        </div>
+        <h3>Старт с одного направления без рутины</h3>
+        <div class="week-bar">
+          <div class="week-col">
+            <b>Пн · Вы</b>
+            <span>15 мин голосовое с приёма + сырые кадры</span>
+          </div>
+          <div class="week-col">
+            <b>Вт–Чт · Мы</b>
+            <span>Тексты, монтаж, вёрстка и выпуск</span>
+          </div>
+          <div class="week-col">
+            <b>Пт · Итог</b>
+            <span>1 таблица цифр вместо 20 черновиков</span>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="guarantee-box">
-      <h3 style="font-size:26px; color:var(--gold-light);">Гарантия для продюсера и старт до Нового года</h3>
-      <p><b>Оценка по результату, а не по календарю:</b> мы не сжигаем 3 месяца впустую, если согласования затянулись. Этап оценивается по факту выпущенного пула, запущенных воронок и первого среза цифр (при задержке вводных сроки соразмерно сдвигаются)</p>
-      <p><b>Зачем начинать до НГ:</b> за оставшиеся дни декабря мы собираем базу материалов и стартовый пул контента, чтобы в первую неделю января сразу забрать охваты и кодовые слова</p>
+      <h3 style="font-size:26px; color:var(--gold-light);">Как устроены этапы для продюсера (оценка по результату, а не по календарю)</h3>
+      <p>Мы не включаем счётчик «прошло 3 месяца - до свидания», если согласования затянулись. Этап закрывается только по факту результата</p>
+      <div class="sprint-visual">
+        <div class="sp-node">
+          <b>Этап 1 · Сборка до НГ</b>
+          <span>База смыслов + табу + стартовый пул контента</span>
+        </div>
+        <div class="sp-arr">→</div>
+        <div class="sp-node">
+          <b>Пауза при задержке</b>
+          <span>Если вводные встали на стороне эксперта, таймер сдвигается</span>
+        </div>
+        <div class="sp-arr">→</div>
+        <div class="sp-node">
+          <b>Срез результата</b>
+          <span>Выпущенный пул + работающая воронка + первые цифры</span>
+        </div>
+      </div>
     </div>
   </div>
 
