@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Протокол идеального ухода · Прототип мини-продукта Арины Грибовой (до 5 000 ₽)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EA;
+  --emerald: #122A1B;
+  --emerald-soft: #1E3D29;
+  --gold: #B08D57;
+  --gold-light: #D2AD78;
+  --card: #FFFFFF;
+  --muted: #566B5D;
+  --line: rgba(176,141,87,0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--emerald);
+  font-family: 'Golos Text', Arial, sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; display: flex; flex-direction: column; gap: 32px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.back-link {
+  text-decoration: none; color: var(--emerald); font-weight: 600; font-size: 14px;
+  border: 1px solid var(--line); background: #fff; padding: 8px 14px; border-radius: 999px;
+}
+.hero {
+  background: var(--emerald); color: var(--bg);
+  border: 1.5px solid var(--gold); border-radius: 22px;
+  padding: 36px 32px; display: flex; flex-direction: column; gap: 14px;
+}
+.pill {
+  align-self: flex-start; border: 1px solid var(--gold-light); color: var(--gold-light);
+  padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+}
+h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; line-height: 1.12; }
+h1 { font-size: clamp(30px, 4.8vw, 46px); }
+h2 { font-size: clamp(26px, 3.8vw, 34px); margin-bottom: 10px; }
+h3 { font-size: 23px; margin-bottom: 6px; }
+.hero p { color: #CBD5CE; max-width: 780px; font-size: 16px; }
+.sec {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 20px; padding: 28px 26px;
+  box-shadow: 0 10px 28px rgba(18,42,27,0.05);
+}
+.sub { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.card-soft {
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px;
+}
+.card-dark {
+  background: var(--emerald); color: var(--bg); border: 1.5px solid var(--gold);
+  border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.card-dark p, .card-dark li { color: #CBD5CE; }
+.tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14.5px; }
+th, td { border-bottom: 1px solid rgba(18,42,27,0.12); padding: 12px 10px; text-align: left; vertical-align: top; }
+th { font-weight: 700; color: var(--emerald); background: var(--bg); }
+.lesson-box {
+  border: 1.5px solid var(--gold); border-radius: 18px; padding: 28px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F3 100%);
+  display: flex; flex-direction: column; gap: 20px;
+}
+.lesson-header { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.quote {
+  border-left: 4px solid var(--gold); padding: 12px 18px; background: var(--bg);
+  border-radius: 0 12px 12px 0; font-style: italic; color: #243C2C;
+}
+.tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+.tab-btn {
+  border: 1px solid var(--line); background: var(--bg); color: var(--emerald);
+  padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer;
+}
+.tab-btn.active { background: var(--emerald); color: var(--bg); border-color: var(--gold); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+ul.clean { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.note-footer {
+  background: #EFECE3; border-radius: 14px; padding: 16px 20px; font-size: 14px; color: #2F4436;
+  border: 1px dashed var(--gold);
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back-link" href="index.html">← Назад к общей презентации встречи</a>
+    <span class="pill" style="background: var(--emerald); color: var(--gold-light);">Прототип продукта без новых съёмок</span>
+  </div>
+
+  <div class="hero">
+    <span class="pill">Живой макет мини-продукта · Чек 3 900 – 4 900 ₽</span>
+    <h1>«Ваш протокол идеального ухода»: как мы упаковываем методологию Арины для обычных женщин</h1>
+    <p>Арине не нужно ехать в студию и записывать курс с нуля. Мы берём её уже существующую химическую логику (подбор ухода не по бренду, а по состоянию и активным компонентам) и собираем эстетичный интерактивный веб-продукт, который женщина открывает с телефона как персональный атлас</p>
+  </div>
+
+  <div class="sec">
+    <h2>1. Что уже покупают на рынке (разбор конкурентов по чекам)</h2>
+    <p class="sub">Обычные женщины уже платят деньги за понятные схемы ухода без очного приёма трихолога. Вот как устроена линейка на рынке</p>
+    <div class="grid-2">
+      <div class="card-soft">
+        <span class="tag">Конкурент · Чек до 5 000 ₽</span>
+        <h3>Текстовые «Схемы ухода» (пример: Curlegina, 4 500 ₽)</h3>
+        <ul class="clean">
+          <li><b>Формат:</b> закрытый текстовый раздел/PDF на Taplink, вообще без студийного видеокурса</li>
+          <li><b>Что внутри:</b> разбор 4 состояний (андрогенетическая алопеция, диффузное выпадение, очаговая, себорейный дерматит) + активные вещества в составах + подбор ухода + промокоды на бренды</li>
+          <li><b>Слабое место конкурента:</b> сухой справочник без живой эстетики и без деления по жизненным ситуациям женщины</li>
+        </ul>
+      </div>
+      <div class="card-dark">
+        <span class="tag">Наше решение для Арины · 3 900 – 4 900 ₽ и 9 900 – 14 900 ₽</span>
+        <h3>Интерактивный «Атлас ухода» + расширенный практикум</h3>
+        <ul class="clean">
+          <li><b>Ступень 1 (до 5 000 ₽):</b> интерактивная веб-система под 3 женских сегмента — 5 коротких текстовых протоколов + схемы этикеток + аудио-комментарии Арины (наговоренные голосом за 20 минут)</li>
+          <li><b>Ступень 2 (9 900 – 14 900 ₽):</b> расширенный разбор анализов (ферритин, ТТГ, витамин D), алгоритмы восстановления длины и работа с кожей головы на базе уже записанных эфиров Арины</li>
+          <li><b>Главное отличие Арины:</b> позиция магистра биохимии — выбор <b>не по бренду, а по состоянию и активам</b>, оформленный как эстетичное издание, а не как «учебник с ИИ-картинками»</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>2. Программа мини-продукта под 3 сегмента женщин</h2>
+    <p class="sub">Женщина на старте выбирает свою ситуацию, чтобы не читать лишнее про чужие проблемы</p>
+    <div class="grid-3">
+      <div class="card-soft">
+        <span class="tag">Сегмент 1 · После родов и декрет</span>
+        <h3>«Остановить панику в душе и вернуть объём»</h3>
+        <p style="font-size:14.5px; color:var(--muted);">Как отличить естественный послеродовой сброс (задержка 2–3 месяца) от реальных дефицитов, что безопасно на ГВ и как не сжечь кожу головы народными масками</p>
+      </div>
+      <div class="card-soft">
+        <span class="tag">Сегмент 2 · Пременопауза 45–59 лет</span>
+        <h3>«Сохранить плотность и защитить тонкий стержень»</h3>
+        <p style="font-size:14.5px; color:var(--muted);">Почему привычный шампунь вдруг перестал работать, как меняется кожа головы с возрастом и какие активы мягко поддерживают плотность без агрессивной стимуляции</p>
+      </div>
+      <div class="card-soft">
+        <span class="tag">Сегмент 3 · Стресс и длина 20–45 лет</span>
+        <h3>«Разобрать полку за 15 минут и убрать ломкость»</h3>
+        <p style="font-size:14.5px; color:var(--muted);">Почему банки за 18 000 ₽ не спасают, как отделить уход за живой кожей головы от ухода за полотном волоса и составить связку из 3 рабочих средств</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>3. Пример готового Урока №1 из продукта (написано по методологии Арины)</h2>
+    <p class="sub">Ниже — реальный образец того, как может выглядеть первый урок мини-курса. Без канцелярита, без слова «хумектанты» без перевода и без «моральных страданий», но с точной химической логикой Арины</p>
+
+    <div class="lesson-box">
+      <div class="lesson-header">
+        <span class="tag">Урок 1 · Базовая логика трихолога-химика</span>
+        <h3 style="font-size:30px; margin-top:6px;">Почему зимой и под шапкой кожа головы сохнет, а волосы ломаются: как выбирать уход по активам, а не по этикетке</h3>
+      </div>
+
+      <div class="quote">
+        «В трихологии не работает выбор банок по названию бренда или красивой рекламе. Работает только связка: реальное состояние вашей кожи головы сейчас + конкретный актив в первых строчках состава»
+      </div>
+
+      <div>
+        <h3>1. Главная путаница, из-за которой вы тратите лишние деньги</h3>
+        <p style="margin-top:6px;">Зимой волосы страдают сразу от двух противоположных вещей: ледяного воздуха на улице и пересушенных батарей в квартире. В этот момент большинство женщин покупают один «увлажняющий и питательный» шампунь и наносят плотную маску от самых корней.</p>
+        <p style="margin-top:8px;"><b>С точки зрения химии это две разные задачи:</b> кожа головы — это живая ткань, которой нужно мягкое очищение и свободное дыхание фолликула. А длина волоса — это мёртвая структура, которой нужна защита липидного слоя (тех самых клеточных мембран, которые склеивают чешуйки, чтобы волос не пушился и не ломался на морозе).</p>
+      </div>
+
+      <div>
+        <h3>2. Что происходит под шапкой на самом деле</h3>
+        <ul class="clean" style="margin-top:8px;">
+          <li><b>Снаружи:</b> если выйти с недосушенными волосами на мороз, влага внутри стержня расширяется и буквально надламывает чешуйки — отсюда сечение и тусклость по длине</li>
+          <li><b>Внутри под шапкой:</b> когда вы заходите с мороза в тёплое метро или офис, кожа головы резко потеет. Смесь пота, кожного сала и остатков плотных масок в нестираной шапке создаёт парниковый эффект — отсюда зуд, быстрое засаливание и перхоть</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>3. Как читать полку в ванной: таблица активов вместо названий брендов</h3>
+        <div class="tabs" style="margin: 12px 0;">
+          <button class="tab-btn active" onclick="showTab('t1', this)">Если кожа сохнет и стянута</button>
+          <button class="tab-btn" onclick="showTab('t2', this)">Если корни быстро жирнятся под шапкой</button>
+          <button class="tab-btn" onclick="showTab('t3', this)">Если длина ломается и электризуется</button>
+        </div>
+        <div id="t1" class="tab-panel active">
+          <table>
+            <tr><th>Что искать в составе</th><th>Как работает простыми словами</th><th>Чего избегать</th></tr>
+            <tr><td>Мягкие ПАВы (Coco-Glucoside, Sodium Cocoyl Isethionate)</td><td>Очищают кожу без разрушения защитного барьера</td><td>Ежедневного мытья агрессивными сульфатами без кондиционирования</td></tr>
+            <tr><td>Увлажнители (глицерин, бетаин, пантенол, алоэ)</td><td>Удерживают влагу в верхнем слое кожи, снимают стянутость</td><td>Спирта на первых позициях и жгучих масок с перцем/горчицей</td></tr>
+          </table>
+        </div>
+        <div id="t2" class="tab-panel">
+          <table>
+            <tr><th>Что искать в составе</th><th>Как работает простыми словами</th><th>Чего избегать</th></tr>
+            <tr><td>Мягкие кислоты (салициловая, молочная, PHA) в пилинге 1 раз в 7–10 дней</td><td>Растворяют пробку из себума и пота в устье фолликула</td><td>Грубых соляных и абрикосовых скрабов, которые царапают кожу</td></tr>
+            <tr><td>Ниацинамид, цинк, экстракт розмарина в тонике</td><td>Спокойно регулируют выработку кожного сала без пересушивания</td><td>Нанесения питательных масок и масел на прикорневую зону</td></tr>
+          </table>
+        </div>
+        <div id="t3" class="tab-panel">
+          <table>
+            <tr><th>Что искать в составе</th><th>Как работает простыми словами</th><th>Чего избегать</th></tr>
+            <tr><td>Липиды и церамиды (Ceramide NP, 18-MEA, жирные спирты)</td><td>Восстанавливают «клей» между чешуйками волоса</td><td>Чистого кокосового/репейного масла, которое тяжело смыть без трения</td></tr>
+            <tr><td>Лёгкие полимеры и аминокислоты в несмываемом уходе</td><td>Снимают статику от шапки и защищают срез от трения о шарф</td><td>Выхода на мороз с влажными волосами и сна с тугим пучком</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3>4. Практика на 5 минут прямо сегодня</h3>
+        <ul class="clean" style="margin-top:8px;">
+          <li><b>Шаг 1:</b> возьмите свой шампунь и посмотрите первые 5 ингредиентов после воды (Aqua). Поймите, мягкий он или жёсткий</li>
+          <li><b>Шаг 2:</b> проверьте свою шапку — синтетическая подкладка и отсутствие регулярной стирки сводят на нет даже самый дорогой уход</li>
+          <li><b>Шаг 3:</b> оставьте на полке три вещи вместо десяти: шампунь строго по типу кожи головы, кондиционер/маску строго от ушей до кончиков и несмываемую защиту на длину</li>
+        </ul>
+      </div>
+
+      <div class="note-footer">
+        <b>Важно для Арины и Виктории:</b> этот урок собран на основе открытой методологии курса «Протокол идеального ухода» в качестве живого образца. На старте мы проводим короткий 15-минутный созвон или обмен голосовыми, чтобы вы сверили медицинские нюансы и расставили свои фирменные акценты — без многочасовых съёмок в студии
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
