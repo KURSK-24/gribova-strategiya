@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Диагностика скрытых причин выпадения и ухудшения качества волос</title>
+  <meta name="description" content="Персональный предварительный разбор состояния волос и кожи головы + список базовых анализов для проверки до покупки банок.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --paper-alt: #F2EDE4;
+      --white: #FFFFFF;
+      --ink: #0F0F0F;
+      --ink-soft: #3D3A36;
+      --muted: #767068;
+      --line: #E2DBD0;
+      --line-dark: #1A1A1A;
+      --accent: #C85A32;
+      --accent-hover: #AD4824;
+      --accent-soft: rgba(200, 90, 50, 0.08);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius: 2px;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Editorial Top Bar */
+    .masthead {
+      border-bottom: 1px solid var(--ink);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .masthead-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .issue-tag {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Main Container */
+    .shell {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px 20px calc(40px + env(safe-area-inset-bottom));
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeSlide 0.35s var(--transition) both;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Typography */
+    .kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kicker::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(34px, 8.5vw, 48px);
+      line-height: 1.03;
+      margin-bottom: 18px;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: clamp(27px, 6.8vw, 34px);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 24px;
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    /* Intro Screen */
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--ink);
+      padding: 28px 22px;
+      position: relative;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .editorial-divider {
+      height: 1px;
+      background: var(--line);
+      margin: 22px 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .meta-item {
+      border-left: 1px solid var(--line);
+      padding-left: 10px;
+    }
+
+    .meta-item:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .meta-num {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .promise-list {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .promise-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    .promise-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .intro-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      appearance: none;
+      width: 100%;
+      min-height: 54px;
+      padding: 15px 24px;
+      background: var(--ink);
+      color: var(--white);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background var(--transition), border-color var(--transition), transform 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      border-radius: var(--radius);
+      min-height: 54px;
+      padding: 14px 18px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* Quiz Screen */
+    .quiz-top {
+      margin-bottom: 22px;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .step-counter {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .step-counter span {
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .step-category {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 2px;
+      background: var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 20%;
+      transition: width 0.4s var(--transition);
+    }
+
+    .question-subtitle {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .option-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+      font-family: var(--sans);
+      color: var(--ink);
+    }
+
+    .option-card:hover {
+      border-color: var(--ink-soft);
+    }
+
+    .option-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .option-indicator {
+      width: 20px;
+      height: 20px;
+      border: 1.5px solid var(--muted);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .option-card[data-multi="true"] .option-indicator {
+      border-radius: 2px;
+    }
+
+    .option-card.selected .option-indicator {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .option-card.selected .option-indicator::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--white);
+      border-radius: 50%;
+    }
+
+    .option-card[data-multi="true"].selected .option-indicator::after {
+      width: 9px;
+      height: 5px;
+      background: transparent;
+      border-left: 1.8px solid var(--white);
+      border-bottom: 1.8px solid var(--white);
+      border-radius: 0;
+      transform: rotate(-45deg) translate(1px, -1px);
+    }
+
+    .option-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .option-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .option-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .quiz-nav {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .quiz-nav.single-btn {
+      grid-template-columns: 1fr;
+    }
+
+    /* Result Screen */
+    .result-hero {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 28px 22px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .result-hero .kicker {
+      color: #E58C6B;
+    }
+
+    .result-hero .kicker::before {
+      background: #E58C6B;
+    }
+
+    .result-hero h2 {
+      color: var(--white);
+      font-size: clamp(28px, 7vw, 36px);
+      margin-bottom: 12px;
+    }
+
+    .result-summary {
+      font-size: 14.5px;
+      color: rgba(250, 248, 244, 0.82);
+      line-height: 1.55;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .tag-pill {
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: rgba(250, 248, 244, 0.9);
+      border-radius: var(--radius);
+    }
+
+    /* Editorial Sections */
+    .editorial-block {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 24px 20px;
+      margin-bottom: 16px;
+    }
+
+    .block-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .block-num {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .analysis-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .analysis-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .analysis-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .analysis-text {
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.58;
+    }
+
+    /* Labs Checklist */
+    .labs-intro {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .labs-group-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--paper-alt);
+      padding: 7px 10px;
+      margin: 16px 0 10px;
+    }
+
+    .labs-group-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .lab-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .lab-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 4px;
+    }
+
+    .lab-check {
+      appearance: none;
+      width: 19px;
+      height: 19px;
+      border: 1.5px solid var(--ink);
+      border-radius: 2px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+      position: relative;
+      cursor: pointer;
+      background: var(--white);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lab-check:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .lab-check:checked::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 5px;
+      height: 9px;
+      border: solid var(--white);
+      border-width: 0 1.8px 1.8px 0;
+      transform: rotate(45deg);
+    }
+
+    .lab-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lab-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: color 0.15s ease;
+    }
+
+    .lab-check:checked + .lab-info .lab-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .lab-why {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .copy-row {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn-copy {
+      appearance: none;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 16px;
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      border-radius: var(--radius);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .btn-copy:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .btn-copy.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    /* Daily steps */
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .steps-list li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    .steps-list li strong {
+      color: var(--ink);
+    }
+
+    .step-bullet {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--accent);
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    /* Disclaimer */
+    .disclaimer-box {
+      background: var(--paper-alt);
+      border-left: 2px solid var(--muted);
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* Bridge CTA to Home Protocol */
+    .protocol-bridge {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 28px 22px;
+      border: 1px solid var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .protocol-bridge .kicker {
+      color: #E58C6B;
+    }
+
+    .protocol-bridge .kicker::before {
+      background: #E58C6B;
+    }
+
+    .protocol-bridge h3 {
+      color: var(--white);
+      font-size: clamp(25px, 6.5vw, 31px);
+      margin-bottom: 12px;
+    }
+
+    .protocol-bridge p {
+      font-size: 14.5px;
+      color: rgba(250, 248, 244, 0.84);
+      margin-bottom: 18px;
+      line-height: 1.58;
+    }
+
+    .protocol-points {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: rgba(250, 248, 244, 0.92);
+    }
+
+    .protocol-points li::before {
+      content: "— ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .restart-wrap {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .btn-link {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 10px 14px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .btn-link:hover {
+      color: var(--ink);
+    }
+
+    /* Protocol Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 15, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: var(--paper);
+      border: 1px solid var(--ink);
+      padding: 26px 22px calc(24px + env(safe-area-inset-bottom));
+      position: relative;
+      animation: fadeSlide 0.28s var(--transition) both;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      border-color: var(--ink);
+    }
+
+    .modal-sheet h3 {
+      margin-bottom: 10px;
+      padding-right: 36px;
+    }
+
+    .modal-sheet p {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    .modal-box strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    /* Focus states for accessibility */
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-mark">Трихология · Разбор</div>
+      <div class="issue-tag">5 вопросов · 2 минуты</div>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <!-- INTRO SCREEN -->
+    <section id="screen-intro" class="screen active" aria-label="Начало диагностики">
+      <div class="hero-card">
+        <div class="kicker">Предварительная диагностика</div>
+        <h1>Почему волосы <em>теряют густоту</em> и качество</h1>
+        <p class="hero-lead">
+          Когда сыворотки, маски и витамины «наугад» не работают, причина почти всегда глубже: в перестройке организма, скрытых дефицитах или ошибке базового ухода за кожей головы.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="meta-num">05</div>
+            <div class="meta-label">коротких вопросов</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-num">2 мин</div>
+            <div class="meta-label">время прохождения</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-num">0 ₽</div>
+            <div class="meta-label">до покупки банок</div>
+          </div>
+        </div>
+
+        <div class="editorial-divider"></div>
+
+        <ul class="promise-list">
+          <li>
+            <span class="promise-num">01</span>
+            <span>Персональный предварительный разбор по вашей ситуации: роды, пременопауза, стресс или длительное истончение.</span>
+          </li>
+          <li>
+            <span class="promise-num">02</span>
+            <span>Список базовых анализов, которые стоит проверить до похода в аптеку и покупки дорогих сывороток.</span>
+          </li>
+          <li>
+            <span class="promise-num">03</span>
+            <span>Бережные шаги для кожи головы и длины, которые можно начать уже сегодня.</span>
+          </li>
+        </ul>
+
+        <button type="button" class="btn-primary" id="btn-start">
+          Начать диагностику
+          <span aria-hidden="true">→</span>
+        </button>
+        <p class="intro-note">Без регистрации и навязчивых форм · Результат сразу на экране</p>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="screen-quiz" class="screen" aria-label="Вопросы диагностики">
+      <div class="quiz-top">
+        <div class="progress-header">
+          <div class="step-counter" id="step-counter">01 <span>/ 05</span></div>
+          <div class="step-category" id="step-category">Контекст</div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <h2 id="question-title">Загрузка вопроса...</h2>
+      <p class="question-subtitle" id="question-subtitle"></p>
+
+      <div class="options-list" id="options-container"></div>
+
+      <div class="quiz-nav" id="quiz-nav">
+        <button type="button" class="btn-ghost" id="btn-prev">Назад</button>
+        <button type="button" class="btn-primary" id="btn-next" disabled>Далее →</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="screen-result" class="screen" aria-label="Результат диагностики">
+      <div class="result-hero">
+        <div class="kicker" id="res-kicker">Предварительный разбор</div>
+        <h2 id="res-title">Ваш профиль состояния волос</h2>
+        <p class="result-summary" id="res-summary"></p>
+        <div class="tags-row" id="res-tags"></div>
+      </div>
+
+      <!-- Block 1: Personal Analysis -->
+      <article class="editorial-block">
+        <div class="block-head">
+          <h3>Что происходит сейчас</h3>
+          <span class="block-num">01</span>
+        </div>
+        <div class="analysis-list" id="res-analysis"></div>
+      </article>
+
+      <!-- Block 2: Lab Checklist -->
+      <article class="editorial-block">
+        <div class="block-head">
+          <h3>Список базовых анализов</h3>
+          <span class="block-num">02</span>
+        </div>
+        <p class="labs-intro">
+          Отметьте позиции, которые вы уже сдавали в последние 3–6 месяцев, или скопируйте готовый список перед визитом в лабораторию.
+        </p>
+        <div id="res-labs"></div>
+        <div class="copy-row">
+          <button type="button" class="btn-copy" id="btn-copy-labs">Скопировать список анализов</button>
+        </div>
+      </article>
+
+      <!-- Block 3: Safe Steps Now -->
+      <article class="editorial-block">
+        <div class="block-head">
+          <h3>Что можно сделать уже сегодня</h3>
+          <span class="block-num">03</span>
+        </div>
+        <ul class="steps-list" id="res-steps"></ul>
+      </article>
+
+      <!-- Disclaimer -->
+      <div class="disclaimer-box" role="note">
+        <strong>Важное уточнение:</strong> этот разбор носит информационно-ознакомительный характер и не является медицинским диагнозом. Окончательную оценку анализов и назначение терапии проводит врач (трихолог, терапевт или эндокринолог).
+      </div>
+
+      <!-- Soft Bridge to Home Protocol -->
+      <aside class="protocol-bridge">
+        <div class="kicker">Следующий шаг</div>
+        <h3>Домашний протокол ухода: опора для корня и длины</h3>
+        <p>
+          Анализы покажут, чего не хватает организму изнутри. Но пока вы сдаёте чекап и выравниваете дефициты, волосам и коже головы нужна система снаружи — без лишних покупок и случайных банок.
+        </p>
+        <ul class="protocol-points">
+          <li>Как очищать кожу головы по вашему типу без пересушивания и «эффекта отмены»</li>
+          <li>Схема защиты длины от ломкости, пушения и термического износа</li>
+          <li>Критерии выбора рабочих активов вместо маркетинговых обещаний</li>
+        </ul>
+        <button type="button" class="btn-primary btn-accent" id="btn-protocol">
+          Открыть домашний протокол →
+        </button>
+      </aside>
+
+      <div class="restart-wrap">
+        <button type="button" class="btn-link" id="btn-restart">Пройти диагностику заново</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Protocol Modal -->
+  <div class="modal-backdrop" id="protocol-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Закрыть окно">×</button>
+      <div class="kicker">Домашний протокол</div>
+      <h3 id="modal-title">Персональная система ухода без лишних банок</h3>
+      <p>
+        В домашнем протоколе собраны пошаговые схемы мытья, подбора очищения, защиты полотна и мягкой стимуляции кожи головы под ваш тип.
+      </p>
+      <div class="modal-box">
+        <strong>Что внутри протокола:</strong>
+        1. Алгоритм подбора шампуня и пилинга под состояние кожи головы.<br>
+        2. Схема восстановления липидного слоя и защиты от ломкости.<br>
+        3. Чек-лист активов с доказанной базой и разбор частых ошибок.
+      </div>
+      <button type="button" class="btn-primary btn-accent" id="modal-cta">
+        Вернуться к разбору
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const QUESTIONS = [
+        {
+          id: 'situation',
+          category: 'Этап и контекст',
+          title: 'В какой точке вы сейчас находитесь?',
+          subtitle: 'Выберите вариант, который точнее всего описывает ваш текущий период.',
+          multi: false,
+          options: [
+            {
+              value: 'postpartum',
+              title: 'После родов или на грудном вскармливании',
+              desc: 'Прошло от 2 до 12 месяцев после родов, заметно меняется густота'
+            },
+            {
+              value: 'premenopause',
+              title: '38–50+ лет, пременопауза или смена цикла',
+              desc: 'Волосы стали тоньше, пробор шире, энергия колеблется'
+            },
+            {
+              value: 'active_fatigue',
+              title: '22–37 лет, высокий темп и ощущение усталости',
+              desc: 'Сил меньше, сон неглубокий, качество волос заметно просело'
+            },
+            {
+              value: 'chronic',
+              title: 'Проблема тянется больше 6 месяцев',
+              desc: 'Перепробованы маски и витамины, но стабильного результата нет'
+            }
+          ]
+        },
+        {
+          id: 'scalp',
+          category: 'Кожа головы',
+          title: 'Как ведёт себя кожа головы?',
+          subtitle: 'Состояние устья фолликула напрямую влияет на питание и удержание волоса.',
+          multi: false,
+          options: [
+            {
+              value: 'oily',
+              title: 'Быстро жирнится, к вечеру уходит объём',
+              desc: 'Хочется мыть голову чаще, корни выглядят тяжёлыми'
+            },
+            {
+              value: 'dry_sensitive',
+              title: 'Стянутость, зуд или сухие чешуйки',
+              desc: 'После мытья есть дискомфорт, кожа легко реагирует на уход'
+            },
+            {
+              value: 'normal_shedding',
+              title: 'Кожа спокойная, но на расчёске много волос',
+              desc: 'Зуда и жирности нет, но объём хвоста ощутимо уменьшился'
+            },
+            {
+              value: 'seborrhea',
+              title: 'Плотный налёт, жирные чешуйки или воспаления',
+              desc: 'Зуд усиливается при стрессе, у корней есть чувство «парника»'
+            }
+          ]
+        },
+        {
+          id: 'length',
+          category: 'Полотно и длина',
+          title: 'Что происходит с длиной волос?',
+          subtitle: 'Важно отличать истинное выпадение от ломкости полотна.',
+          multi: false,
+          options: [
+            {
+              value: 'thinning',
+              title: 'Волос стал тоньше, исчезла упругость',
+              desc: 'Стержень истончился, причёска не держит форму'
+            },
+            {
+              value: 'breakage',
+              title: 'Ломаются по длине и секутся на концах',
+              desc: 'Корни отрастают, но длина будто замерла на одном уровне'
+            },
+            {
+              value: 'dull_dry',
+              title: 'Тусклые, жёсткие, путаются даже с маской',
+              desc: 'Не хватает гладкости и блеска, волосы электризуются'
+            },
+            {
+              value: 'ok_length',
+              title: 'Сама длина в порядке — тревожит только выпадение',
+              desc: 'Волосы блестят, но редеют у корней и в проборе'
+            }
+          ]
+        },
+        {
+          id: 'triggers',
+          category: 'Триггеры',
+          title: 'Что было в вашей жизни за последние 2–6 месяцев?',
+          subtitle: 'Можно выбрать несколько вариантов. Реакция фолликула часто запаздывает на 8–12 недель.',
+          multi: true,
+          options: [
+            {
+              value: 'birth_hormones',
+              title: 'Роды, завершение ГВ или гормональная перестройка',
+              desc: 'Включая отмену или смену гормональных контрацептивов'
+            },
+            {
+              value: 'stress_sleep',
+              title: 'Сильный стресс, тревога или хронический недосып',
+              desc: 'Длительное напряжение, смена режима, истощение нервной системы'
+            },
+            {
+              value: 'diet_protein',
+              title: 'Диеты, дефицит белка или резкое снижение веса',
+              desc: 'Ограничения в питании, мало мяса/рыбы, пропуски приёмов пищи'
+            },
+            {
+              value: 'meds_illness',
+              title: 'Болезнь с температурой, наркоз или новые препараты',
+              desc: 'Антибиотики, системные ретиноиды, операции, инфекции'
+            },
+            {
+              value: 'none',
+              title: 'Явных событий не было — началось постепенно',
+              desc: 'Ухудшение идёт фоново без понятной причины'
+            }
+          ]
+        },
+        {
+          id: 'care',
+          category: 'Текущий уход',
+          title: 'Как сейчас выглядит ваш домашний уход?',
+          subtitle: 'Последний шаг — оценим внешнюю нагрузку на кожу головы и стержень.',
+          multi: false,
+          options: [
+            {
+              value: 'minimal',
+              title: 'Только шампунь и иногда бальзам',
+              desc: 'Без пилингов, термозащиты и дополнительного ухода'
+            },
+            {
+              value: 'chaotic',
+              title: 'Много банок: сыворотки, масла и маски от выпадения',
+              desc: 'Регулярно пробую новое, но видимого сдвига нет'
+            },
+            {
+              value: 'heat_color',
+              title: 'Частые укладки феном/утюжком или окрашивание',
+              desc: 'Блонд, регулярное тонирование или горячий стайлинг'
+            },
+            {
+              value: 'aggressive',
+              title: 'Мою «до скрипа» или, наоборот, редко — боюсь расчесывать',
+              desc: 'Есть страх, что при мытье выпадет ещё больше волос'
+            }
+          ]
+        }
+      ];
+
+      const state = {
+        step: 0,
+        answers: {
+          situation: null,
+          scalp: null,
+          length: null,
+          triggers: [],
+          care: null
+        }
+      };
+
+      // DOM elements
+      const screenIntro = document.getElementById('screen-intro');
+      const screenQuiz = document.getElementById('screen-quiz');
+      const screenResult = document.getElementById('screen-result');
+
+      const stepCounter = document.getElementById('step-counter');
+      const stepCategory = document.getElementById('step-category');
+      const progressBar = document.getElementById('progress-bar');
+      const progressFill = document.getElementById('progress-fill');
+      const questionTitle = document.getElementById('question-title');
+      const questionSubtitle = document.getElementById('question-subtitle');
+      const optionsContainer = document.getElementById('options-container');
+      const quizNav = document.getElementById('quiz-nav');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+
+      const modal = document.getElementById('protocol-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalCta = document.getElementById('modal-cta');
+
+      function showScreen(target) {
+        [screenIntro, screenQuiz, screenResult].forEach(s => s.classList.remove('active'));
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[state.step];
+        const num = String(state.step + 1).padStart(2, '0');
+        stepCounter.innerHTML = `${num} <span>/ 0${QUESTIONS.length}</span>`;
+        stepCategory.textContent = q.category;
+
+        const pct = ((state.step + 1) / QUESTIONS.length) * 100;
+        progressFill.style.width = `${pct}%`;
+        progressBar.setAttribute('aria-valuenow', String(state.step + 1));
+
+        questionTitle.textContent = q.title;
+        questionSubtitle.textContent = q.subtitle;
+
+        optionsContainer.innerHTML = '';
+        const currentVal = state.answers[q.id];
+
+        q.options.forEach(opt => {
+          const isSelected = q.multi
+            ? Array.isArray(currentVal) && currentVal.includes(opt.value)
+            : currentVal === opt.value;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `option-card${isSelected ? ' selected' : ''}`;
+          btn.dataset.value = opt.value;
+          if (q.multi) btn.dataset.multi = 'true';
+
+          btn.innerHTML = `
+            <span class="option-indicator" aria-hidden="true"></span>
+            <span class="option-content">
+              <span class="option-title">${opt.title}</span>
+              <span class="option-desc">${opt.desc}</span>
+            </span>
+          `;
+
+          btn.addEventListener('click', () => handleSelect(q, opt.value));
+          optionsContainer.appendChild(btn);
+        });
+
+        btnPrev.style.display = state.step === 0 ? 'none' : 'inline-flex';
+        quizNav.classList.toggle('single-btn', state.step === 0);
+        btnNext.textContent = state.step === QUESTIONS.length - 1 ? 'Получить разбор →' : 'Далее →';
+
+        updateNextState(q);
+      }
+
+      function updateNextState(q) {
+        const val = state.answers[q.id];
+        const valid = q.multi ? Array.isArray(val) && val.length > 0 : Boolean(val);
+        btnNext.disabled = !valid;
+      }
+
+      function handleSelect(q, value) {
+        if (q.multi) {
+          let list = Array.isArray(state.answers[q.id]) ? [...state.answers[q.id]] : [];
+          if (value === 'none') {
+            list = list.includes('none') ? [] : ['none'];
+          } else {
+            list = list.filter(v => v !== 'none');
+            if (list.includes(value)) {
+              list = list.filter(v => v !== value);
+            } else {
+              list.push(value);
+            }
+          }
+          state.answers[q.id] = list;
+          renderQuestion();
+        } else {
+          state.answers[q.id] = value;
+          renderQuestion();
+        }
+      }
+
+      function buildProfile() {
+        const { situation, scalp, length, triggers, care } = state.answers;
+
+        // Determine primary editorial profile
+        let profileTitle = 'Скрытый дефицит ресурса и нагрузка на фолликул';
+        let kicker = 'Предварительный разбор · Профиль А';
+
+        if (situation === 'postpartum' || triggers.includes('birth_hormones')) {
+          profileTitle = 'Послеродовая и гормональная перестройка цикла роста';
+          kicker = 'Предварительный разбор · Реактивный профиль';
+        } else if (situation === 'premenopause') {
+          profileTitle = 'Возрастная чувствительность фолликулов и снижение плотности';
+          kicker = 'Предварительный разбор · Эндокринный профиль';
+        } else if (scalp === 'seborrhea' || (scalp === 'oily' && care === 'chaotic')) {
+          profileTitle = 'Перегруженный микробиом кожи головы и воспалительный фон';
+          kicker = 'Предварительный разбор · Барьерный профиль';
+        } else if (length === 'breakage' && scalp === 'normal_shedding') {
+          profileTitle = 'Сочетание потери объёма и механической ломкости полотна';
+          kicker = 'Предварительный разбор · Структурный профиль';
+        } else if (situation === 'chronic') {
+          profileTitle = 'Длительное истощение запасов и незакрытая базовая причина';
+          kicker = 'Предварительный разбор · Системный профиль';
+        }
+
+        // Summary tags
+        const tagMap = {
+          postpartum: 'После родов / ГВ',
+          premenopause: '38–50+ / Пременопауза',
+          active_fatigue: 'Высокий ритм / Усталость',
+          chronic: 'Более 6 месяцев',
+          oily: 'Жирная кожа головы',
+          dry_sensitive: 'Сухая / чувствительная кожа',
+          normal_shedding: 'Спокойная кожа головы',
+          seborrhea: 'Себорея / налёт у корней',
+          thinning: 'Истончение стержня',
+          breakage: 'Ломкость по длине',
+          dull_dry: 'Сухость и тусклость',
+          ok_length: 'Длина сохранна'
+        };
+
+        const tags = [tagMap[situation], tagMap[scalp], tagMap[length]].filter(Boolean);
+
+        // Summary paragraph
+        let summary = 'По вашим ответам видна связка между внутренним ресурсом организма и состоянием кожи головы. ';
+        if (triggers.includes('none')) {
+          summary += 'Даже если явных событий не было, постепенное ухудшение чаще всего связано с накопительными дефицитами или смещением гормонального баланса.';
+        } else {
+          summary += 'Фолликул реагирует на триггеры с задержкой в 2–4 месяца, поэтому важно сначала проверить базовые показатели крови, а не тратить бюджет на случайные ампулы.';
+        }
+
+        // 3 Analysis insights
+        const analysis = [];
+
+        // 1. Root & cycle
+        if (situation === 'postpartum') {
+          analysis.push({
+            label: 'Корень и цикл роста',
+            text: 'После родов уровень эстрогенов снижается, и волосы, которые удерживались в фазе роста всю беременность, синхронно переходят в фазу выпадения. На это часто накладываются истощение запасов железа, белка и недосып.'
+          });
+        } else if (situation === 'premenopause') {
+          analysis.push({
+            label: 'Корень и цикл роста',
+            text: 'В период 38–50+ лет меняется соотношение эстрогенов и андрогенов: фолликул становится более чувствительным, фаза роста укорачивается, а новый волос отрастает более тонким. Здесь особенно важна проверка и дефицитов, и гормонального фона.'
+          });
+        } else if (triggers.includes('stress_sleep') || triggers.includes('meds_illness')) {
+          analysis.push({
+            label: 'Корень и цикл роста',
+            text: 'Сильный стресс, высокая температура, наркоз или приём препаратов переводят часть фолликулов в «режим экономии». Выпадение становится заметным спустя 8–12 недель, когда сам триггер уже может быть позади.'
+          });
+        } else {
+          analysis.push({
+            label: 'Корень и цикл роста',
+            text: 'Волос — не жизненно важный орган, поэтому организм снабжает его по остаточному принципу. При нехватке железа, белка или сбоях щитовидной железы диаметр стержня уменьшается задолго до ярких симптомов.'
+          });
+        }
+
+        // 2. Scalp & length
+        if (scalp === 'oily' || scalp === 'seborrhea') {
+          analysis.push({
+            label: 'Кожа головы и полотно',
+            text: 'Избыток кожного сала и плотный налёт создают вокруг устья фолликула воспалительный фон. Если при этом полотно ломается или пушится, проблема двойная: корням не хватает чистого дыхания, а длине — липидной защиты.'
+          });
+        } else if (scalp === 'dry_sensitive') {
+          analysis.push({
+            label: 'Кожа головы и полотно',
+            text: 'Стянутость и зуд говорят о нарушенном защитном барьере кожи головы. Сухая кожа хуже удерживает влагу, а агрессивное очищение только усиливает микровоспаление и делает длину более хрупкой.'
+          });
+        } else {
+          analysis.push({
+            label: 'Кожа головы и полотно',
+            text: 'Спокойная кожа головы — хороший знак: значит, основная причина потери объёма скорее внутренняя или связана с длиной. Важно отделить истинное выпадение от обламывания стержня на середине длины.'
+          });
+        }
+
+        // 3. Care mistake before labs
+        if (care === 'chaotic') {
+          analysis.push({
+            label: 'Главная ошибка до анализов',
+            text: 'Скупка стимулирующих сывороток и масел без понимания причины часто даёт обратный эффект: масла забивают устья фолликулов, а стимуляторы не сработают, если в организме нет «строительного материала» — белка и железа.'
+          });
+        } else if (care === 'aggressive') {
+          analysis.push({
+            label: 'Главная ошибка до анализов',
+            text: 'Страх мыть голову заставляет копить себум, который ещё сильнее расшатывает корни, а мытьё «до скрипа» разрушает защитный барьер. Во время мытья выпадают уже отделившиеся волосы, а не новые.'
+          });
+        } else if (care === 'heat_color') {
+          analysis.push({
+            label: 'Главная ошибка до анализов',
+            text: 'Регулярное окрашивание и горячие инструменты истончают кутикулу. Из-за этого половина «выпавших» волос на полу может оказаться обломанной длиной, а не потерей от корня.'
+          });
+        } else {
+          analysis.push({
+            label: 'Главная ошибка до анализов',
+            text: 'Минимальный уход не защищает длину от трения и жёсткой воды, а редкое мягкое обновление кожи головы мешает нормальному обмену. Но начинать всё равно стоит с базовой проверки показателей внутри.'
+          });
+        }
+
+        // Lab Checklist
+        const coreLabs = [
+          {
+            name: 'Общий анализ крови (ОАК) развёрнутый + СОЭ',
+            why: 'Базовая оценка общего состояния, скрытых воспалений и уровня гемоглобина.'
+          },
+          {
+            name: 'Ферритин + сывороточное железо + ОЖСС',
+            why: 'Показывает реальный запас железа в депо. Гемоглобин может быть в норме при глубоком дефиците ферритина.'
+          },
+          {
+            name: 'Витамин D (25-OH)',
+            why: 'Участвует в регуляции цикла волосяного фолликула и иммунного ответа кожи.'
+          },
+          {
+            name: 'Общий белок',
+            why: 'Волос на 80–90% состоит из кератина (белка). При его нехватке волосы истончаются первыми.'
+          },
+          {
+            name: 'ТТГ и Т4 свободный',
+            why: 'Базовый скрининг щитовидной железы — одного из главных регуляторов скорости роста волос.'
+          }
+        ];
+
+        const targetedLabs = [];
+
+        if (triggers.includes('diet_protein') || triggers.includes('stress_sleep') || length === 'breakage' || length === 'thinning') {
+          targetedLabs.push({
+            name: 'Витамин B12 и фолиевая кислота (B9)',
+            why: 'Необходимы для деления клеток в матриксе фолликула и усвоения железа.'
+          });
+          targetedLabs.push({
+            name: 'Цинк и медь',
+            why: 'Отвечают за плотность стержня, пигмент и баланс работы сальных желёз.'
+          });
+        }
+
+        if (situation === 'premenopause' || situation === 'chronic' || scalp === 'seborrhea') {
+          targetedLabs.push({
+            name: 'Андрогенный и гормональный профиль (по согласованию с врачом)',
+            why: 'Тестостерон общий, ГСПГ, ДГЭА-С, пролактин — при расширении пробора, себорее или в пременопаузе.'
+          });
+        }
+
+        if (situation === 'postpartum' || triggers.includes('birth_hormones')) {
+          targetedLabs.push({
+            name: 'Кальций ионизированный + контроль ТТГ через 3–6 мес. после родов',
+            why: 'Исключает послеродовой тиреоидит и выраженное истощение минерального депо.'
+          });
+        }
+
+        if (triggers.includes('stress_sleep') || situation === 'active_fatigue') {
+          targetedLabs.push({
+            name: 'Магний (или оценка стресс-нагрузки с врачом)',
+            why: 'Хронический недосып и спазм сосудов ухудшают микроциркуляцию кожи головы.'
+          });
+        }
+
+        // Safe steps today
+        const steps = [];
+        if (scalp === 'oily' || scalp === 'seborrhea') {
+          steps.push('<strong>Не терпите загрязнение:</strong> мойте голову по мере загрязнения кожи, а 1 раз в 7–10 дней подключайте мягкий кислотный пилинг для кожи головы вместо жёстких скрабов.');
+        } else if (scalp === 'dry_sensitive') {
+          steps.push('<strong>Смягчите очищение:</strong> откажитесь от мытья «до скрипа», используйте тёплую (не горячую) воду и бессульфатные или мягкие шампуни без резких отдушек.');
+        } else {
+          steps.push('<strong>Соблюдайте регулярный ритм мытья:</strong> чистая кожа головы без налёта укладочных средств — базовое условие для нормального роста.');
+        }
+
+        if (care === 'chaotic') {
+          steps.push('<strong>Уберите масла с кожи головы:</strong> оставьте их только для самых кончиков длины (если нужно), чтобы не перегружать устья фолликулов.');
+        } else if (care === 'heat_color' || length === 'breakage' || length === 'dull_dry') {
+          steps.push('<strong>Защитите полотно от ломкости:</strong> наносите кондиционер или маску строго от середины длины до концов, а перед феном обязательно добавляйте термозащиту.');
+        } else {
+          steps.push('<strong>Проверьте белок в тарелке:</strong> добавьте полноценный источник белка (яйца, рыба, птица, бобовые) в каждый основной приём пищи — это база для нового волоса.');
+        }
+
+        steps.push('<strong>Не покупайте комплексы «для волос» вслепую:</strong> сначала сдайте базовый чекап — так вы сэкономите бюджет и подберёте с врачом именно то, чего не хватает.');
+
+        return {
+          kicker,
+          profileTitle,
+          summary,
+          tags,
+          analysis,
+          coreLabs,
+          targetedLabs,
+          steps
+        };
+      }
+
+      function renderResult() {
+        const data = buildProfile();
+
+        document.getElementById('res-kicker').textContent = data.kicker;
+        document.getElementById('res-title').textContent = data.profileTitle;
+        document.getElementById('res-summary').textContent = data.summary;
+
+        const tagsEl = document.getElementById('res-tags');
+        tagsEl.innerHTML = data.tags.map(t => `<span class="tag-pill">${t}</span>`).join('');
+
+        const analysisEl = document.getElementById('res-analysis');
+        analysisEl.innerHTML = data.analysis.map(item => `
+          <div class="analysis-item">
+            <div class="analysis-label">${item.label}</div>
+            <p class="analysis-text">${item.text}</p>
+          </div>
+        `).join('');
+
+        const labsEl = document.getElementById('res-labs');
+        let labsHtml = `<div class="labs-group-title">Обязательная база (для всех)</div>`;
+        labsHtml += data.coreLabs.map((lab, idx) => `
+          <label class="lab-item">
+            <input type="checkbox" class="lab-check" data-lab-name="${lab.name}">
+            <span class="lab-info">
+              <span class="lab-name">${lab.name}</span>
+              <span class="lab-why">${lab.why}</span>
+            </span>
+          </label>
+        `).join('');
+
+        if (data.targetedLabs.length > 0) {
+          labsHtml += `<div class="labs-group-title">Дополнительно по вашим ответам</div>`;
+          labsHtml += data.targetedLabs.map(lab => `
+            <label class="lab-item">
+              <input type="checkbox" class="lab-check" data-lab-name="${lab.name}">
+              <span class="lab-info">
+                <span class="lab-name">${lab.name}</span>
+                <span class="lab-why">${lab.why}</span>
+              </span>
+            </label>
+          `).join('');
+        }
+        labsEl.innerHTML = labsHtml;
+
+        const stepsEl = document.getElementById('res-steps');
+        stepsEl.innerHTML = data.steps.map((s, i) => `
+          <li>
+            <span class="step-bullet">0${i + 1}</span>
+            <span>${s}</span>
+          </li>
+        `).join('');
+
+        // Reset copy button
+        const copyBtn = document.getElementById('btn-copy-labs');
+        copyBtn.textContent = 'Скопировать список анализов';
+        copyBtn.classList.remove('copied');
+
+        showScreen(screenResult);
+      }
+
+      // Event Listeners
+      document.getElementById('btn-start').addEventListener('click', () => {
+        state.step = 0;
+        renderQuestion();
+        showScreen(screenQuiz);
+      });
+
+      btnPrev.addEventListener('click', () => {
+        if (state.step > 0) {
+          state.step -= 1;
+          renderQuestion();
+        }
+      });
+
+      btnNext.addEventListener('click', () => {
+        if (state.step < QUESTIONS.length - 1) {
+          state.step += 1;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          renderResult();
+        }
+      });
+
+      document.getElementById('btn-copy-labs').addEventListener('click', async function () {
+        const items = Array.from(document.querySelectorAll('.lab-check')).map(cb => `— ${cb.dataset.labName}`);
+        const text = `Список базовых анализов (волосы и кожа головы):\n\n${items.join('\n')}\n\n*Интерпретацию результатов проводит врач.`;
+
+        try {
+          await navigator.clipboard.writeText(text);
+          this.textContent = 'Список скопирован ✓';
+          this.classList.add('copied');
+          setTimeout(() => {
+            this.textContent = 'Скопировать список анализов';
+            this.classList.remove('copied');
+          }, 2600);
+        } catch (err) {
+          // Fallback for older webviews
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          document.body.removeChild(area);
+          this.textContent = 'Список скопирован ✓';
+          this.classList.add('copied');
+        }
+      });
+
+      document.getElementById('btn-restart').addEventListener('click', () => {
+        state.step = 0;
+        state.answers = {
+          situation: null,
+          scalp: null,
+          length: null,
+          triggers: [],
+          care: null
+        };
+        showScreen(screenIntro);
+      });
+
+      // Modal logic for Home Protocol bridge
+      document.getElementById('btn-protocol').addEventListener('click', () => {
+        modal.classList.add('open');
+      });
+
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modalCta.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
