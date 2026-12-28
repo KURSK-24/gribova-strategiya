@@ -14,7 +14,7 @@
   --emerald-soft: #1D412E;
   --gold: #B58E4C;
   --gold-light: #DFBD7A;
-  --terracotta: #C85A32;
+  --terracotta: #D61C6E;
   --card: #FFFDF8;
   --muted: #566B5D;
   --line: rgba(181,142,76,0.36);
@@ -228,7 +228,7 @@ h3 { font-size: 22px; }
   font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 700;
   line-height: 1.12; color: #FFFFFF; text-shadow: 0 2px 12px rgba(0,0,0,0.75);
 }
-.ysl-title-box .ysl-headline span.accent { color: #FF7A50; font-style: italic; }
+.ysl-title-box .ysl-headline span.accent { color: #FF4D94; font-style: italic; }
 .ysl-controls { display: flex; flex-direction: column; gap: 14px; }
 .ysl-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .ysl-btn {
@@ -260,7 +260,7 @@ h3 { font-size: 22px; }
 .step-card.dark { background: var(--emerald); color: var(--bg); border-left-color: var(--gold-light); }
 .step-card.dark p, .step-card.dark li { color: #D7E2DB; }
 .price { font-size: 20px; font-weight: 800; color: var(--gold); }
-.step-card.ysl-card .price { color: #FF7A50; }
+.step-card.ysl-card .price { color: #FF4D94; }
 .step-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
 .btn {
   display: inline-block; align-self: flex-start; text-decoration: none;
@@ -329,7 +329,7 @@ h3 { font-size: 22px; }
   margin-top: 18px; background: #111111; color: #FAF8F4; border: 1.5px solid var(--terracotta);
   border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px;
 }
-.december-box h3 { color: #FF7A50; font-size: 24px; }
+.december-box h3 { color: #FF4D94; font-size: 24px; }
 .december-box p { color: #E2DCD4; font-size: 14.5px; }
 </style>
 </head>
@@ -575,11 +575,11 @@ h3 { font-size: 22px; }
         </div>
       </div>
       <div class="ysl-controls">
-        <span class="opt-num" style="color:#FF7A50;">Редакционная эстетика</span>
-        <h3 style="color:#fff; font-size:28px;">Чёрно-белый кадр, белый шрифт и терракотовый смысловой акцент</h3>
+        <span class="opt-num" style="color:#FF4D94;">Редакционная эстетика</span>
+        <h3 style="color:#fff; font-size:28px;">Чёрно-белый кадр, белый шрифт и яркий акцент фуксии</h3>
         <p style="font-size:14.5px; color:#D8D2C8;">Переключите режимы, чтобы оценить журнальную подачу прямо поверх ролика. В этом стиле можно оформлять сильные фрагменты ваших подкастов и платных уроков, превращая их в статусный контент с прямым переходом в воронку</p>
         <div class="ysl-btns">
-          <button class="ysl-btn active" onclick="setYslMode('terracotta', this)">1. Ч/Б глянец + Терракота</button>
+          <button class="ysl-btn active" onclick="setYslMode('terracotta', this)">1. Ч/Б глянец + Фуксия</button>
           <button class="ysl-btn" onclick="setYslMode('color', this)">2. Цвет + Белый глянец</button>
           <button class="ysl-btn" onclick="setYslMode('clean', this)">3. Чистый кадр без текста</button>
         </div>
@@ -687,39 +687,14 @@ h3 { font-size: 22px; }
 
       <div class="step-card dark">
         <span class="price">14 990 ₽ · Ступень 2</span>
-        <h3>Системный практикум «Биохимия идеальных волос»</h3>
+        <h3>Системный интенсив «Биохимия идеальных волос»</h3>
         <ul>
-          <li><b>Варианты названия:</b> «Биохимия идеальных волос» / «Личный протокол ухода» / «Наука о волосах для себя»</li>
-          <li><b>Основа программы:</b> адаптация ваших профессиональных курсов («Протокол идеального ухода», пилинги, тритментология, косметическая химия) на понятном языке</li>
-          <li><b>Поддержка:</b> разбор анализов, конструктор личного ухода + 24/7 нейрокуратор, обученный строго по вашим табу</li>
+          <li><b>Для кого:</b> для женщин после «Домашнего протокола», которые хотят один раз понять логику ухода на уровне состава</li>
+          <li><b>Основа программы:</b> адаптация ваших курсов («Протокол идеального ухода», пилинги, тритментология, косметическая химия)</li>
+          <li><b>Поддержка:</b> разбор анализов, конструктор личного ухода + 24/7 нейрокуратор по вашим табу</li>
         </ul>
-      </div>
-    </div>
-
-    <div class="intensiv-box">
-      <span class="opt-num">Маркетинговая программа интенсива / практикума (Ступень 2 · 14 990 ₽)</span>
-      <h3>Почему женщины покупают вторую ступень после «Домашнего протокола»</h3>
-      <p style="font-size:14.5px; color:var(--muted);">На рынке женщины устали от разовых советов: они хотят один раз понять логику ухода за кожей головы и длиной на уровне состава, чтобы больше никогда не тратить десятки тысяч рублей на случайные банки и салонные обещания</p>
-      <div class="intensiv-steps">
-        <div class="in-step">
-          <b>1. Понимаете логику волоса без учебников</b>
-          <span>Видите, как устроены кожа головы и стержень -> перестаёте верить мифам и рекламе «чудо-сывороток»</span>
-        </div>
-        <div class="in-step">
-          <b>2. Читаете свои анализы до похода за банками</b>
-          <span>Находите внутренние дефициты и понимаете, какие показатели нужно закрыть в первую очередь</span>
-        </div>
-        <div class="in-step">
-          <b>3. Осваиваете домашние пилинги (модуль «Пилинги»)</b>
-          <span>Возвращаете прикорневой объём и чистое устье фолликула без агрессивных скрабов</span>
-        </div>
-        <div class="in-step">
-          <b>4. Защищаете длину и цвет («Тритментология»)</b>
-          <span>Восстанавливаете пористое полотно и защищаете волосы при регулярном окрашивании</span>
-        </div>
-        <div class="in-step">
-          <b>5. Собираете личный уход + 24/7 нейрокуратор</b>
-          <span>Подбираете средства по «Справочнику активов» и в любой момент сверяете состав с нейрокуратором по вашим табу</span>
+        <div class="btn-row">
+          <a class="btn" href="https://kursk-24.github.io/gribova-strategiya/praktikum/" target="_blank">Смотреть программу интенсива →</a>
         </div>
       </div>
     </div>
