@@ -191,6 +191,22 @@ h3 { font-size: 22px; }
   width: 100%; max-width: 270px; max-height: 480px; margin: 0 auto; display: block;
   border-radius: 12px; background: #000; aspect-ratio: 9/16; object-fit: cover;
 }
+.reel-card details {
+  background: #fff; border: 1px solid rgba(181,142,76,0.45); border-radius: 10px;
+  padding: 8px 12px; font-size: 13px; margin-top: auto;
+}
+.reel-card summary {
+  cursor: pointer; font-weight: 700; color: var(--emerald); list-style: none;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.reel-card summary::-webkit-details-marker { display: none; }
+.reel-card details[open] summary { color: var(--terracotta); margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(181,142,76,0.28); }
+.reel-neuro-text {
+  font-size: 13px; color: #243C2C; line-height: 1.48; display: flex; flex-direction: column; gap: 7px;
+}
+.dual-cta-box {
+  background: var(--bg); border-left: 3px solid var(--terracotta); padding: 7px 9px; border-radius: 6px; font-size: 12.5px;
+}
 
 /* Журнальный ролик YSL с оверлеем шрифта прямо поверх видео */
 .ysl-showcase {
@@ -538,27 +554,90 @@ h3 { font-size: 22px; }
     <p class="sub">Три видеоформата позволяют закрывать план публикаций на месяц вперёд на базе живых кадров из салона, подкастов и уже записанных выступлений</p>
 
     <h3 style="margin-bottom:8px;">А · Короткие сценарные Reels (отрисованный хук + живые кадры из практики)</h3>
-    <p style="font-size:14px; color:var(--muted); margin-bottom:14px;">Первый кадр сразу цепляет узнаваемую боль аудитории, а основной видеоряд легко собирается из повседневных кадров: преподавание, работа в салоне, поездки или короткие зарисовки</p>
+    <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">Первый кадр сразу цепляет узнаваемую боль аудитории, а основной видеоряд легко собирается из повседневных кадров: преподавание, работа в салоне, поездки или короткие зарисовки</p>
+    <div style="background:var(--bg); border:1px solid var(--gold); border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:13.5px; color:var(--emerald);">
+      <b>Идея двойной воронки из одного ролика:</b> в нейроописании под таким Reels можно сразу ставить <b>два кодовых слова</b> - одно ведёт широкую женскую аудиторию в домашний тест, а второе забирает парикмахеров и трихологов на B2B-обучение. Нажмите кнопку под любым роликом ниже, чтобы увидеть пример нейроописания
+    </div>
     <div class="reels-5-grid">
       <div class="reel-card">
         <video controls playsinline preload="metadata" src="assets/stilnye_reels/reel_polotence_ready.mp4"></video>
         <h3>Полотенце после душа</h3>
+        <details>
+          <summary>Почитать нейроописание ↓</summary>
+          <div class="reel-neuro-text">
+            <p>Когда вы закручиваете тюрбан из махрового полотенца на мокрые волосы, кутикула в этот момент максимально набухшая и уязвимая. Тяжёлая ткань тянет корни вниз и буквально перетирает стержень по длине.</p>
+            <p>Замена обычного полотенца на гладкую ткань или шёлковую наволочку за 2 недели снижает механическую ломкость до 40% - даже без смены шампуня.</p>
+            <div class="dual-cta-box">
+              <b>Два входа в воронку:</b><br>
+              · Для себя (домашний уход): пишите <b>ВОЛОСЫ</b> - забирайте тест кожи головы и длины<br>
+              · Для мастеров (салонная техника): пишите <b>МАСТЕР</b> - программа «Протокол идеального ухода»
+            </div>
+          </div>
+        </details>
       </div>
       <div class="reel-card">
         <video controls playsinline preload="metadata" src="assets/stilnye_reels/reel_sliv_ready.mp4"></video>
         <h3>Волосы в сливе</h3>
+        <details>
+          <summary>Почитать нейроописание ↓</summary>
+          <div class="reel-neuro-text">
+            <p>Пучок волос в сливе после мытья пугает сильнее всего, но сам по себе объём в руках ещё не говорит о причине. На приёме мы первым делом смотрим на кончик выпавшего волоса: есть ли на нём белая луковица или он обломился посередине длины.</p>
+            <p>Если корень в норме, а волос рвётся по полотну, разогревающие маски и витамины от выпадения не сработают - вы лечите не ту зону.</p>
+            <div class="dual-cta-box">
+              <b>Два входа в воронку:</b><br>
+              · Для себя: пишите <b>ВОЛОСЫ</b> - 3 быстрые проверки с приёма за 5 минут<br>
+              · Для мастеров: пишите <b>МАСТЕР</b> - как проводить диагностику клиенту на кресле
+            </div>
+          </div>
+        </details>
       </div>
       <div class="reel-card">
         <video controls playsinline preload="metadata" src="assets/stilnye_reels/reel_rezinka_ready.mp4"></video>
         <h3>Тугая резинка и пробор</h3>
+        <details>
+          <summary>Почитать нейроописание ↓</summary>
+          <div class="reel-neuro-text">
+            <p>Гладкий тугой хвост каждый день в одном и том же месте создаёт постоянную микротравму фолликула на висках и по линии пробора. Со временем луковица ослабевает, и в этой зоне появляется пушок, который не отрастает в длину.</p>
+            <p>Простая смена пробора и отказ от тугой фиксации на влажных волосах останавливает тракционное поредение ещё до похода за сыворотками.</p>
+            <div class="dual-cta-box">
+              <b>Два входа в воронку:</b><br>
+              · Для себя: пишите <b>ВОЛОСЫ</b> - чек-лист бережного режима и тест пробора<br>
+              · Для мастеров: пишите <b>МАСТЕР</b> - разбор трихологических кейсов в обучении
+            </div>
+          </div>
+        </details>
       </div>
       <div class="reel-card">
         <video controls playsinline preload="metadata" src="assets/stilnye_reels/reel_18k_strochka_ready.mp4"></video>
         <h3>Уход на 18 000 ₽ и одна строчка</h3>
+        <details>
+          <summary>Почитать нейроописание ↓</summary>
+          <div class="reel-neuro-text">
+            <p>Женщины часто приносят на консультацию пакеты люксовой косметики на 15-20 тысяч рублей с одной жалобой: «Волосы всё равно сухие, а корни грязные к вечеру». Проблема почти всегда в одной строчке состава INCI, где за красивым обещанием на лицевой этикетке стоит жёсткая моющая база или пустой наполнитель.</p>
+            <p>Когда вы умеете читать первые 5 компонентов, то перестаёте переплачивать за упаковку и собираете рабочий минимум.</p>
+            <div class="dual-cta-box">
+              <b>Два входа в воронку:</b><br>
+              · Для себя: пишите <b>ВОЛОСЫ</b> - гид по разбору своей полки дома<br>
+              · Для мастеров: пишите <b>МАСТЕР</b> - модуль косметической химии для работы с клиентами
+            </div>
+          </div>
+        </details>
       </div>
       <div class="reel-card">
         <video controls playsinline preload="metadata" src="assets/stilnye_reels/reel_podushka_pesnya_ready.mp4"></video>
         <h3>Волосы на подушке</h3>
+        <details>
+          <summary>Почитать нейроописание ↓</summary>
+          <div class="reel-neuro-text">
+            <p>Если утром на подушке остаётся заметно больше волос, важно не впадать в панику и не скупать ампулы наугад. Скрытый дефицит железа, белка или перестройка после родов проявляются на волосах с задержкой в 2-3 месяца.</p>
+            <p>Прежде чем тратить бюджет на уход, достаточно сдать точный минимум анализов и проверить кожу головы дома.</p>
+            <div class="dual-cta-box">
+              <b>Два входа в воронку:</b><br>
+              · Для себя: пишите <b>ВОЛОСЫ</b> - список базовых анализов и тест<br>
+              · Для мастеров: пишите <b>МАСТЕР</b> - как выстраивать комплексные программы клиентам
+            </div>
+          </div>
+        </details>
       </div>
     </div>
 
